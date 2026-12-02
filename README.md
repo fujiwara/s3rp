@@ -3,7 +3,7 @@
 s3rp is a multi-tenant S3 API gateway: an S3-compatible endpoint that authenticates tenants with their own access keys and forwards each operation to a per-bucket backend under the backend's own credentials.
 
 > [!WARNING]
-> The `s3rp` binary is an **example**: the gateway assembled from a static YAML file, to show the architecture and to try it against a backend. Do not run it as a production service — definitions cannot change without a restart, and its config may change without notice.
+> The `s3rp` binary is an **example**, not a production service. A real service gets its definitions — tenants, users, keys, buckets, policies — from its own control plane; the binary reads them from a static YAML file instead, as the simplest stand-in for one, to show the architecture and to try it against a backend. Its config may change without notice.
 >
 > The packages it is assembled from (`s3gw`, `sigv4`, `policy`, `store`, ...) are a different matter: they are built to be the data plane of a production service and are [tested to that standard](docs/README.md). Their Go API is not yet stable, and they have had no independent security audit.
 
