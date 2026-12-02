@@ -1,6 +1,6 @@
 # Building a service on the gateway
 
-This document is for implementing a **production** gateway on `s3gw`. What is PoC in this repository is the packaging — the root package that assembles a gateway from a YAML file, its config store, the CLI. The gateway and the leaf packages it stands on (`store`, `policy`, `s3op`, `sigv4`, `s3err`, `cors`, `checksum`, `s3xml`) are built to be used as they are: a real service does not fork the proxy, it implements what is genuinely its own — where definitions live, what to admit, what to meter, what to log — and hands those to the gateway.
+This document is for implementing a **production** gateway on `s3gw`. What is only an example in this repository is the packaging — the root package that assembles a gateway from a YAML file, its config store, the CLI. The gateway and the leaf packages it stands on (`store`, `policy`, `s3op`, `sigv4`, `s3err`, `cors`, `checksum`, `s3xml`) are built to be used as they are: a real service does not fork the proxy, it implements what is genuinely its own — where definitions live, what to admit, what to meter, what to log — and hands those to the gateway.
 
 Each section of this document stands on its own: find the component you are implementing in the table below and jump straight to its section. [A minimal service](#a-minimal-service) shows them assembled.
 
