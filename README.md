@@ -3,7 +3,9 @@
 s3rp is a multi-tenant S3 API gateway: an S3-compatible endpoint that authenticates tenants with their own access keys and forwards each operation to a per-bucket backend under the backend's own credentials.
 
 > [!WARNING]
-> This is a **proof of concept**. Its goal is to validate an architecture, not to be a product. **Do not use it for any other purpose.** It is not production-ready: definitions live in a static YAML file, the config may change without notice, and no security review has been done.
+> The `s3rp` binary is an **example**, not a production service. A real service gets its definitions — tenants, users, keys, buckets, policies — from its own control plane; the binary reads them from a static YAML file instead, as the simplest stand-in for one, to show the architecture and to try it against a backend. Its config may change without notice.
+>
+> The packages it is assembled from (`s3gw`, `sigv4`, `policy`, `store`, ...) are a different matter: they are built to be the data plane of a production service and are [tested to that standard](docs/README.md). Their Go API is not yet stable, and they have had no independent security audit.
 
 ```
 S3 client --(SigV4, tenant keys)--> s3rp --(SigV4, backend keys)--> S3-compatible backend
@@ -17,7 +19,7 @@ S3 client --(SigV4, tenant keys)--> s3rp --(SigV4, backend keys)--> S3-compatibl
 
 This README covers the bundled binary. The rest — the S3 API contract and its request headers, building a service on the gateway, the compatibility suite, the SigV4 measurements — is indexed in **[docs/README.md](docs/README.md)**.
 
-## What this PoC validates
+## Design
 
 s3rp is not an object storage implementation — it stores no data itself. It explores the **data plane of a managed, multi-tenant S3 service** that sits in front of existing S3-compatible storage (Ceph RGW, versitygw, Amazon S3, ...). The questions it answers, and the design decisions behind them:
 
@@ -29,9 +31,9 @@ s3rp is not an object storage implementation — it stores no data itself. It ex
 - **Namespace virtualization** — the front bucket name is rewritten to the backend bucket, and (crucially) rewritten *back* in responses (`ListBucketResult`, multipart results, error `Resource`), which a byte-forwarding proxy cannot do without parsing and rebuilding responses anyway.
 - **Uniform behavior** — the SDK absorbs backend quirks (endpoint resolution, retries, checksum negotiation), so the tenant-facing contract is owned by s3rp, not by whichever backend happens to serve a bucket.
 
-The cost is that each operation is implemented explicitly; that trade-off, and its edge cases (SigV4 verification, aws-chunked decoding, checksum pass-through), are much of what this PoC exercises.
+The cost is that each operation is implemented explicitly; that trade-off, and its edge cases (SigV4 verification, aws-chunked decoding, checksum pass-through), are much of what this repository is about.
 
-**What is data plane vs. control plane?** This repo is the **data plane**: it only ever *reads* definitions (tenants, users, keys, buckets, policies), through a small read-only [`store.Store`](store/store.go) interface. All *writes* are deliberately out of scope — in a managed offering they belong to a separate control plane API (create tenants, issue/rotate keys, place buckets) with its own credentials and audit trail. The interface having no write methods is what keeps that boundary real: a proxy deployment can be given credentials that cannot write, and building the control plane itself (authn, quotas, billing, self-service) is conventional CRUD work with no architectural uncertainty, so it is intentionally left unimplemented. The bundled YAML store is the PoC's stand-in; a real service brings [its own `store.Store`](#building-a-service-on-the-gateway) over its own definition storage.
+**What is data plane vs. control plane?** This repo is the **data plane**: it only ever *reads* definitions (tenants, users, keys, buckets, policies), through a small read-only [`store.Store`](store/store.go) interface. All *writes* are deliberately out of scope — in a managed offering they belong to a separate control plane API (create tenants, issue/rotate keys, place buckets) with its own credentials and audit trail. The interface having no write methods is what keeps that boundary real: a proxy deployment can be given credentials that cannot write, and building the control plane itself (authn, quotas, billing, self-service) is conventional CRUD work with no architectural uncertainty, so it is intentionally left unimplemented. The bundled YAML store is the example's stand-in; a real service brings [its own `store.Store`](#building-a-service-on-the-gateway) over its own definition storage.
 
 ## Install
 
@@ -152,11 +154,11 @@ The API surface — the supported operations, bucket and user policies, CORS, AC
 
 ## Behind a TLS terminator
 
-s3rp serves plain HTTP unless `tls` is configured, and as a PoC it is not meant to face the internet at all. TLS termination and everything else that belongs in front of the gateway — proxy rules that keep SigV4 verifiable, `RemoteAddr` for IP conditions, the PROXY protocol — are covered in [Building a service on the gateway](docs/building-a-service.md#behind-a-tls-terminator).
+s3rp serves plain HTTP unless `tls` is configured, and as an example it is not meant to face the internet at all. TLS termination and everything else that belongs in front of the gateway — proxy rules that keep SigV4 verifiable, `RemoteAddr` for IP conditions, the PROXY protocol — are covered in [Building a service on the gateway](docs/building-a-service.md#behind-a-tls-terminator).
 
 ## Building a service on the gateway
 
-The S3 API lives in `s3gw`, separate from the parts of this repository that are only its PoC packaging — the YAML config, its store, the CLI. A real service does not fork the proxy: it implements what is genuinely its own and hands it to the gateway — a `store.Store` for where definitions come from, an `s3gw.Authorizer` for what the policies cannot express (quota, suspension), `s3gw.Interceptor`s for metering, a bandwidth-limit hook for per-tenant traffic shaping, and an `s3gw.Observer` for logging. The gateway keeps SigV4 verification, `aws-chunked` decoding and checksums, policy evaluation, CORS, and the operations themselves; it deliberately never writes definitions, so it can run with read-only credentials.
+The S3 API lives in `s3gw`, separate from the parts of this repository that are only the example's packaging — the YAML config, its store, the CLI. A real service does not fork the proxy: it implements what is genuinely its own and hands it to the gateway — a `store.Store` for where definitions come from, an `s3gw.Authorizer` for what the policies cannot express (quota, suspension), `s3gw.Interceptor`s for metering, a bandwidth-limit hook for per-tenant traffic shaping, and an `s3gw.Observer` for logging. The gateway keeps SigV4 verification, `aws-chunked` decoding and checksums, policy evaluation, CORS, and the operations themselves; it deliberately never writes definitions, so it can run with read-only credentials.
 
 **[Building a service on the gateway](docs/building-a-service.md)** is the full guide: the minimal embedding code, store caching and policy parsing (dialects, write-time validation, temporary credentials), what belongs in front of the gateway (rate limiting, body caps), sizing the client and signer caches, how interceptors nest and what the byte counts mean, and observation.
 

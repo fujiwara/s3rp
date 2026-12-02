@@ -1,6 +1,6 @@
 # Documentation
 
-The [top-level README](../README.md) covers the bundled `s3rp` binary: what the PoC validates, install, the YAML configuration, client usage. Everything else is here, split by who is reading.
+The [top-level README](../README.md) covers the bundled `s3rp` binary: the design, install, the YAML configuration, client usage. Everything else is here, split by who is reading.
 
 ## For clients of the gateway
 
