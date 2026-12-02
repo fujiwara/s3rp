@@ -1,5 +1,9 @@
 # Changelog
 
+## [v0.1.2](https://github.com/fujiwara/s3rp/compare/v0.1.1...v0.1.2) - 2026-12-02
+
+- Describe the binary as an example, not the repository as a PoC by @fujiwara in https://github.com/fujiwara/s3rp/pull/292
+
 ## [v0.1.1](https://github.com/fujiwara/s3rp/compare/v0.1.0...v0.1.1) - 2026-11-27
 
 - List each User-Agent on its own line in the clients report by @fujiwara in https://github.com/fujiwara/s3rp/pull/284
