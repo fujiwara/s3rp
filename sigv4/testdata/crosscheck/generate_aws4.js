@@ -26,19 +26,19 @@ global.Date = class extends RealDate {
 const aws4 = require('aws4')
 const fs = require('fs')
 
-// The shape sets of generate.py, restricted to what aws4 itself
-// canonicalizes compatibly. Unlike every other signer here, aws4 does not
-// sign the S3 path as sent: it decodes each segment and re-encodes it to
-// the strict RFC 3986 set (so a raw ':', '*', '+', ... in the path signs
-// as its escaped form while the wire carries it raw), and it collapses an
-// encoded %2F back to a literal slash. Real aws4 clients therefore send
-// paths in that canonical encoding — which is what these tokens are — and
-// keys containing an encoded slash cannot be signed by aws4 at all.
+// What paths are built from. aws4 signs the S3 path decoded and encoded
+// again, as S3 does (docs/sigv4-canonicalization.md "The path"): a raw
+// ':', '*' or '+' on the wire is signed as its escape, an escape in lower
+// case in upper case, and an encoded slash as a slash. So the tokens are
+// every wire form, the canonical encoding and the ones it is not — except
+// a raw '+', which aws4 reads as a space and S3 as a plus.
 const PATH_TOKENS = [
   'photos', 'backup-2026', 'a', '0', '~user', '_x', 'file.txt', '...',
   '..', '.', '', '%20', '%E3%81%82', '%00', '%7F', '%25',
   'a%2Ab', 'a%27b', '%281%29', '%21x', '%24y', '%26z', '%3Deq', '%3Ac',
   '%40h', 'a%2Bb', 'trailing.', '-lead',
+  'a*b', "a'b", '(1)', '!x', '$y', '&z', '=eq', ':c', '@h',
+  '%2F', '%2Fnested%2Fkey', '%3ac', '%e3%81%82', '%7Euser',
 ]
 const QUERY_KEYS = ['prefix', 'list-type', 'marker', 'a', 'response-content-type', 'q k', 'empty']
 const QUERY_VALUES = ['', '2', 'photos/', 'a/b', 'あ', 'text/plain', 'a+b', '*', '~', '100%', 'a b']

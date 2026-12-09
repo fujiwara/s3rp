@@ -23,6 +23,12 @@ import (
 // ecosystem's de-facto non-SDK signer), and the AWS CRT (generate_crt.py —
 // aws-cli's default transfer client, which signs content-length:0 on
 // bodiless requests).
+//
+// A fifth corpus asks the other side (generate_emulator.py): requests signed
+// here in several forms and sent to the AWS Emulator, each with the
+// emulator's verdict, which the verifier must give too — a signer handed a
+// path S3 canonicalizes differently signs what S3 refuses.
+//
 // Vectors record the wire request exactly; S3RP_CROSSCHECK_DIR names a
 // directory of additional vector files, which is how CI feeds freshly
 // generated ones.
@@ -40,6 +46,10 @@ type crossCheckVector struct {
 	Region          string      `json:"region"`
 	Timestamp       string      `json:"timestamp"`
 	PayloadHash     string      `json:"payload_hash"`
+	// Verdict is what the AWS Emulator did with the request, in the vectors
+	// it judged: "accepted" or "refused". Empty in a signer's vectors,
+	// which must verify.
+	Verdict string `json:"verdict"`
 }
 
 type crossCheckFile struct {
@@ -125,6 +135,19 @@ func runCrossCheckVector(t *testing.T, v crossCheckVector) {
 	}
 
 	got, s3e := verifier.Verify(sr, lookup)
+	switch v.Verdict {
+	case "", "accepted":
+	case "refused":
+		if s3e == nil {
+			t.Fatalf("accepted a request the emulator refused\n%s %s\nheaders: %v", v.Method, v.URI, v.Headers)
+		}
+		if s3e.Code != "SignatureDoesNotMatch" {
+			t.Fatalf("refused with %s, want SignatureDoesNotMatch: %v", s3e.Code, s3e)
+		}
+		return
+	default:
+		t.Fatalf("verdict %q", v.Verdict)
+	}
 	if s3e != nil {
 		t.Fatalf("independently signed request refused: %v\n%s %s\nheaders: %v", s3e, v.Method, v.URI, v.Headers)
 	}

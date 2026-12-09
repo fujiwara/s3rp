@@ -3,7 +3,7 @@
 What to set in a client, and what does not work, when its endpoint is the
 gateway. It is drawn from the [client compatibility run](client-compat.md),
 which runs each client below through the same scenarios: small and awkward
-keys, a server-side copy, a listing of more than a thousand keys, a
+keys, keys with each character a path may hold raw, a server-side copy, a listing of more than a thousand keys, a
 multipart upload and its download, and a presigned GET; aws-cli, s3cmd
 and the AWS SDKs also read the bucket's tags and its lifecycle,
 notification, logging and replication configurations, and `mc` those it
@@ -77,6 +77,21 @@ A key such as `dir//x.txt` is a key of its own in S3, distinct from
 The object is then not where another client looks for it. The same
 happens against Amazon S3; it matters only where an application writes
 such keys.
+
+### Keys with `: ( ) * @` and the like
+
+A key may hold any of `! $ & ' ( ) * + , ; = : @`, and every client run
+stores and reads such keys, a `*` in WinSCP excepted. Three things to know:
+
+- `duck --delete` reads a `*` in the key as a wildcard: deleting
+  `a*b.txt` also removes `a+b.txt`, `a:b.txt` and every other key it
+  matches. That is Cyberduck's own, on any endpoint.
+- WinSCP reads a `*` in a remote name as a file mask, in an upload as in
+  a delete: a key with a `*` cannot be written by it, and deleting one
+  removes what the mask matches.
+- curl before 8.24.0 signs these characters as it sends them, which the
+  gateway refuses with `SignatureDoesNotMatch`, as S3 does. Escape them in
+  the URL (`%3A` for `:`), or use 8.24.0 or later.
 
 ### A backend reached over http
 

@@ -64,6 +64,8 @@ jobs:
   # built from source rather than taken from the runner: a distro curl is
   # frozen for the release's lifetime and keeps signer bugs fixed upstream
   # (Ubuntu 26.04's 8.18.0 signs a query's %2B as %20, curl/curl#20543).
+  # The AWS Emulator is the other side: it judges requests signed in several
+  # forms, and the verifier must accept and refuse the same ones.
   crosscheck:
     name: signer cross-check
     runs-on: ubuntu-latest
@@ -113,7 +115,8 @@ jobs:
           key: curl-${{ steps.curl.outputs.version }}-${{ runner.os }}-${{ steps.curl.outputs.image }}-${{ runner.arch }}
 
       # Only plain http to the local capture socket is needed, so every
-      # optional dependency is left out.
+      # optional dependency is left out but OpenSSL: curl has no SHA-256 of
+      # its own since 8.24.0, and without one --aws-sigv4 fails every request.
       - name: Build curl
         if: steps.curl-cache.outputs.cache-hit != 'true'
         shell: bash
@@ -124,7 +127,7 @@ jobs:
           tar -xf "$RUNNER_TEMP/curl.tar.xz" -C "$RUNNER_TEMP/curl-src" --strip-components=1
           cd "$RUNNER_TEMP/curl-src"
           ./configure --prefix="$RUNNER_TEMP/curl" --disable-shared --disable-ldap \
-            --disable-manual --disable-docs --without-ssl --without-libpsl \
+            --disable-manual --disable-docs --with-openssl --without-libpsl \
             --without-zlib --without-brotli --without-zstd --without-libidn2 \
             --without-nghttp2 --without-libssh2 --without-libssh --without-gssapi
           make -j"$(nproc)"
@@ -164,9 +167,22 @@ jobs:
             --aws "$RUNNER_TEMP/aws-bin/aws" --out "$RUNNER_TEMP/crosscheck/crt-generated.json" \
             | tee -a "$GITHUB_STEP_SUMMARY"
 
+      - name: Generate vectors judged by the latest AWS Emulator
+        shell: bash
+        run: |
+          curl -sSfLo "$RUNNER_TEMP/aws-emulator.deb" \
+            https://downloads.aws.com/aws-emulator/packages/aws-emulator/LTS/latest/aws-emulator_amd64.deb
+          dpkg-deb -x "$RUNNER_TEMP/aws-emulator.deb" "$RUNNER_TEMP/emulator"
+          python3 sigv4/testdata/crosscheck/generate_emulator.py \
+            --emulator "$RUNNER_TEMP/emulator/opt/aws-emulator/bin/aws-emulator" \
+            --seed "$SEED" --count 512 --out "$RUNNER_TEMP/crosscheck/emulator-generated.json" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          SEED: ${{ github.run_id }}
+
       - name: Replay against the verifier
         run: |
-          for f in botocore curl aws4 crt; do
+          for f in botocore curl aws4 crt emulator; do
             test -s "$S3RP_CROSSCHECK_DIR/$f-generated.json" # fresh vectors exist
           done
           go test ./sigv4 -run TestCrossCheck

@@ -31,16 +31,16 @@ import (
 //     be refused — an acceptance is a fail-open.
 
 // fuzzPath builds a valid request path from arbitrary bytes: unreserved
-// bytes and "/" stay literal (so "//" and "." segments arise), a NUL is
-// the fuzzer's spelling for an encoded slash, and everything else is
-// percent-encoded.
+// bytes and "/" stay literal (so "//" and "." segments arise) and everything
+// else is percent-encoded. That is the one form S3 signs, and the form the
+// SDK's serializer sends; the SDK signer signs whatever path it is handed,
+// so on any other form (a raw ":", an encoded slash) it is the signer under
+// test that leaves S3, not the verifier.
 func fuzzPath(raw []byte) string {
 	var sb strings.Builder
 	sb.WriteByte('/')
 	for _, b := range raw {
 		switch {
-		case b == 0:
-			sb.WriteString("%2F")
 		case b == '/' || b == '-' || b == '.' || b == '_' || b == '~',
 			'a' <= b && b <= 'z', 'A' <= b && b <= 'Z', '0' <= b && b <= '9':
 			sb.WriteByte(b)
@@ -184,16 +184,24 @@ func flipHeaderPart(h http.Header, name, marker string, pos int, bit uint8) bool
 }
 
 // sameRequestURI reports whether two request URIs name the same request as
-// the gateway executes it: identical raw path bytes (%2F in a key is not a
-// separator, so the path is compared unescaped-as-sent) and an identical
-// decoded query. SigV4 canonicalizes the query by re-encoding it, so wire
-// forms that decode identically — %2A vs %2a — carry the same signature,
-// and accepting one for the other is correct, not a bypass.
+// the gateway executes it: the same path segments once decoded (an encoded
+// slash is not a separator, so the segments are split before decoding) and
+// an identical decoded query. SigV4 canonicalizes both by re-encoding, so
+// wire forms that decode identically — %2A vs %2a — carry the same
+// signature, and accepting one for the other is correct, not a bypass.
 func sameRequestURI(a, b string) bool {
 	ap, aq, _ := strings.Cut(a, "?")
 	bp, bq, _ := strings.Cut(b, "?")
-	if ap != bp {
+	as, bs := strings.Split(ap, "/"), strings.Split(bp, "/")
+	if len(as) != len(bs) {
 		return false
+	}
+	for i := range as {
+		ad, err1 := url.PathUnescape(as[i])
+		bd, err2 := url.PathUnescape(bs[i])
+		if err1 != nil || err2 != nil || ad != bd {
+			return false
+		}
 	}
 	av, err1 := url.ParseQuery(aq)
 	bv, err2 := url.ParseQuery(bq)

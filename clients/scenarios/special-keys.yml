@@ -1,0 +1,54 @@
+desc: Keys with each character a path may carry raw
+vars:
+  client: yaml://${CLIENT_FILE}
+  # the characters RFC 3986 lets a path segment hold unescaped besides the
+  # unreserved ones: clients differ in which they escape on the wire, and
+  # S3 signs every one of them escaped
+  keys:
+    - "special/a!b.txt"
+    - "special/a$b.txt"
+    - "special/a&b.txt"
+    # every command quotes the key in '...', so the quote is written closed,
+    # escaped and opened again
+    - "special/a'\\''b.txt"
+    - "special/a(b).txt"
+    - "special/a*b.txt"
+    - "special/a+b.txt"
+    - "special/a,b.txt"
+    - "special/a;b.txt"
+    - "special/a=b.txt"
+    - "special/a:b.txt"
+    - "special/a@b.txt"
+steps:
+  put:
+    loop: len(vars.keys)
+    exec:
+      command: |
+        FILE=$FIXTURES/1k.bin KEY='{{ vars.keys[i] }}'
+        {{ vars.client.verbs.put }}
+    test: current.exit_code == 0
+  stored:
+    loop: len(vars.keys)
+    exec:
+      command: same-object '{{ vars.keys[i] }}' $FIXTURES/1k.bin
+    test: current.exit_code == 0
+  get:
+    loop: len(vars.keys)
+    exec:
+      command: |
+        KEY='{{ vars.keys[i] }}' OUT=$OUT_DIR/special-{{ i }}.bin
+        {{ vars.client.verbs.get }}
+        cmp $FIXTURES/1k.bin $OUT
+    test: current.exit_code == 0
+  delete:
+    loop: len(vars.keys)
+    exec:
+      command: |
+        KEY='{{ vars.keys[i] }}'
+        {{ vars.client.verbs.delete }}
+    test: current.exit_code == 0
+  gone:
+    loop: len(vars.keys)
+    exec:
+      command: no-object '{{ vars.keys[i] }}'
+    test: current.exit_code == 0

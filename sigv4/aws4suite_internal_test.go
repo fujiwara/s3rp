@@ -11,18 +11,17 @@ import (
 	"time"
 )
 
-// suitePathAsSent lists the suite's vectors that S3 signs differently, with
-// the canonical URI S3 uses instead. The suite normalizes the path and
-// escapes it a second time, which every other service does and S3 does not
-// (the suite's own normalize-path.txt says so): the path is signed as sent.
-var suitePathAsSent = map[string]string{
+// suitePathNotNormalized lists the suite's vectors that S3 signs
+// differently, with the canonical URI S3 uses instead. The suite removes dot
+// segments and repeated slashes, which every other service does and S3 does
+// not (the suite's own normalize-path.txt says so).
+var suitePathNotNormalized = map[string]string{
 	"get-relative":            "/example/..",
 	"get-relative-relative":   "/example1/example2/../..",
 	"get-slash":               "//",
 	"get-slash-dot-slash":     "/./",
 	"get-slash-pointless-dot": "/./example",
 	"get-slashes":             "//example//",
-	"get-special-character":   "/example/$delete",
 }
 
 // suiteUnsignedToken is the vector that adds X-Amz-Security-Token after
@@ -39,7 +38,7 @@ const suiteStaleSreq = "get-vanilla-with-session-token"
 // against the canonicalization: known answers from AWS itself rather than
 // agreement with another implementation. Every vector is accounted for —
 // it matches the suite's canonical request and signature, or it is one of
-// suitePathAsSent and must differ in the canonical URI alone.
+// suitePathNotNormalized and must differ in the canonical URI alone.
 func TestAWS4TestSuite(t *testing.T) {
 	const (
 		secret = "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY"
@@ -94,14 +93,14 @@ func TestAWS4TestSuite(t *testing.T) {
 			}
 			got := signature(key, signingTime, scope, canonical)
 
-			if asSent, ok := suitePathAsSent[name]; ok {
+			if asSent, ok := suitePathNotNormalized[name]; ok {
 				lines := strings.Split(canonical, "\n")
 				wantLines := strings.Split(wantCanonical, "\n")
 				if lines[1] != asSent {
-					t.Errorf("canonical URI %q, want the path as sent %q", lines[1], asSent)
+					t.Errorf("canonical URI %q, want the path unnormalized %q", lines[1], asSent)
 				}
 				if wantLines[1] == asSent {
-					t.Fatalf("the suite signs %q as sent; drop it from suitePathAsSent", asSent)
+					t.Fatalf("the suite signs %q unnormalized; drop it from suitePathNotNormalized", asSent)
 				}
 				lines[1] = wantLines[1]
 				if strings.Join(lines, "\n") != wantCanonical {
@@ -129,9 +128,9 @@ func TestAWS4TestSuite(t *testing.T) {
 			}
 		})
 	}
-	for name := range suitePathAsSent {
+	for name := range suitePathNotNormalized {
 		if !seen[name] {
-			t.Errorf("suitePathAsSent names %q, which the suite does not have", name)
+			t.Errorf("suitePathNotNormalized names %q, which the suite does not have", name)
 		}
 	}
 	if !seen[suiteUnsignedToken] {
