@@ -2,7 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-12-10
-- Pull request: (to be linked)
+- Pull request: [#299](https://github.com/fujiwara/s3rp/pull/299)
 
 ## Context
 
