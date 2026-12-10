@@ -30,7 +30,8 @@ included wherever the two differ.
 Amazon S3, asked the same way (`probe_path.py`), gives the emulator's
 verdict on every form but one: a raw `+` in the path is a space to S3, for
 the signature (`%20`) and for the key, and in `x-amz-copy-source` too. The
-emulator reads it as a plus. The gateway read it as a plus as well.
+emulator reads it as a plus (aws/aws-emulator#780). The gateway read it as
+a plus as well.
 
 Run against the gateway with keys holding each such character, no client
 signed a raw character raw. Eighteen send them escaped, where both rules

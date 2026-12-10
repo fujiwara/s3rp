@@ -59,8 +59,8 @@ BUCKET = "crosscheck"
 # in lower case, escaped unreserved characters, an encoded slash, dot
 # segments, an empty segment. No NUL: the emulator answers a key holding
 # one 400 whatever the signature. No raw "+": the emulator reads it as a
-# plus where Amazon S3 reads a space (probe_path.py), and the verifier
-# follows S3.
+# plus where Amazon S3 reads a space (probe_path.py,
+# aws/aws-emulator#780), and the verifier follows S3.
 PATH_TOKENS = [
     "photos", "backup-2026", "a", "0", "~user", "_x", "file.txt", "...",
     "..", ".", "", "%20", "%E3%81%82", "%7F", "%25",

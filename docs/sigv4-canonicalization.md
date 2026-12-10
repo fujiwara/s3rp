@@ -262,8 +262,9 @@ The rule is kept as a test rather than as these tables:
 signs each request in one of several forms, sends it to the emulator and
 records the verdict, and the verifier must accept and refuse the same
 requests. The nightly does that with the latest emulator. Its answer is
-the emulator's: where Amazon S3 was found to differ, the raw `+`, the
-generator sends none, and a later difference is one to measure on S3 with
+the emulator's: where Amazon S3 was found to differ, the raw `+`
+([aws/aws-emulator#780]), the generator sends none, and a later difference is one to measure on S3 with
 the probe.
 
 [curl/curl#24050]: https://github.com/curl/curl/issues/24050
+[aws/aws-emulator#780]: https://github.com/aws/aws-emulator/issues/780
