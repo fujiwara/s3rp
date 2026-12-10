@@ -751,11 +751,15 @@
           "on": "target"
         },
         {
+          "action": "s3:GetObjectVersion",
+          "on": "target"
+        },
+        {
           "action": "s3:GetIncompleteUpload",
           "on": "target"
         }
       ],
-      "note": "both actions whatever the upload's state, which only the backend knows; answered NotImplemented when the backend does not implement the operation"
+      "note": "every action S3 may require, whatever the bucket's versioning and the upload's state, which only the backend knows; answered NotImplemented when the backend does not implement the operation"
     }
   ],
   "unsupported": [

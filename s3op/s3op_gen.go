@@ -656,9 +656,10 @@ var operations = []Operation{
 		Support: Supported,
 		Authorizations: []Authorization{
 			{Action: ActionGetObject, On: OnTarget},
+			{Action: ActionGetObjectVersion, On: OnTarget},
 			{Action: ActionGetIncompleteUpload, On: OnTarget},
 		},
-		Note: "both actions whatever the upload's state, which only the backend knows; answered NotImplemented when the backend does not implement the operation",
+		Note: "every action S3 may require, whatever the bucket's versioning and the upload's state, which only the backend knows; answered NotImplemented when the backend does not implement the operation",
 	},
 }
 

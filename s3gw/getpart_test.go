@@ -63,7 +63,7 @@ func TestGetPart(t *testing.T) {
 	if op.Operation != s3op.OpGetPart {
 		t.Errorf("operation %q", op.Operation)
 	}
-	if diff := cmp.Diff([]string{s3op.ActionGetObject, s3op.ActionGetIncompleteUpload}, op.Actions); diff != "" {
+	if diff := cmp.Diff([]string{s3op.ActionGetObject, s3op.ActionGetObjectVersion, s3op.ActionGetIncompleteUpload}, op.Actions); diff != "" {
 		t.Errorf("authorized actions (-want +got):\n%s", diff)
 	}
 	if op.Response == nil || op.Response.ETag != `"p1"` || op.Response.StorageClass != "STANDARD_IA" {
@@ -133,13 +133,19 @@ func TestGetPartRefusedRequests(t *testing.T) {
 	}
 }
 
-// Reading a part takes both actions: a reader of the bucket's objects is
-// not thereby a reader of its unfinished uploads.
+// Reading a part takes every action S3 may require for it: a reader of the
+// bucket's objects is not thereby a reader of its unfinished uploads, and a
+// Deny of version reads, which is what S3 checks in a versioned bucket,
+// holds.
 func TestGetPartAuthorized(t *testing.T) {
 	users := []userSpec{
 		{name: "alice", keyID: "ALICEKEY", secret: "alicesecret"},
 		{name: "reader", keyID: "READERKEY", secret: "readersecret", policy: []policy.ActionStatement{
-			{Effect: "Allow", Action: []string{"s3:GetObject"}},
+			{Effect: "Allow", Action: []string{"s3:GetObject", "s3:GetObjectVersion"}},
+		}},
+		{name: "current", keyID: "CURRENTKEY", secret: "currentsecret", policy: []policy.ActionStatement{
+			{Effect: "Allow", Action: []string{"s3:*"}},
+			{Effect: "Deny", Action: []string{"s3:GetObjectVersion"}},
 		}},
 		{name: "uploader", keyID: "UPLOADERKEY", secret: "uploadersecret", policy: []policy.ActionStatement{
 			{Effect: "Allow", Action: []string{"s3:GetIncompleteUpload"}},
@@ -162,5 +168,6 @@ func TestGetPartAuthorized(t *testing.T) {
 		t.Errorf("alice: %v", err)
 	}
 	expectAccessDenied(t, get("reader"))
+	expectAccessDenied(t, get("current"))
 	expectAccessDenied(t, get("uploader"))
 }

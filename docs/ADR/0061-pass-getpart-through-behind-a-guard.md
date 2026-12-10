@@ -20,7 +20,9 @@ aws-sdk-go-v2 service/s3 1.117. Measured on Amazon S3 on 2026-12-10:
 - A missing `partNumber` or `uploadId` is `InvalidRequest`; a part number
   outside 1 to 10000, a `versionId` and `If-None-Match` are
   `InvalidArgument`; a part that was not uploaded is `NoSuchPart`.
-- It requires `s3:GetObject`, and `s3:GetIncompleteUpload` as well while
+- It requires `s3:GetObject` in a bucket without versioning and
+  `s3:GetObjectVersion` in its place in a bucket with it (a Deny on the
+  other action changes nothing), and `s3:GetIncompleteUpload` as well while
   the upload is in progress.
 
 It is an object operation, which a backend is passed
@@ -37,9 +39,10 @@ part's bytes.
 - The gateway relays a response only when it names the upload's status.
   One that does not is answered `501 NotImplemented`, with the reason as
   the cause for the observer.
-- Both `s3:GetObject` and `s3:GetIncompleteUpload` are required, whatever
-  the upload's state. A route therefore authorizes a list of unconditional
-  actions, where it had one.
+- `s3:GetObject`, `s3:GetObjectVersion` and `s3:GetIncompleteUpload` are
+  all required, whatever the bucket's versioning and the upload's state. A
+  route therefore authorizes a list of unconditional actions, where it had
+  one.
 - The gateway checks what S3 checks before the upload is looked at: the
   two parameters, the part number, and the conditional headers, which are
   refused rather than dropped. A `versionId` is refused as any query
@@ -57,11 +60,13 @@ part's bytes.
   `200`.
 - **Tell by the response's `Content-Type`.** S3 sends none on a GetPart;
   the status header is what the operation defines.
-- **Authorize `s3:GetIncompleteUpload` once the backend says the upload is
-  in progress.** That is S3's rule exactly, but it authorizes after the
-  hooks and the backend call, and `Op.Actions` would not list what the
-  request needed. Requiring both is the stricter reading: nobody reads an
-  unfinished upload on a grant to read objects.
+- **Authorize what the backend's answer shows to apply**
+  (`s3:GetIncompleteUpload` for an upload in progress, the version action
+  for a response with a version id). That is S3's rule exactly, but it
+  authorizes after the hooks and the backend call, `Op.Actions` would not
+  list what the request needed, and an upload in progress names no version
+  to tell a versioned bucket by. Requiring all three is the stricter
+  reading: no Deny that holds on S3 is passed here.
 - **Emulate it with ListParts and ranged reads.** A part of an upload in
   progress is not readable through any other operation.
 - **Serve completed uploads from `localbackend`.** Its books keep a
@@ -75,7 +80,9 @@ part's bytes.
   `localbackend`, and `501` on the other backends until they implement the
   operation; nothing changes here when one does.
 - A policy that granted `s3:GetObject` to another tenant does not open that
-  bucket's unfinished uploads. A completed upload's part needs
-  `s3:GetIncompleteUpload` too, which S3 does not ask for.
+  bucket's unfinished uploads, and a Deny on any of the three actions
+  refuses the read. A request needs more than on S3: both read actions
+  where S3 asks for one, and `s3:GetIncompleteUpload` for a completed
+  upload too.
 - `BackendClient` has a `GetPart` method, which an implementation outside
   this repository must add.
