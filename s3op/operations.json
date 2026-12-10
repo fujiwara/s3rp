@@ -766,6 +766,14 @@
       ]
     },
     {
+      "feature": "Reading a part of a multipart upload",
+      "kind": "object",
+      "operations": [
+        "GetPart"
+      ],
+      "note": "GetObject and HeadObject read a part of a completed object with partNumber"
+    },
+    {
       "feature": "Analytics, inventory, metrics and Intelligent-Tiering configurations",
       "kind": "bucket-configuration",
       "operations": [
@@ -795,6 +803,14 @@
         "PutBucketAbac"
       ],
       "note": "authorization is the gateway's own policy evaluation"
+    },
+    {
+      "feature": "Default storage class of a bucket",
+      "kind": "bucket-configuration",
+      "operations": [
+        "GetBucketDefaultStorageClass",
+        "PutBucketDefaultStorageClass"
+      ]
     },
     {
       "feature": "Static website hosting",
