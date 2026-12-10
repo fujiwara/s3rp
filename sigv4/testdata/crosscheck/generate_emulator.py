@@ -58,13 +58,15 @@ BUCKET = "crosscheck"
 # Wire forms of a path segment: canonical escapes, raw characters, escapes
 # in lower case, escaped unreserved characters, an encoded slash, dot
 # segments, an empty segment. No NUL: the emulator answers a key holding
-# one 400 whatever the signature.
+# one 400 whatever the signature. No raw "+": the emulator reads it as a
+# plus where Amazon S3 reads a space (probe_path.py), and the verifier
+# follows S3.
 PATH_TOKENS = [
     "photos", "backup-2026", "a", "0", "~user", "_x", "file.txt", "...",
     "..", ".", "", "%20", "%E3%81%82", "%7F", "%25",
     "a%2Ab", "a%27b", "%281%29", "%21x", "%24y", "%26z", "%3Deq", "%3Ac",
     "%40h", "a%2Bb", "trailing.", "-lead",
-    "a*b", "a'b", "(1)", "!x", "$y", "&z", "=eq", ":c", "@h", "a+b", "a,b;c",
+    "a*b", "a'b", "(1)", "!x", "$y", "&z", "=eq", ":c", "@h", "a,b;c",
     "%2F", "%2Fnested%2Fkey", "%3ac", "%e3%81%82", "%7Euser", "%41", "%2d",
 ]
 QUERIES = ["", "", "prefix=photos%2F", "list-type=2&prefix=a%2Bb", "marker=%E3%81%82"]

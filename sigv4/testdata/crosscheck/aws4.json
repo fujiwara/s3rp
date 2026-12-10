@@ -8,7 +8,7 @@
    "type": "presigned",
    "method": "HEAD",
    "host": "s3.example.com",
-   "uri": "/%281%29/(1)/%7Euser/%3Deq?prefix=&list-type=a%20b&X-Amz-Expires=516313&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID23PA10AF3QTR1I4V%2F20260801%2Fmoon-crater-7%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host%3Bx-amz-meta-empty&X-Amz-Signature=9588e933c4c15c3c108a05a554e8c7b869d0cac07eb4e741ad41219d513bad23",
+   "uri": "/%21x/!x/%7Euser/%3Deq?prefix=&list-type=a%20b&X-Amz-Expires=516313&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID23PA10AF3QTR1I4V%2F20260801%2Fmoon-crater-7%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host%3Bx-amz-meta-empty&X-Amz-Signature=851dac6221dc79690411d812ee3bf2c126163acfa77212b6b8d1b28129596964",
    "headers": [
     [
      "x-amz-meta-empty",
@@ -27,7 +27,7 @@
    "type": "presigned",
    "method": "GET",
    "host": "s3.example.com:8080",
-   "uri": "/%3Deq/:c/file.txt/!x?X-Amz-Expires=210394&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDB12AHG4QZAIOEFAA%2F20260801%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=content-type%3Bhost%3Bx-amz-meta-empty&X-Amz-Signature=1219bea8fae20c108bf95ac9829f1d705603ba4cbfa393bb2309e1f159b28d88",
+   "uri": "/%3Ac/@h/file.txt/$y?X-Amz-Expires=210394&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDB12AHG4QZAIOEFAA%2F20260801%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=content-type%3Bhost%3Bx-amz-meta-empty&X-Amz-Signature=9cc0976bed5658de601581f95c9f811aad75a19bc0477fb3a8559868503a39b7",
    "headers": [
     [
      "Content-Type",
@@ -108,7 +108,7 @@
    "type": "header",
    "method": "POST",
    "host": "s3.example.com:8080",
-   "uri": "/%2F/-lead/%2Fnested%2Fkey?a=%E3%81%82&empty=a%20b&prefix=%E3%81%82",
+   "uri": "/%2F/a*b/%2Fnested%2Fkey?a=%E3%81%82&empty=a%20b&prefix=%E3%81%82",
    "headers": [
     [
      "x-amz-meta-note",
@@ -128,7 +128,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDJ2ON4WSXRJJF96CU/20260801/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note;x-amz-security-token, Signature=aa1fb28908cb615e1032a1bea41ca27505c62047d98e88ef42833b21f516e638"
+     "AWS4-HMAC-SHA256 Credential=AKIDJ2ON4WSXRJJF96CU/20260801/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note;x-amz-security-token, Signature=2cb6e28d117909edf360f6048bf3af9de12d071a867f98ae0b7edeae95587e29"
     ]
    ],
    "access_key_id": "AKIDJ2ON4WSXRJJF96CU",
@@ -166,7 +166,7 @@
    "type": "header",
    "method": "PUT",
    "host": "s3.example.com:8080",
-   "uri": "/0/(1)/a'b?list-type=2",
+   "uri": "/0/(1)/(1)?list-type=2",
    "headers": [
     [
      "Content-Type",
@@ -182,7 +182,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDHXK9A2YX2SE4F2XA/20260801/moon-crater-7/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date, Signature=f6ee6a20ccd86e4d0d8b8f16d959630053b32d082ffe1dbbd26b8296d64883a6"
+     "AWS4-HMAC-SHA256 Credential=AKIDHXK9A2YX2SE4F2XA/20260801/moon-crater-7/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date, Signature=0c01637768998c548c6835462e73992e2dc933960b7db0a315daa80f9165c3bf"
     ]
    ],
    "access_key_id": "AKIDHXK9A2YX2SE4F2XA",
@@ -197,7 +197,7 @@
    "type": "presigned",
    "method": "PUT",
    "host": "s3.example.com:8080",
-   "uri": "/%2F/backup-2026/.../photos?list-type=100%25&q%20k=%2A&X-Amz-Expires=483420&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDI2RG4VZPBNYF8LI6%2F20260801%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host%3Bx-amz-meta-note&X-Amz-Signature=29af4dfacae02014cf1613d719d561200c3d6a88bcc9340864e91b862426131d",
+   "uri": "/%2F/a/.../photos?list-type=100%25&q%20k=%2A&X-Amz-Expires=483420&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDI2RG4VZPBNYF8LI6%2F20260801%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host%3Bx-amz-meta-note&X-Amz-Signature=a70b8662dcc3992484e87e5a1529419d1ee8ec11ac666a35b261aba54a41dc33",
    "headers": [
     [
      "x-amz-meta-note",
@@ -216,7 +216,7 @@
    "type": "presigned",
    "method": "HEAD",
    "host": "s3.example.com:8080",
-   "uri": "/%00/%20/a%2Ab?X-Amz-Expires=70645&X-Amz-Security-Token=Pfpnaqrl8GoE0NneqE0TUTqTwn7giXYQECUYueiSXc4gn5zqRsku10iUrZoMBEBIGfusHkOESSznSXya3&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDHIZTEKNDUOV8467J%2F20260801%2Fap-northeast-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=cache-control%3Bhost&X-Amz-Signature=f36c9bfc3b53b6c126ad2495b274c4a46fe5ac0150db86468d99c385873ca7ad",
+   "uri": "/%00/%E3%81%82/a%27b?X-Amz-Expires=70645&X-Amz-Security-Token=Pfpnaqrl8GoE0NneqE0TUTqTwn7giXYQECUYueiSXc4gn5zqRsku10iUrZoMBEBIGfusHkOESSznSXya3&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDHIZTEKNDUOV8467J%2F20260801%2Fap-northeast-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=cache-control%3Bhost&X-Amz-Signature=2ad55e5cd8b10f3b1d6ef230156669c151da70ee427dab70b944788084e2e804",
    "headers": [
     [
      "Cache-Control",
@@ -235,7 +235,7 @@
    "type": "header",
    "method": "PUT",
    "host": "s3.example.com",
-   "uri": "/%26z/a%27b/%2F/%21x?list-type=100%25",
+   "uri": "/%26z/a%27b/a+b/%24y?list-type=100%25",
    "headers": [
     [
      "X-Amz-Meta-Tag",
@@ -259,7 +259,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDA0C9C2FEE2XGYOUO/20260801/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-tag;x-amz-security-token, Signature=518b6adb19549c6facb8dd323ca06100459cb97716f887a7dfa0b0ce8c0c6465"
+     "AWS4-HMAC-SHA256 Credential=AKIDA0C9C2FEE2XGYOUO/20260801/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-tag;x-amz-security-token, Signature=80d6e99ec7316c6aba773f47d8d899d9ddb1f8f6e421a2c8c37257d1cacaa65d"
     ]
    ],
    "access_key_id": "AKIDA0C9C2FEE2XGYOUO",
@@ -274,7 +274,7 @@
    "type": "presigned",
    "method": "PUT",
    "host": "s3.example.com",
-   "uri": "/backup-2026/%2F/-lead/%3Deq?response-content-type=100%25&X-Amz-Expires=115337&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID088NQ1PBJGMBJ3XA%2F20260801%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=aaac9f4d618d745fd41950622b428bd11913153fababb03d63ba098535b23da1",
+   "uri": "/backup-2026/%2F/a*b/%3Ac?response-content-type=100%25&X-Amz-Expires=115337&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID088NQ1PBJGMBJ3XA%2F20260801%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=cb1ab21097aeacd0a93fb29ff617d2dc4541b7d80651a5e86ce69ce792cd2bb7",
    "headers": [],
    "access_key_id": "AKID088NQ1PBJGMBJ3XA",
    "secret_access_key": "4L63NIV3Qsc//0KUPZ3LaVEjirTgoPnhLzHUfip9",
@@ -329,7 +329,7 @@
    "type": "header",
    "method": "DELETE",
    "host": "s3.example.com:8080",
-   "uri": "/a*b/photos/%e3%81%82?empty=%2A&q%20k=~",
+   "uri": "/a'b/photos/%e3%81%82?empty=%2A&q%20k=~",
    "headers": [
     [
      "x-amz-meta-empty",
@@ -345,7 +345,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDFCLTUZ7JZU7EUQKJ/20260801/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=ee04734403c0f3d0bd1b45151fd964e41eb8fa995a611459735d3fd1a589d5a1"
+     "AWS4-HMAC-SHA256 Credential=AKIDFCLTUZ7JZU7EUQKJ/20260801/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=daa5e837b7436a35e6d3d4f7d95c0e30d449f476a3b2389b41e17be40a533dcf"
     ]
    ],
    "access_key_id": "AKIDFCLTUZ7JZU7EUQKJ",
@@ -360,7 +360,7 @@
    "type": "presigned",
    "method": "HEAD",
    "host": "s3.example.com",
-   "uri": "/=eq/a%2Bb/:c?marker=a%2Fb&X-Amz-Expires=33995&X-Amz-Security-Token=etUtLuBx3Sgw4H3VzlEsxlIL0%2BTZUGJwTXSA4ywJCv87pRQv9S4Gax1SLKi7KMdLwy0m1tKRYoLqBYtP3HuI%3DuzCEl%3DQeOEPDxH%2FV0ge&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDZW59LZB02MZDLSS8%2F20260801%2Fmoon-crater-7%2Fs3%2Faws4_request&X-Amz-SignedHeaders=cache-control%3Bhost%3Bx-amz-meta-empty%3Bx-amz-meta-tag&X-Amz-Signature=389c234c79f44cfbf0099a79ecea3cc526ca1101ef9a31de96e12aa7223a35a1",
+   "uri": "/:c/a%2Bb/@h?marker=a%2Fb&X-Amz-Expires=33995&X-Amz-Security-Token=etUtLuBx3Sgw4H3VzlEsxlIL0%2BTZUGJwTXSA4ywJCv87pRQv9S4Gax1SLKi7KMdLwy0m1tKRYoLqBYtP3HuI%3DuzCEl%3DQeOEPDxH%2FV0ge&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDZW59LZB02MZDLSS8%2F20260801%2Fmoon-crater-7%2Fs3%2Faws4_request&X-Amz-SignedHeaders=cache-control%3Bhost%3Bx-amz-meta-empty%3Bx-amz-meta-tag&X-Amz-Signature=37b49d16a9174aafca721c5f1dfbe532a624cb54b3c572e4fba42b98143369f4",
    "headers": [
     [
      "x-amz-meta-empty",
@@ -387,7 +387,7 @@
    "type": "header",
    "method": "POST",
    "host": "storage.internal",
-   "uri": "/a*b/%281%29/%20/~user?response-content-type=&a=",
+   "uri": "/a'b/%281%29/%20/~user?response-content-type=&a=",
    "headers": [
     [
      "x-amz-meta-empty",
@@ -411,7 +411,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID4WVCHPEKFJMMXJPM/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-tag;x-amz-security-token, Signature=b3809c5f4e61d389681990340cc928a6b3bc28426b7e52a55e7f77aeb4ca2222"
+     "AWS4-HMAC-SHA256 Credential=AKID4WVCHPEKFJMMXJPM/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-tag;x-amz-security-token, Signature=3c19346b99a9779937e5b92d910cdc51ee586e497039491dd8c6a0efd27ab79a"
     ]
    ],
    "access_key_id": "AKID4WVCHPEKFJMMXJPM",
@@ -426,7 +426,7 @@
    "type": "header",
    "method": "POST",
    "host": "storage.internal",
-   "uri": "//?a=a%2Fb",
+   "uri": "/%20/?a=a%2Fb",
    "headers": [
     [
      "x-amz-meta-empty",
@@ -442,7 +442,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDWTRDL12JSPXR81SV/20260801/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=f9cd082d353ad7536d182dd2f6b7daca8da48c998fd38ff19f4de37f2d15a9c7"
+     "AWS4-HMAC-SHA256 Credential=AKIDWTRDL12JSPXR81SV/20260801/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=8043f8acc47f786fae4763d0f979b32da1567b35d89ee591cb6715b7d89fddbf"
     ]
    ],
    "access_key_id": "AKIDWTRDL12JSPXR81SV",
@@ -471,7 +471,7 @@
    "type": "presigned",
    "method": "GET",
    "host": "s3.example.com:8080",
-   "uri": "/%40h/%40h?X-Amz-Expires=84965&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID2QNAMZUR6F1EW95G%2F20260801%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=cache-control%3Bcontent-type%3Bhost&X-Amz-Signature=2f73cb42bf3e8ff85a982500e1a479534d8deac084bcf2bcaf6c51d2d5dfc0dd",
+   "uri": "/a%2Bb/a%2Bb?X-Amz-Expires=84965&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID2QNAMZUR6F1EW95G%2F20260801%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=cache-control%3Bcontent-type%3Bhost&X-Amz-Signature=09665497f4608b1edb9ef97c94ea930a81f1bb0e4187461e99a0158049f15c90",
    "headers": [
     [
      "Cache-Control",
@@ -494,7 +494,7 @@
    "type": "header",
    "method": "DELETE",
    "host": "storage.internal",
-   "uri": "/%26z/%7F/.?q%20k=a%2Bb",
+   "uri": "/%3Deq/%25/.?q%20k=a%2Bb",
    "headers": [
     [
      "X-Amz-Meta-Tag",
@@ -514,7 +514,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDKH0VQLJY6N9SU3HZ/20260801/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note;x-amz-meta-tag, Signature=7c8146e87f44a20b60f80a9177e76fefd0e77797e9185ea1054c3b20e8abd849"
+     "AWS4-HMAC-SHA256 Credential=AKIDKH0VQLJY6N9SU3HZ/20260801/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note;x-amz-meta-tag, Signature=4bef55f944274c1e5f1c5d74d642165555603d68300167a5db01e336a20c4abc"
     ]
    ],
    "access_key_id": "AKIDKH0VQLJY6N9SU3HZ",
@@ -548,7 +548,7 @@
    "type": "presigned",
    "method": "POST",
    "host": "s3.example.com:8080",
-   "uri": "//:c?response-content-type=a%20b&a=a%20b&q%20k=a%2Bb&X-Amz-Expires=537293&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID94FTA0RWX2OOQY7L%2F20260801%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=cd3d00e663f0eef56600f4ece1564c6bb15fc9f0a7ab3256069512e630270992",
+   "uri": "/%20/@h?response-content-type=a%20b&a=a%20b&q%20k=a%2Bb&X-Amz-Expires=537293&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID94FTA0RWX2OOQY7L%2F20260801%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=02e9d574ff1bc6f5d562726aa6b14cec67f9f4ec12d2bb8512ec68a191058729",
    "headers": [],
    "access_key_id": "AKID94FTA0RWX2OOQY7L",
    "secret_access_key": "ktFrbNnqQIv5TJrwVoJ3E6RDEjNpOl/mqj8llKTP",
@@ -562,7 +562,7 @@
    "type": "header",
    "method": "HEAD",
    "host": "storage.internal",
-   "uri": "/%3Deq/0/a*b/%24y",
+   "uri": "/%3Ac/0/a*b/%24y",
    "headers": [
     [
      "x-amz-meta-empty",
@@ -590,7 +590,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDED5Z144YM9CJ4FR9/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-tag;x-amz-security-token, Signature=9f70970a83d1cd3f8c8eec6d8ed08d3f8dc5170d7d3f0fa72da17c6889a6890a"
+     "AWS4-HMAC-SHA256 Credential=AKIDED5Z144YM9CJ4FR9/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-tag;x-amz-security-token, Signature=e8126effc7a2dd48b2fc5a612b4e0a6eee10b575c9c7757cea14c8e4029f9066"
     ]
    ],
    "access_key_id": "AKIDED5Z144YM9CJ4FR9",
@@ -605,7 +605,7 @@
    "type": "header",
    "method": "POST",
    "host": "s3.example.com",
-   "uri": "/%e3%81%82/=eq",
+   "uri": "/%e3%81%82/:c",
    "headers": [
     [
      "Content-Type",
@@ -625,7 +625,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID5IGTSISVR2YMXN8D/20260801/eu-central-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=10d6821496a1ab536118f64f5610ae5a83e27f5ad605a863410100faa63abab7"
+     "AWS4-HMAC-SHA256 Credential=AKID5IGTSISVR2YMXN8D/20260801/eu-central-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=ab341df8f446e93ba59a54cb9c360cd1708caf686ac7af57eae52f76a2900e8f"
     ]
    ],
    "access_key_id": "AKID5IGTSISVR2YMXN8D",
@@ -654,7 +654,7 @@
    "type": "presigned",
    "method": "POST",
    "host": "s3.example.com",
-   "uri": "/trailing./%2F/a%2Ab/%281%29?empty=2&q%20k=a%2Bb&prefix=%2A&X-Amz-Expires=343130&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDJLC57CLNYQH5DKUI%2F20260801%2Fap-northeast-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=cache-control%3Bhost&X-Amz-Signature=815154b115ebe1978178b2c20829dea335a624dc1fe4273c23f424d2049d16b0",
+   "uri": "/trailing./%2F/a%27b/%281%29?empty=2&q%20k=a%2Bb&prefix=%2A&X-Amz-Expires=343130&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDJLC57CLNYQH5DKUI%2F20260801%2Fap-northeast-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=cache-control%3Bhost&X-Amz-Signature=d008882d1d96af042453ca3e9d3227c0e07d9524a1fdfb341b137873d3ee65af",
    "headers": [
     [
      "Cache-Control",
@@ -704,7 +704,7 @@
    "type": "header",
    "method": "GET",
    "host": "s3.example.com:8080",
-   "uri": "/%281%29/%2Fnested%2Fkey/%3Ac/a%2Ab?response-content-type=~&prefix=photos%2F&list-type=a%2Fb",
+   "uri": "/%21x/%2Fnested%2Fkey/%40h/a%27b?response-content-type=~&prefix=photos%2F&list-type=a%2Fb",
    "headers": [
     [
      "x-amz-meta-empty",
@@ -728,7 +728,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDZMADRKQ538VGB7S2/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-note, Signature=4fd6a028f54bbce480ccd5ea86e61666174ab5b1b3a52c530bcf64cde2067a37"
+     "AWS4-HMAC-SHA256 Credential=AKIDZMADRKQ538VGB7S2/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-note, Signature=50496f591bc3fa2c6d8f627358ee929989a9dbb814cd4c162e847ee2e2d995ff"
     ]
    ],
    "access_key_id": "AKIDZMADRKQ538VGB7S2",
@@ -743,7 +743,7 @@
    "type": "presigned",
    "method": "GET",
    "host": "s3.example.com",
-   "uri": "/$y/photos/%3Deq/%40h?a=text%2Fplain&X-Amz-Expires=212368&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID99F6Z6AIFGPOR3KH%2F20260801%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Signature=830c67a3c620a9ade01aa03fb6c799856e3866cd59c8342afce95e3951715259",
+   "uri": "/&z/photos/%3Ac/a%2Bb?a=text%2Fplain&X-Amz-Expires=212368&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID99F6Z6AIFGPOR3KH%2F20260801%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Signature=e150cb766edc432b99aef8c13af4aecbe3206a64d241dbe090a7e09acd6d98b2",
    "headers": [
     [
      "Content-Type",
@@ -781,7 +781,7 @@
    "type": "header",
    "method": "PUT",
    "host": "s3.example.com",
-   "uri": "/!x/@h/trailing.",
+   "uri": "/$y/a+b/-lead",
    "headers": [
     [
      "Content-Type",
@@ -805,7 +805,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDAHNI7SI30P1SN5PV/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag;x-amz-security-token, Signature=6ee1d235bba9c1ec39b0e6140678e0a685971caad2b43f1f4900361119bdb0a7"
+     "AWS4-HMAC-SHA256 Credential=AKIDAHNI7SI30P1SN5PV/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag;x-amz-security-token, Signature=8a78279758a27cfad81bfe90d4f789a193c62d922bf08d7c431f0dadb6cd74cb"
     ]
    ],
    "access_key_id": "AKIDAHNI7SI30P1SN5PV",
@@ -820,7 +820,7 @@
    "type": "header",
    "method": "HEAD",
    "host": "s3.example.com",
-   "uri": "/a*b/%20/a%27b/%e3%81%82?response-content-type=~&empty=a%2Fb&a=a%2Bb",
+   "uri": "/a'b/%E3%81%82/%281%29/%e3%81%82?response-content-type=~&empty=a%2Fb&a=a%2Bb",
    "headers": [
     [
      "X-Amz-Content-Sha256",
@@ -832,7 +832,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDHVOD2CEUNGDJ2XTW/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=d1ef26735dac51a793e6f3a2fdd8dae70e742bf4038c3f966dcfa2b4cd821bcb"
+     "AWS4-HMAC-SHA256 Credential=AKIDHVOD2CEUNGDJ2XTW/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=e4ece331af0f721d547db31329d7c2aa24cc2e52c874d4c4ccd0bcb78cc04b44"
     ]
    ],
    "access_key_id": "AKIDHVOD2CEUNGDJ2XTW",
@@ -847,7 +847,7 @@
    "type": "header",
    "method": "DELETE",
    "host": "s3.example.com:8080",
-   "uri": "/:c/a/(1)/%20?list-type=~&empty=%E3%81%82",
+   "uri": "/:c/a/(1)/%E3%81%82?list-type=~&empty=%E3%81%82",
    "headers": [
     [
      "Cache-Control",
@@ -867,7 +867,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDL347S6GRWLYW7Y5P/20260801/eu-central-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-security-token, Signature=e83a31f4b4cf187127b96e28c841fa7c9a376d9ac6e72667e742f48ed7e4be64"
+     "AWS4-HMAC-SHA256 Credential=AKIDL347S6GRWLYW7Y5P/20260801/eu-central-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-security-token, Signature=5b49fde17add18d47b8cb532ab936135d6f755991a8c5e432ef0cd167ee2f53d"
     ]
    ],
    "access_key_id": "AKIDL347S6GRWLYW7Y5P",
@@ -882,7 +882,7 @@
    "type": "header",
    "method": "HEAD",
    "host": "s3.example.com",
-   "uri": "/%20/%26z",
+   "uri": "/%E3%81%82/%3Deq",
    "headers": [
     [
      "X-Amz-Content-Sha256",
@@ -894,7 +894,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID6Q6I5LVF9EEPQAIL/20260801/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=4a78b64792b3dc89a77f34f83410a53d71f506acb4c866cba0aea93ff0688a76"
+     "AWS4-HMAC-SHA256 Credential=AKID6Q6I5LVF9EEPQAIL/20260801/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=13c67b0020558cedfcc14b44866aed2220ce2e2c8a7e4b9a851aac1884fd30c2"
     ]
    ],
    "access_key_id": "AKID6Q6I5LVF9EEPQAIL",
@@ -909,7 +909,7 @@
    "type": "presigned",
    "method": "GET",
    "host": "s3.example.com:8080",
-   "uri": "/%3Ac/!x/trailing./..?prefix=photos%2F&empty=a%2Fb&a=100%25&X-Amz-Expires=202018&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDY8E97ASU611UVDU9%2F20260801%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host%3Bx-amz-meta-tag&X-Amz-Signature=d5171eb1d8a4d84b9f10fe52272d077c2dacb389322830929f4c97e54afb63f2",
+   "uri": "/%3Ac/$y/-lead/..?prefix=photos%2F&empty=a%2Fb&a=100%25&X-Amz-Expires=202018&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDY8E97ASU611UVDU9%2F20260801%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host%3Bx-amz-meta-tag&X-Amz-Signature=b42e77a61ce334e1b9f3323209d207034f1b02e16016fc42662bb282deb55c7c",
    "headers": [
     [
      "X-Amz-Meta-Tag",
@@ -928,7 +928,7 @@
    "type": "presigned",
    "method": "HEAD",
    "host": "s3.example.com:8080",
-   "uri": "/trailing.//%E3%81%82?marker=a%20b&response-content-type=%2A&X-Amz-Expires=560305&X-Amz-Security-Token=B1wiuWLc11q7SwC%3DVfYE3fMv6CbSxFG4QldE5YhoVMMRLBKOGsy%2F2TlpDWzFMqd7DmyG%2BVIXysoJBG%2Fq2Fg%2Fwqu1ekMAR6Mp%2FF13L6vM&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID3QAWGNGESAB9B754%2F20260801%2Fmoon-crater-7%2Fs3%2Faws4_request&X-Amz-SignedHeaders=content-type%3Bhost%3Bx-amz-meta-note&X-Amz-Signature=f463e9ffa314a107b2035b2ff74e652da62026d28146c1cc33f0b3ec96e7ce21",
+   "uri": "/-lead//%E3%81%82?marker=a%20b&response-content-type=%2A&X-Amz-Expires=560305&X-Amz-Security-Token=B1wiuWLc11q7SwC%3DVfYE3fMv6CbSxFG4QldE5YhoVMMRLBKOGsy%2F2TlpDWzFMqd7DmyG%2BVIXysoJBG%2Fq2Fg%2Fwqu1ekMAR6Mp%2FF13L6vM&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID3QAWGNGESAB9B754%2F20260801%2Fmoon-crater-7%2Fs3%2Faws4_request&X-Amz-SignedHeaders=content-type%3Bhost%3Bx-amz-meta-note&X-Amz-Signature=6d5031a26cd353ed86dc2de754572bf5dc9b446b4d98e8cb7573fbadb0dc7ac7",
    "headers": [
     [
      "Content-Type",
@@ -951,7 +951,7 @@
    "type": "presigned",
    "method": "HEAD",
    "host": "s3.example.com:8080",
-   "uri": "/(1)/%40h/%E3%81%82/%3Deq?prefix=~&marker=text%2Fplain&X-Amz-Expires=219394&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDLLVUSH29B06ARB16%2F20260801%2Fap-northeast-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Signature=905429f77388b7289210f9389ea4b8f3b012123812fe3512a8930e6b29cdf950",
+   "uri": "/!x/%40h/%E3%81%82/%3Deq?prefix=~&marker=text%2Fplain&X-Amz-Expires=219394&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDLLVUSH29B06ARB16%2F20260801%2Fap-northeast-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Signature=1e2ac16d372f996ab2832f314a2fb4b7806fba3c6f804912614e4e210953dab7",
    "headers": [
     [
      "Content-Type",
@@ -970,7 +970,7 @@
    "type": "header",
    "method": "POST",
    "host": "storage.internal",
-   "uri": "/a%27b?a=%2A&list-type=a%2Bb",
+   "uri": "/%281%29?a=%2A&list-type=a%2Bb",
    "headers": [
     [
      "x-amz-meta-note",
@@ -994,7 +994,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID3W4XQV2TDFMXH7QU/20260801/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note;x-amz-meta-tag;x-amz-security-token, Signature=0badc564d496b3998361c6bba4afef837f0f5d667ed1bc812f430f3b0156ad4d"
+     "AWS4-HMAC-SHA256 Credential=AKID3W4XQV2TDFMXH7QU/20260801/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note;x-amz-meta-tag;x-amz-security-token, Signature=2b8c34a6f17ccb30ecc312e4dca07997d227e7902a8f489f681ebceafcd3cce9"
     ]
    ],
    "access_key_id": "AKID3W4XQV2TDFMXH7QU",
@@ -1032,7 +1032,7 @@
    "type": "presigned",
    "method": "PUT",
    "host": "storage.internal",
-   "uri": "/./&z/%3Deq/%40h?empty=&X-Amz-Expires=120554&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID9LI7EK2RSASD3IR3%2F20260801%2Fap-northeast-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=content-type%3Bhost%3Bx-amz-meta-empty&X-Amz-Signature=4d1033866e03c3e38bf0800eac87223c228d4b7ac42c4082344ccb245034b023",
+   "uri": "/./=eq/%3Deq/%40h?empty=&X-Amz-Expires=120554&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID9LI7EK2RSASD3IR3%2F20260801%2Fap-northeast-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=content-type%3Bhost%3Bx-amz-meta-empty&X-Amz-Signature=6c5be93dc403aafaccb16396822da6ce8bd8bd2da22970794025abd7eeb0029c",
    "headers": [
     [
      "Content-Type",
@@ -1055,7 +1055,7 @@
    "type": "presigned",
    "method": "HEAD",
    "host": "s3.example.com:8080",
-   "uri": "/$y?prefix=%2A&marker=100%25&X-Amz-Expires=235854&X-Amz-Security-Token=aA4CFtoei%2FFFYuXW8PSjkZBO6JgNvbzSRcbOlgyzIWInHEYVj31xnNOVJewTmRq4DylxRfZpmytQD6MalsvL%2F6bQ667hd9c3Ip37oNxeomY%3DGhiMk&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID0M74VC1SWJ59FHVU%2F20260801%2Fap-northeast-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=daf53316ed22711c2a615961309875833a2f22eb9eaa8285ecea6a9a2ca0d8f4",
+   "uri": "/&z?prefix=%2A&marker=100%25&X-Amz-Expires=235854&X-Amz-Security-Token=aA4CFtoei%2FFFYuXW8PSjkZBO6JgNvbzSRcbOlgyzIWInHEYVj31xnNOVJewTmRq4DylxRfZpmytQD6MalsvL%2F6bQ667hd9c3Ip37oNxeomY%3DGhiMk&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID0M74VC1SWJ59FHVU%2F20260801%2Fap-northeast-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=220c4d0d287cc5e3b4e4af0c5b080ca5e418b767b77a51afd84c67e1fc400e67",
    "headers": [],
    "access_key_id": "AKID0M74VC1SWJ59FHVU",
    "secret_access_key": "ZOJnKFx4c0jh7bmXruYGtn6EvpqWGewuHdFXjPCw",
@@ -1069,7 +1069,7 @@
    "type": "header",
    "method": "DELETE",
    "host": "s3.example.com",
-   "uri": "/%E3%81%82/0/a%27b/%E3%81%82?empty=~&q%20k=100%25",
+   "uri": "/%E3%81%82/0/%281%29/%E3%81%82?empty=~&q%20k=100%25",
    "headers": [
     [
      "X-Amz-Meta-Tag",
@@ -1089,7 +1089,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDJXDHC037BCQX2ET5/20260801/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag;x-amz-security-token, Signature=175ddca64622e4edfe2cbd6557a8963eb4acde4bdc251b872a2ecb99874fd431"
+     "AWS4-HMAC-SHA256 Credential=AKIDJXDHC037BCQX2ET5/20260801/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag;x-amz-security-token, Signature=b970cf9627f0b64d8ad6701a1df48d3b149728ae0c983b116eb3bddd6a42a887"
     ]
    ],
    "access_key_id": "AKIDJXDHC037BCQX2ET5",
@@ -1104,7 +1104,7 @@
    "type": "presigned",
    "method": "PUT",
    "host": "s3.example.com:8080",
-   "uri": "/a/photos/&z/%3Deq?q%20k=%E3%81%82&X-Amz-Expires=534462&X-Amz-Security-Token=rBfM%3D%2Ft9uVypfj5y4m4gn0eUhviRKB80%2BtI0bIseqwVkVAw%2FEIinPOZzJpvPuy8ZwQRgF0UqJ%3Dc4plL6MZEHbnwDX2TT3XZLP%3D8wN0ZJonI6cia5q62tLSJo4RIVKpwqyzy1VpY%3DAy4S4kc0hTztrLUBxx1tIzos3j9Ez7jxOJfMMAS%2BmLBuZd4qU0wiDPdiNq8Ns4ol&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDXQENOULZ45J9KUV6%2F20260801%2Fap-northeast-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=4bb0657428d1de1d4f5aebbebd135825711625cd20ca681a46389b3f74f04351",
+   "uri": "/a/photos/=eq/%3Ac?q%20k=%E3%81%82&X-Amz-Expires=534462&X-Amz-Security-Token=rBfM%3D%2Ft9uVypfj5y4m4gn0eUhviRKB80%2BtI0bIseqwVkVAw%2FEIinPOZzJpvPuy8ZwQRgF0UqJ%3Dc4plL6MZEHbnwDX2TT3XZLP%3D8wN0ZJonI6cia5q62tLSJo4RIVKpwqyzy1VpY%3DAy4S4kc0hTztrLUBxx1tIzos3j9Ez7jxOJfMMAS%2BmLBuZd4qU0wiDPdiNq8Ns4ol&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDXQENOULZ45J9KUV6%2F20260801%2Fap-northeast-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=f75d9d2d4fab51b4214dc0c8bac46e88d5e778e28ab62d580bda2fe75fa631ea",
    "headers": [],
    "access_key_id": "AKIDXQENOULZ45J9KUV6",
    "secret_access_key": "qcPpECmafpvUcsYFdIXUt/MC8Fri3xbdJl27EXhg",
@@ -1132,7 +1132,7 @@
    "type": "header",
    "method": "HEAD",
    "host": "s3.example.com:8080",
-   "uri": "/@h/%7F/-lead/&z?a=a%2Fb&prefix=a%20b",
+   "uri": "/a+b/%25/-lead/=eq?a=a%2Fb&prefix=a%20b",
    "headers": [
     [
      "X-Amz-Meta-Tag",
@@ -1152,7 +1152,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDMXBR7S2G4LHH6I51/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag;x-amz-security-token, Signature=c8680926225251f6286a465e363c41e9f45451ee159e9c99e5a1c6a85e7de753"
+     "AWS4-HMAC-SHA256 Credential=AKIDMXBR7S2G4LHH6I51/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag;x-amz-security-token, Signature=edb13dcc7cf77070d5a16e3554dd143aacaf63fc4afa4daa44c088ab584b04b0"
     ]
    ],
    "access_key_id": "AKIDMXBR7S2G4LHH6I51",
@@ -1167,7 +1167,7 @@
    "type": "presigned",
    "method": "DELETE",
    "host": "storage.internal",
-   "uri": "/photos/-lead/%40h?q%20k=~&prefix=100%25&X-Amz-Expires=183311&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDMG7IXJU81G58MOYX%2F20260801%2Fmoon-crater-7%2Fs3%2Faws4_request&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Signature=a06eb9424f74225989c7a39bcf5725317930f2c4c318fbd285062fde98fd09fb",
+   "uri": "/photos/-lead/a%2Bb?q%20k=~&prefix=100%25&X-Amz-Expires=183311&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDMG7IXJU81G58MOYX%2F20260801%2Fmoon-crater-7%2Fs3%2Faws4_request&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Signature=7599918549f9bfda4e4b2aaba3aadd985ee58d3a840a7937090a01cbfff06d11",
    "headers": [
     [
      "Content-Type",
@@ -1186,7 +1186,7 @@
    "type": "presigned",
    "method": "GET",
    "host": "s3.example.com:8080",
-   "uri": "/?marker=%2A&prefix=~&q%20k=photos%2F&X-Amz-Expires=159109&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDCK2NH2X3HKX54ZCX%2F20260801%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=c900fc75c33eef57b83037a585f83b17084f8227b7309163aefa7d64bbd280ce",
+   "uri": "/%20?marker=%2A&prefix=~&q%20k=photos%2F&X-Amz-Expires=159109&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDCK2NH2X3HKX54ZCX%2F20260801%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=531ba67320955f3330b8f3ec4ead6586bc3bf1bf8fbcf724ad6230331c4576a0",
    "headers": [],
    "access_key_id": "AKIDCK2NH2X3HKX54ZCX",
    "secret_access_key": "wbsMnnAiyoLNB7jrfR6Deumj5TEPyKZFc/KmDWmE",
@@ -1200,7 +1200,7 @@
    "type": "header",
    "method": "HEAD",
    "host": "s3.example.com:8080",
-   "uri": "/%24y/%24y/~user?list-type=%E3%81%82",
+   "uri": "/%26z/%24y/~user?list-type=%E3%81%82",
    "headers": [
     [
      "X-Amz-Meta-Tag",
@@ -1224,7 +1224,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID8YT49EICB8NVTT37/20260801/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-tag;x-amz-security-token, Signature=0344a033950c006c448e28d4706893936804422912ad67193cf4dbdddcff43aa"
+     "AWS4-HMAC-SHA256 Credential=AKID8YT49EICB8NVTT37/20260801/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-tag;x-amz-security-token, Signature=f1f73a64143584623fd057a7e96ccb8c9136382e3489ffc7ca41e52527a7cbfd"
     ]
    ],
    "access_key_id": "AKID8YT49EICB8NVTT37",
@@ -1239,7 +1239,7 @@
    "type": "header",
    "method": "GET",
    "host": "storage.internal",
-   "uri": "/a*b?a=%2A&list-type=",
+   "uri": "/a'b?a=%2A&list-type=",
    "headers": [
     [
      "X-Amz-Content-Sha256",
@@ -1251,7 +1251,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDWVSR3MGUI69UPE1H/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=540673bd9bb5ce6208727d4df389bb6bdbf9e21b573528a2eb5a290566b9305e"
+     "AWS4-HMAC-SHA256 Credential=AKIDWVSR3MGUI69UPE1H/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=8f82c691d937261c3baa0bb4bd3c1fb17939f68cf39174432320f1e46a6ce2df"
     ]
    ],
    "access_key_id": "AKIDWVSR3MGUI69UPE1H",
@@ -1266,7 +1266,7 @@
    "type": "presigned",
    "method": "PUT",
    "host": "s3.example.com",
-   "uri": "/./%26z/a%27b?empty=%E3%81%82&response-content-type=2&X-Amz-Expires=15642&X-Amz-Security-Token=WMOfPps%2F%2BWG7O2gc3KKT%2FAxe%2Bs1EHU%2FqXK2uO0blq1g9ooHuJ0%2BCilpmN1jyDxYx%2B77uGWuZLdylZyIBVCJYk91kykJDKAQvhTkNRE9Yv%2F1BHGA2JTM89mfrG6rPilcjYHoHKWcqPIFU3wvsCtFq5bYLvxGJbAw4slLXQ&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDI7T8MV0MZ2CK5NZP%2F20260801%2Fmoon-crater-7%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=50ddb1f83aab5d4795452c085a4b9fae4b14e77267e575934e300a697e30a5a9",
+   "uri": "/./%3Deq/%281%29?empty=%E3%81%82&response-content-type=2&X-Amz-Expires=15642&X-Amz-Security-Token=WMOfPps%2F%2BWG7O2gc3KKT%2FAxe%2Bs1EHU%2FqXK2uO0blq1g9ooHuJ0%2BCilpmN1jyDxYx%2B77uGWuZLdylZyIBVCJYk91kykJDKAQvhTkNRE9Yv%2F1BHGA2JTM89mfrG6rPilcjYHoHKWcqPIFU3wvsCtFq5bYLvxGJbAw4slLXQ&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDI7T8MV0MZ2CK5NZP%2F20260801%2Fmoon-crater-7%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=45ca20024a76122adf1f206d1ef83157803673d402404661c6944e6f8771f70e",
    "headers": [],
    "access_key_id": "AKIDI7T8MV0MZ2CK5NZP",
    "secret_access_key": "dJw95m/u5P5mfQDwr7D8xJ8R+AiXrMVwA3rBIwrG",
@@ -1303,7 +1303,7 @@
    "type": "presigned",
    "method": "POST",
    "host": "s3.example.com",
-   "uri": "/0/%25/a%2Ab/%7Euser?list-type=~&response-content-type=a%2Bb&a=text%2Fplain&X-Amz-Expires=483131&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID9ZFCC08JVPQQ02ZK%2F20260801%2Fmoon-crater-7%2Fs3%2Faws4_request&X-Amz-SignedHeaders=cache-control%3Bhost&X-Amz-Signature=753f3d103f7715082ba12dd1eb518f5bf2be2b05dadb13de7dcfdced919b335c",
+   "uri": "/0/a%2Ab/a%27b/%7Euser?list-type=~&response-content-type=a%2Bb&a=text%2Fplain&X-Amz-Expires=483131&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID9ZFCC08JVPQQ02ZK%2F20260801%2Fmoon-crater-7%2Fs3%2Faws4_request&X-Amz-SignedHeaders=cache-control%3Bhost&X-Amz-Signature=3156fa0b57d9e07a83af1aca7e5393dc706691940512659d3e14c4c983d88452",
    "headers": [
     [
      "Cache-Control",
@@ -1322,7 +1322,7 @@
    "type": "presigned",
    "method": "GET",
    "host": "s3.example.com",
-   "uri": "/%00/:c/%3Deq/a'b?X-Amz-Expires=312981&X-Amz-Security-Token=ZfiEvAiCp%3DFKNFnzZdYpVWLEwCK9JUO%2BtD5tvVFDIjQUu2zB%3DCzErEho3nCG9s%2Bw7cRbasa0j6UpadJcFAOhfyk4i2DM%3D1cKUS5FcIOb1236EZYK%3D6%2F4Ijy8kMnNxb&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDCE6KMFNMDKC16L4C%2F20260801%2Fap-northeast-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=a984e0533f90c016bd088b233d25c601a75ebbb079c7ac5a7b6b837128a44101",
+   "uri": "/%7F/@h/%3Deq/a'b?X-Amz-Expires=312981&X-Amz-Security-Token=ZfiEvAiCp%3DFKNFnzZdYpVWLEwCK9JUO%2BtD5tvVFDIjQUu2zB%3DCzErEho3nCG9s%2Bw7cRbasa0j6UpadJcFAOhfyk4i2DM%3D1cKUS5FcIOb1236EZYK%3D6%2F4Ijy8kMnNxb&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDCE6KMFNMDKC16L4C%2F20260801%2Fap-northeast-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=026a004851e7ae60ce0ece9d54624431d8114b893751f1cbc7dac69a035aa92f",
    "headers": [],
    "access_key_id": "AKIDCE6KMFNMDKC16L4C",
    "secret_access_key": "gigxwtuS2c8NDKQ0wZb6LzE4hPU3hoejAzFDCEHY",
@@ -1336,7 +1336,7 @@
    "type": "presigned",
    "method": "GET",
    "host": "storage.internal",
-   "uri": "/.../$y/=eq/$y?a=photos%2F&X-Amz-Expires=483347&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDOYS8TCZ6XNIZ3S68%2F20260801%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=6867d523523693ba0d0d4e523472e3463ff9d69aad94de886e2bd9e41d0b2c31",
+   "uri": "/.../$y/:c/&z?a=photos%2F&X-Amz-Expires=483347&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDOYS8TCZ6XNIZ3S68%2F20260801%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=784dd7a6b9c11b2291f965e5757e8392ee0b25fcec01bd796dd8b8f8018a4201",
    "headers": [],
    "access_key_id": "AKIDOYS8TCZ6XNIZ3S68",
    "secret_access_key": "oQs2LCJ28D/bDN+ph4UyE8Arqe5oUer0U4mAVI/B",
@@ -1350,7 +1350,7 @@
    "type": "header",
    "method": "PUT",
    "host": "s3.example.com",
-   "uri": "/a'b/%281%29/%20/a*b?empty=~",
+   "uri": "/(1)/%281%29/%20/a*b?empty=~",
    "headers": [
     [
      "x-amz-meta-empty",
@@ -1370,7 +1370,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDR9QA7I9YJ0MICLCS/20260801/moon-crater-7/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=c419187f46058d8581d86d81fc1f856ac5f54bde81d93d5785eba36efd2cb29c"
+     "AWS4-HMAC-SHA256 Credential=AKIDR9QA7I9YJ0MICLCS/20260801/moon-crater-7/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=f8de3d8badc66480ce48d8ae3b654e0b7f2370fe6caf45ec8e3d2557fd0a824f"
     ]
    ],
    "access_key_id": "AKIDR9QA7I9YJ0MICLCS",
@@ -1385,7 +1385,7 @@
    "type": "header",
    "method": "DELETE",
    "host": "storage.internal",
-   "uri": "/=eq/%25",
+   "uri": "/:c/%25",
    "headers": [
     [
      "Cache-Control",
@@ -1405,7 +1405,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDM2RZPIMX3JBN2JNR/20260801/moon-crater-7/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=e077ae46e3386b2162454fe1cab7219586293a01793487d43ad948718c3532fd"
+     "AWS4-HMAC-SHA256 Credential=AKIDM2RZPIMX3JBN2JNR/20260801/moon-crater-7/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=4738ac03733099e836454408b4302e25caa6e7a659f553fccaab0bf5f8859ee2"
     ]
    ],
    "access_key_id": "AKIDM2RZPIMX3JBN2JNR",
@@ -1420,7 +1420,7 @@
    "type": "presigned",
    "method": "GET",
    "host": "storage.internal",
-   "uri": "/:c/%20?prefix=%2A&X-Amz-Expires=528071&X-Amz-Security-Token=HPR2%2F77yIP95e4YYl3YPqsX6MK1ePVzVd%2Fxj1r%3DG%2F27snxCttlphUhsf4TLLqum%3DeDL9nF1qagkDaDLuLeXIKiPPddS%3Dzi0I2eAxkPAY33ro%3De%3DL4wutF1lMkOWvZ017ngfe7ofNPLUa7ZqLvwziFleltrx&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDZQJPMYG1OQYUFIN5%2F20260801%2Fmoon-crater-7%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=1793b2a982cff534d7a114d139c1b4b08e13f23460defb4139c7f40356d56ca8",
+   "uri": "/:c/%E3%81%82?prefix=%2A&X-Amz-Expires=528071&X-Amz-Security-Token=HPR2%2F77yIP95e4YYl3YPqsX6MK1ePVzVd%2Fxj1r%3DG%2F27snxCttlphUhsf4TLLqum%3DeDL9nF1qagkDaDLuLeXIKiPPddS%3Dzi0I2eAxkPAY33ro%3De%3DL4wutF1lMkOWvZ017ngfe7ofNPLUa7ZqLvwziFleltrx&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDZQJPMYG1OQYUFIN5%2F20260801%2Fmoon-crater-7%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=de1deb360c083e1b2072c107edf4a2535bc1e8fd0da328089081cb4b1201c9df",
    "headers": [],
    "access_key_id": "AKIDZQJPMYG1OQYUFIN5",
    "secret_access_key": "GX8E2k7WdmF8bK3DYw6bLZ6Re+vDsvxme5DSGTU0",
@@ -1434,7 +1434,7 @@
    "type": "header",
    "method": "HEAD",
    "host": "s3.example.com",
-   "uri": "/a*b/%e3%81%82/trailing./a'b",
+   "uri": "/a*b/%e3%81%82/-lead/(1)",
    "headers": [
     [
      "Cache-Control",
@@ -1458,7 +1458,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID7PMAZZUJXYI90443/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=cache-control;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-security-token, Signature=87779ab3d6c251556142e6195b13ef44a449b5f90eda64a20cd7a6a3ad09d167"
+     "AWS4-HMAC-SHA256 Credential=AKID7PMAZZUJXYI90443/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=cache-control;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-security-token, Signature=f31280b0e464e85127ff676674ead7c8638851e442024f1c44dcdb41086f9fc4"
     ]
    ],
    "access_key_id": "AKID7PMAZZUJXYI90443",
@@ -1473,7 +1473,7 @@
    "type": "header",
    "method": "POST",
    "host": "s3.example.com",
-   "uri": "/%3Ac/...?prefix=a%2Bb&q%20k=photos%2F",
+   "uri": "/%40h/...?prefix=a%2Bb&q%20k=photos%2F",
    "headers": [
     [
      "x-amz-meta-note",
@@ -1493,7 +1493,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID1AX2LAI3K7G0SSZY/20260801/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note;x-amz-security-token, Signature=bce6c2c41208206382019b7838759edb17d0b42d42635ec5b98b55242f04740c"
+     "AWS4-HMAC-SHA256 Credential=AKID1AX2LAI3K7G0SSZY/20260801/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note;x-amz-security-token, Signature=b0b62af559f3d396c437e469c210f3ac90344c063872a7d88402269cb4a2df7b"
     ]
    ],
    "access_key_id": "AKID1AX2LAI3K7G0SSZY",
@@ -1508,7 +1508,7 @@
    "type": "header",
    "method": "POST",
    "host": "storage.internal",
-   "uri": "/%00?a=a%20b",
+   "uri": "/%7F?a=a%20b",
    "headers": [
     [
      "X-Amz-Content-Sha256",
@@ -1520,7 +1520,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDR5HBH93XCODLGG2Z/20260801/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=3e5855b4cf9766a6ea3918c061ebe5378da9a191da8e051a72fe3551984c864c"
+     "AWS4-HMAC-SHA256 Credential=AKIDR5HBH93XCODLGG2Z/20260801/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=d15c2f9c64f3f24730114f4e35eb8f104026a549b21836b5f937b44abf2912c3"
     ]
    ],
    "access_key_id": "AKIDR5HBH93XCODLGG2Z",
@@ -1576,7 +1576,7 @@
    "type": "header",
    "method": "HEAD",
    "host": "s3.example.com:8080",
-   "uri": "/../&z/%7Euser/%00?prefix=~",
+   "uri": "/../=eq/%7Euser/%00?prefix=~",
    "headers": [
     [
      "Content-Type",
@@ -1600,7 +1600,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDGYIAJOKOC9RGXDKY/20260801/us-east-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-security-token, Signature=afac95b5f1b796e38b4746d278ea4ac434d993ab3f7e10bae0761833b5da9d63"
+     "AWS4-HMAC-SHA256 Credential=AKIDGYIAJOKOC9RGXDKY/20260801/us-east-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-security-token, Signature=31851da9da6e54b4a4affee69195b027f09f7bd6cedf6580f0505820cf67b79b"
     ]
    ],
    "access_key_id": "AKIDGYIAJOKOC9RGXDKY",
@@ -1615,7 +1615,7 @@
    "type": "header",
    "method": "PUT",
    "host": "s3.example.com:8080",
-   "uri": "/%3Deq/%7Euser/backup-2026/a%2Ab?list-type=%E3%81%82&response-content-type=%2A&a=",
+   "uri": "/%3Ac/%7Euser/backup-2026/a%27b?list-type=%E3%81%82&response-content-type=%2A&a=",
    "headers": [
     [
      "X-Amz-Content-Sha256",
@@ -1627,7 +1627,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDAJSFPGESR6JXU2P3/20260801/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=e97b47cbad92288223a9abea05147a97212faa23104f15c9572cc43fba256965"
+     "AWS4-HMAC-SHA256 Credential=AKIDAJSFPGESR6JXU2P3/20260801/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=164cdf56d80f6847550a4961a5fb97c796bbf349b46d839662b05b2b87341e5c"
     ]
    ],
    "access_key_id": "AKIDAJSFPGESR6JXU2P3",
@@ -1677,7 +1677,7 @@
    "type": "presigned",
    "method": "GET",
    "host": "s3.example.com",
-   "uri": "/%7F/file.txt/%26z?response-content-type=a%2Bb&marker=%2A&X-Amz-Expires=167765&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDREP1A0PFQ79RSI4R%2F20260801%2Fmoon-crater-7%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=dc2412cc19e7376185e07b1ad529100445ec2a847e7bf9b07391dadfd2aa78cf",
+   "uri": "/%25/.../%3Deq?response-content-type=a%2Bb&marker=%2A&X-Amz-Expires=167765&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDREP1A0PFQ79RSI4R%2F20260801%2Fmoon-crater-7%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=2e2a2b7003914599f66a9a1b0d6821717be83020d8b9b38a932571fc6a7cc096",
    "headers": [],
    "access_key_id": "AKIDREP1A0PFQ79RSI4R",
    "secret_access_key": "pzDr9R3anXQLkWQVQ0HW69JT1KH8KJOs1i+jvaI0",
@@ -1753,7 +1753,7 @@
    "type": "presigned",
    "method": "HEAD",
    "host": "s3.example.com:8080",
-   "uri": "/%00?empty=a%20b&X-Amz-Expires=547668&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDNVUN0T59GPV92A61%2F20260801%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Signature=c8825ed6afbc70a5f2d68e0e0be4c2dfdd94e882fce088e8b243b69b0bbccec8",
+   "uri": "/%7F?empty=a%20b&X-Amz-Expires=547668&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDNVUN0T59GPV92A61%2F20260801%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Signature=8c16c5296a3ed70e852fe6105cec1263eea875aa1714c7e3c8886fb70e84ebc7",
    "headers": [
     [
      "Content-Type",
@@ -1772,7 +1772,7 @@
    "type": "header",
    "method": "GET",
    "host": "storage.internal",
-   "uri": "/a%27b/%3Deq/backup-2026",
+   "uri": "/%281%29/%3Deq/backup-2026",
    "headers": [
     [
      "Content-Type",
@@ -1788,7 +1788,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDSG5U6L2BZITQD0O6/20260801/eu-central-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date, Signature=b7e6364df16dc14b8d27b23e0ed0f9b550ce4a5fbcf4f4bb211bc7626b9a7daf"
+     "AWS4-HMAC-SHA256 Credential=AKIDSG5U6L2BZITQD0O6/20260801/eu-central-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date, Signature=9df3a2ca214ef8e940bc1ba170ead013977f7c909ff76f88e0509397f27098da"
     ]
    ],
    "access_key_id": "AKIDSG5U6L2BZITQD0O6",
@@ -1803,7 +1803,7 @@
    "type": "header",
    "method": "POST",
    "host": "storage.internal",
-   "uri": "/a%2Bb/%E3%81%82",
+   "uri": "/a%2Bb/%00",
    "headers": [
     [
      "Content-Type",
@@ -1823,7 +1823,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDBRJVO5FQLA86Q40S/20260801/moon-crater-7/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=f4974b0e11941e62952b4b204935e28893c7fc56ea8bcae76c1dd6e52ec8ad6a"
+     "AWS4-HMAC-SHA256 Credential=AKIDBRJVO5FQLA86Q40S/20260801/moon-crater-7/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=812964c8927019f6db436995abba95e7f4a5a7085c455f822817a945c67a6f91"
     ]
    ],
    "access_key_id": "AKIDBRJVO5FQLA86Q40S",
@@ -1838,7 +1838,7 @@
    "type": "header",
    "method": "POST",
    "host": "s3.example.com:8080",
-   "uri": "/../a%27b/(1)/a?marker=%2A",
+   "uri": "/../a%27b/!x/a?marker=%2A",
    "headers": [
     [
      "X-Amz-Meta-Tag",
@@ -1858,7 +1858,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDP3YMA7T5BM6CU6X3/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-tag, Signature=eb9976b553ec7838f67c077a6d24061e153054080a9fc3f5fd9491e63c49b113"
+     "AWS4-HMAC-SHA256 Credential=AKIDP3YMA7T5BM6CU6X3/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-tag, Signature=41ff68356043099b51fd1922d531b60e4e2522490256988385d81e6f1b28e006"
     ]
    ],
    "access_key_id": "AKIDP3YMA7T5BM6CU6X3",
@@ -1873,7 +1873,7 @@
    "type": "presigned",
    "method": "HEAD",
    "host": "s3.example.com",
-   "uri": "/%E3%81%82/%26z?prefix=2&empty=&marker=&X-Amz-Expires=300098&X-Amz-Security-Token=6VT%3DyPBm%2FgVnP%2BZPXtIFfMcempKlBYGjl3VbPY3O7aFmgZnfJjuw%2Ft%2B5%2FTQ6JUDm3%2BbDDQtRULmoIN7y02ObNGNB7n3WgpCdBNvFy5gp%2BSLIUL%2FWhPwFmJP1%2FbOz6tj4BMSwHP0SKY%3DhP3Y8U%2BPse9CjQreCb&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID2CG72Q86I3Y8LSPT%2F20260801%2Fap-northeast-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=cache-control%3Bcontent-type%3Bhost&X-Amz-Signature=622e720568276aff2c3ea8b6ec0b764968070948e783eda8788fcc8465540202",
+   "uri": "/%00/%26z?prefix=2&empty=&marker=&X-Amz-Expires=300098&X-Amz-Security-Token=6VT%3DyPBm%2FgVnP%2BZPXtIFfMcempKlBYGjl3VbPY3O7aFmgZnfJjuw%2Ft%2B5%2FTQ6JUDm3%2BbDDQtRULmoIN7y02ObNGNB7n3WgpCdBNvFy5gp%2BSLIUL%2FWhPwFmJP1%2FbOz6tj4BMSwHP0SKY%3DhP3Y8U%2BPse9CjQreCb&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID2CG72Q86I3Y8LSPT%2F20260801%2Fap-northeast-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=cache-control%3Bcontent-type%3Bhost&X-Amz-Signature=3110adcd5815f889092712a3b3f04669eb17ccfbe4c08b11e079d5baf7199b00",
    "headers": [
     [
      "Content-Type",
@@ -1915,7 +1915,7 @@
    "type": "header",
    "method": "HEAD",
    "host": "s3.example.com",
-   "uri": "/%00?response-content-type=",
+   "uri": "/%7F?response-content-type=",
    "headers": [
     [
      "x-amz-meta-empty",
@@ -1931,7 +1931,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDT24HBCKBLAXCW2KF/20260801/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=525778d0298814c9d492b7a2165f5a98aecef206345d7106cc320de404787808"
+     "AWS4-HMAC-SHA256 Credential=AKIDT24HBCKBLAXCW2KF/20260801/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=fee53ad9bcc9a24e28c3c65d5f6c3411594214d614b540db5bd7e63d58364169"
     ]
    ],
    "access_key_id": "AKIDT24HBCKBLAXCW2KF",
@@ -1985,7 +1985,7 @@
    "type": "presigned",
    "method": "PUT",
    "host": "s3.example.com:8080",
-   "uri": "/%e3%81%82/%40h?marker=photos%2F&X-Amz-Expires=154807&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID29SH2CPI0A1AL9IF%2F20260801%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=cache-control%3Bhost&X-Amz-Signature=67bbb27261ec94b5a0f43183a419f300a8be7c7fe27938a71f4712aa2b0b5d66",
+   "uri": "/%e3%81%82/a%2Bb?marker=photos%2F&X-Amz-Expires=154807&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID29SH2CPI0A1AL9IF%2F20260801%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=cache-control%3Bhost&X-Amz-Signature=0f5dc9d13cba21527092dce47c105b68dfca1bdee20123014c5f316717063f97",
    "headers": [
     [
      "Cache-Control",
@@ -2004,7 +2004,7 @@
    "type": "header",
    "method": "DELETE",
    "host": "storage.internal",
-   "uri": "/%40h/@h?q%20k=a%2Bb",
+   "uri": "/a%2Bb/a+b?q%20k=a%2Bb",
    "headers": [
     [
      "X-Amz-Content-Sha256",
@@ -2016,7 +2016,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDEE4N2NAL55LRQSK5/20260801/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=b563243d0719629a0c22ddd43bfdd0db3c8a05323a45727b80eda0ec737254ed"
+     "AWS4-HMAC-SHA256 Credential=AKIDEE4N2NAL55LRQSK5/20260801/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=4857124cf5ebbb0b701dcd5f0037fd4bd7f53b5754441638545b605222c9537b"
     ]
    ],
    "access_key_id": "AKIDEE4N2NAL55LRQSK5",
@@ -2031,7 +2031,7 @@
    "type": "header",
    "method": "PUT",
    "host": "s3.example.com",
-   "uri": "/a%27b/a%27b/@h?a=%E3%81%82&prefix=a%2Bb",
+   "uri": "/a%27b/%281%29/a+b?a=%E3%81%82&prefix=a%2Bb",
    "headers": [
     [
      "Content-Type",
@@ -2047,7 +2047,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDSVCGNU95AGQLUGAK/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date, Signature=83d8b11109e0a1b2cff8f2479802d7876ea5f1e0711c78769d91ec70016f583e"
+     "AWS4-HMAC-SHA256 Credential=AKIDSVCGNU95AGQLUGAK/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date, Signature=5b47c8cbc5aebe022402d2fb2036a7a884d9605654a9eeffc809bae74637acf7"
     ]
    ],
    "access_key_id": "AKIDSVCGNU95AGQLUGAK",
@@ -2093,7 +2093,7 @@
    "type": "header",
    "method": "POST",
    "host": "storage.internal",
-   "uri": "/trailing./%7Euser/trailing./backup-2026?q%20k=%2A",
+   "uri": "/-lead/%7Euser/trailing./backup-2026?q%20k=%2A",
    "headers": [
     [
      "x-amz-meta-empty",
@@ -2113,7 +2113,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID3Y9RQGXSC4G7ZMRT/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-note, Signature=091c9cdf5cb77ab6b4fbc232790f2a410e3e447af57c1ed6234226654816457b"
+     "AWS4-HMAC-SHA256 Credential=AKID3Y9RQGXSC4G7ZMRT/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-note, Signature=5a8b18e7385cbaa09f43a8be034241e9353a38e353324182d9871f0717bbd7f1"
     ]
    ],
    "access_key_id": "AKID3Y9RQGXSC4G7ZMRT",
@@ -2206,7 +2206,7 @@
    "type": "header",
    "method": "POST",
    "host": "s3.example.com",
-   "uri": "/0/%281%29/%40h/%2F?q%20k=a%20b&a=",
+   "uri": "/~user/%21x/a%2Bb/%2F?q%20k=a%20b&a=",
    "headers": [
     [
      "X-Amz-Meta-Tag",
@@ -2222,7 +2222,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDR21BO7QCQ14O2Q0D/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=797dd87a8c04b0741ec48d0f1cf736f42a2a432837a2f67ce4ae66114e420a81"
+     "AWS4-HMAC-SHA256 Credential=AKIDR21BO7QCQ14O2Q0D/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=6e4b9125718de671c56f2de6cafb083fa19e714080ff5d42b3a2aaf31f322f15"
     ]
    ],
    "access_key_id": "AKIDR21BO7QCQ14O2Q0D",
@@ -2268,7 +2268,7 @@
    "type": "header",
    "method": "POST",
    "host": "s3.example.com:8080",
-   "uri": "/a*b/%25/%3Deq?prefix=~&q%20k=a%2Fb",
+   "uri": "/a'b/a%2Ab/%3Deq?prefix=~&q%20k=a%2Fb",
    "headers": [
     [
      "X-Amz-Content-Sha256",
@@ -2280,7 +2280,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDFCFQDI9YVUQB2LJD/20260801/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=8c8c51be9405893bd4bcc4b3be5926e9e810a0f2e07d59116d41f0c7c653e3ae"
+     "AWS4-HMAC-SHA256 Credential=AKIDFCFQDI9YVUQB2LJD/20260801/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=bc9c7a9a4863b5bf1f8e4c74461d9e1896933729caa6ac72955c4c3a13361d00"
     ]
    ],
    "access_key_id": "AKIDFCFQDI9YVUQB2LJD",
@@ -2295,7 +2295,7 @@
    "type": "presigned",
    "method": "PUT",
    "host": "s3.example.com",
-   "uri": "/=eq/.../$y?marker=&empty=2&X-Amz-Expires=165730&X-Amz-Security-Token=BAIF4NuuOtKwrw%2FUPRcjpRyX6giFfB9ywFeKZTkQ%3DA6ffhmbLWjN%2B50oMwvzH%2F&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEX5FUKPQLG61WA69%2F20260801%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Signature=01ee19d17aa438a69ae706e6b4e7f299b6d20916cc9621d393a695e931c167c4",
+   "uri": "/:c/.../&z?marker=&empty=2&X-Amz-Expires=165730&X-Amz-Security-Token=BAIF4NuuOtKwrw%2FUPRcjpRyX6giFfB9ywFeKZTkQ%3DA6ffhmbLWjN%2B50oMwvzH%2F&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEX5FUKPQLG61WA69%2F20260801%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Signature=f6f92b4c50524e9e6e2a38edd1851cedd795d3b3e944b1887c2d0ff0d84aea98",
    "headers": [
     [
      "Content-Type",
@@ -2314,7 +2314,7 @@
    "type": "header",
    "method": "PUT",
    "host": "storage.internal",
-   "uri": "/&z/%3Deq/%7Euser/%3Deq?marker=%E3%81%82&response-content-type=text%2Fplain&prefix=a%20b",
+   "uri": "/=eq/%3Deq/%7Euser/%3Deq?marker=%E3%81%82&response-content-type=text%2Fplain&prefix=a%20b",
    "headers": [
     [
      "x-amz-meta-empty",
@@ -2330,7 +2330,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDROK02JIIGVK30W5A/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=404553934eadbc965066a8c0ce9bdac776342f0be7ca7ef88b55d6a30d1f4888"
+     "AWS4-HMAC-SHA256 Credential=AKIDROK02JIIGVK30W5A/20260801/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=562150e7c09fa39c54bba6a028f929ee41aee5f89c773ef03bd0ed90e7a359a7"
     ]
    ],
    "access_key_id": "AKIDROK02JIIGVK30W5A",
@@ -2345,7 +2345,7 @@
    "type": "presigned",
    "method": "DELETE",
    "host": "s3.example.com:8080",
-   "uri": "/:c?X-Amz-Expires=138112&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEJ5EE47WIVVP7UQT%2F20260801%2Fap-northeast-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=content-type%3Bhost%3Bx-amz-meta-tag&X-Amz-Signature=f560462c5f8e5843f378289d6e2b1fa0decccbb1af58d81264c75b0443fe700b",
+   "uri": "/@h?X-Amz-Expires=138112&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDEJ5EE47WIVVP7UQT%2F20260801%2Fap-northeast-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=content-type%3Bhost%3Bx-amz-meta-tag&X-Amz-Signature=c74b25c1d95f0cf2d10317f3b77bd192632f34cb20c778f6e2bf90619b3ef779",
    "headers": [
     [
      "Content-Type",
@@ -2399,7 +2399,7 @@
    "type": "presigned",
    "method": "PUT",
    "host": "s3.example.com:8080",
-   "uri": "/!x/...?X-Amz-Expires=436028&X-Amz-Security-Token=WSDTImdssJZ1xTclUPqVaLxylV%2BoYaUPHy7bqUH1rP%2F8EMvkXP%2F3VpY6ofo4ZgCWM9mHtA%2F6XIljy8PTwvd6&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDZI6843XRN7HR4UCG%2F20260801%2Fmoon-crater-7%2Fs3%2Faws4_request&X-Amz-SignedHeaders=content-type%3Bhost%3Bx-amz-meta-note&X-Amz-Signature=d42899bf5e0f12e0a19a3e6732f844abb1a7ebcee9b2a72a5691082c2d315ce0",
+   "uri": "/$y/..?X-Amz-Expires=436028&X-Amz-Security-Token=WSDTImdssJZ1xTclUPqVaLxylV%2BoYaUPHy7bqUH1rP%2F8EMvkXP%2F3VpY6ofo4ZgCWM9mHtA%2F6XIljy8PTwvd6&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIDZI6843XRN7HR4UCG%2F20260801%2Fmoon-crater-7%2Fs3%2Faws4_request&X-Amz-SignedHeaders=content-type%3Bhost%3Bx-amz-meta-note&X-Amz-Signature=26d9dad27da1e265e79574a6133118b73fe934d2b3bc525b7bd090917c7c15f3",
    "headers": [
     [
      "x-amz-meta-note",
@@ -2422,7 +2422,7 @@
    "type": "presigned",
    "method": "POST",
    "host": "storage.internal",
-   "uri": "/(1)/%24y/.?X-Amz-Expires=55017&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID4SSNY6YQWPWGQ3NJ%2F20260801%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=b3881366b3a38ab324bee654797ace815d2ca1a7d3c83c081bb2d340d69f27db",
+   "uri": "/!x/%26z/.?X-Amz-Expires=55017&X-Amz-Date=20260801T120000Z&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKID4SSNY6YQWPWGQ3NJ%2F20260801%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-SignedHeaders=host&X-Amz-Signature=743d9636dcee3670bcde80a8fe7606179e21b0568bfcbb7d5927a946a2b600da",
    "headers": [],
    "access_key_id": "AKID4SSNY6YQWPWGQ3NJ",
    "secret_access_key": "jgECISzr0QUVVu6MdsZnMyKpyHSx90zqwzMYBjoE",
@@ -2436,7 +2436,7 @@
    "type": "header",
    "method": "DELETE",
    "host": "s3.example.com:8080",
-   "uri": "/%7F/%7F/%40h/.",
+   "uri": "/%25/%7F/a%2Bb/",
    "headers": [
     [
      "Content-Type",
@@ -2460,7 +2460,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDYZ22X65SQSP51JUX/20260801/us-east-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-tag, Signature=3a0d16937d54759bb6f8641263723924cd51cc5531f6618b5415796e3df6b0bc"
+     "AWS4-HMAC-SHA256 Credential=AKIDYZ22X65SQSP51JUX/20260801/us-east-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-tag, Signature=2a401f2ca71dcac08f237946839bfa111102e61591f5927476d1efdf59d2df55"
     ]
    ],
    "access_key_id": "AKIDYZ22X65SQSP51JUX",
@@ -2475,7 +2475,7 @@
    "type": "header",
    "method": "PUT",
    "host": "s3.example.com",
-   "uri": "/../%7F/a'b?empty=a%2Fb",
+   "uri": "/../%25/(1)?empty=a%2Fb",
    "headers": [
     [
      "X-Amz-Content-Sha256",
@@ -2487,7 +2487,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDSBDPWR3VG2X3STJD/20260801/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=35c53779b3e85d7ceb27af1a80fb6c487aa13c4a9b78f290170e76b9ab9b4ffe"
+     "AWS4-HMAC-SHA256 Credential=AKIDSBDPWR3VG2X3STJD/20260801/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=8fe60aab5fe6d926b08faafe523c29280decd90d8bec91c0cda4bba96746ca9e"
     ]
    ],
    "access_key_id": "AKIDSBDPWR3VG2X3STJD",
@@ -2537,7 +2537,7 @@
    "type": "header",
    "method": "GET",
    "host": "s3.example.com",
-   "uri": "/%e3%81%82/%25/0/%25?q%20k=a%20b",
+   "uri": "/%e3%81%82/%25/0/a%2Ab?q%20k=a%20b",
    "headers": [
     [
      "X-Amz-Meta-Tag",
@@ -2557,7 +2557,7 @@
     ],
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID4WN7ZPEEKKHGWTB8/20260801/eu-central-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=ad8208d9df40a43c50a3a16bf02ceca9d86a6cab3d12dfbad46060282d9d6758"
+     "AWS4-HMAC-SHA256 Credential=AKID4WN7ZPEEKKHGWTB8/20260801/eu-central-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=57c997c20c27a66fe699017416a7bdf885f9bc8859750e1d45b682ca3b9820cb"
     ]
    ],
    "access_key_id": "AKID4WN7ZPEEKKHGWTB8",

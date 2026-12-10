@@ -125,9 +125,9 @@ real aws4 clients send canonically encoded paths, where the schemes agree.
 The aws4 corpus generator therefore emits only canonical path encodings
 and no duplicate keys, the same rule the query already follows.
 
-On the path this reading was wrong, and aws4 right: see
-[The path](#the-path-2026-12-10). Its generator signs raw and lower-case
-forms again.
+On the path this reading was wrong, and aws4 right, down to the raw `+`
+it signs as a space: see [The path](#the-path-2026-12-10). Its generator
+signs raw and lower-case forms again.
 
 ## curl 8.18.0's `%2B` (2026-11-07)
 
@@ -207,7 +207,7 @@ and its refusal names the canonical request it built:
 
 | On the wire | Canonical path |
 |---|---|
-| `/b/a:b`, `/b/a(1)`, `/b/a*b`, `/b/a+b`, … | `/b/a%3Ab`, `/b/a%281%29`, `/b/a%2Ab`, `/b/a%2Bb` |
+| `/b/a:b`, `/b/a(1)`, `/b/a*b`, … | `/b/a%3Ab`, `/b/a%281%29`, `/b/a%2Ab` |
 | `/b/a%3ab` | `/b/a%3Ab` |
 | `/b/a%7Eb`, `/b/a%41b` | `/b/a~b`, `/b/aAb` |
 | `/b/a%2Fb` | `/b/a/b` |
@@ -219,6 +219,23 @@ escaped in upper case: one pass of escaping, no normalization. Signed in
 that form a request is accepted; signed as sent it is refused wherever the
 two differ, and so is a form that keeps the escapes as sent (`%2F`, `%7E`).
 
+Amazon S3 was then asked the same way (`ap-northeast-1`, both addressing
+forms, [probe_path.py](../sigv4/testdata/crosscheck/probe_path.py)): every
+path token signed over each of four forms, and the emulator's 192 vectors
+sent again. It gives the emulator's verdict on all but one thing, a raw
+`+`:
+
+| On the wire | Signed as | Emulator | Amazon S3 |
+|---|---|---|---|
+| `/b/a+b` | `/b/a%2Bb` | accepted, key `a+b` | refused |
+| `/b/a+b` | `/b/a%20b` | refused | accepted, key `a b` |
+| `/b/a%2Bb` | `/b/a%2Bb` | accepted, key `a+b` | accepted, key `a+b` |
+
+S3 decodes a raw `+` in the path as a space, for the signature and for the
+key alike, and in `x-amz-copy-source` too. No SDK shows it, since each
+sends a plus as `%2B`, and neither does the emulator's evaluation suite,
+whose requests go through botocore.
+
 Which clients reach the difference was measured by running each client of
 the [compatibility run](client-compat.md) with a key for every character a
 path may hold raw (`! $ & ' ( ) * + , ; = : @`):
@@ -229,19 +246,24 @@ path may hold raw (`! $ & ' ( ) * + , ; = : @`):
 | some raw, signed escaped | OpenDAL (`( ) * !`), Cyberduck (`@`), curl from 8.24.0, aws4 | **refused** | accepted |
 | raw, signed raw | curl before 8.24.0 | accepted | **refused** |
 
-s3rp follows S3: the canonical path is the path decoded and encoded again
-([ADR 0059](ADR/0059-sign-the-path-as-s3-canonicalizes-it.md)). The form
-is what aws4 has signed all along, apart from a raw `+`, which aws4 reads
-as a space.
+s3rp follows S3: the canonical path is the path decoded, a raw `+` as a
+space, and encoded again
+([ADR 0059](ADR/0059-sign-the-path-as-s3-canonicalizes-it.md)), and the
+key is read the same way. The form is what aws4 has signed all along, the
+raw `+` included.
 
 curl still differs from it where it keeps an escape S3 decodes — `%2F`, an
-escaped unreserved character — and is refused there by the emulator and by
-s3rp alike; its generator leaves those out.
+escaped unreserved character — and on a raw `+`, which it signs as
+`%2B`. It is refused there by S3 and by s3rp alike; its generator leaves
+those out.
 
-The answer is the emulator's, not Amazon S3's, and it is kept as a test
-rather than as this table: [generate_emulator.py](../sigv4/testdata/crosscheck/generate_emulator.py)
+The rule is kept as a test rather than as these tables:
+[generate_emulator.py](../sigv4/testdata/crosscheck/generate_emulator.py)
 signs each request in one of several forms, sends it to the emulator and
 records the verdict, and the verifier must accept and refuse the same
-requests. The nightly does that with the latest emulator.
+requests. The nightly does that with the latest emulator. Its answer is
+the emulator's: where Amazon S3 was found to differ, the raw `+`, the
+generator sends none, and a later difference is one to measure on S3 with
+the probe.
 
 [curl/curl#24050]: https://github.com/curl/curl/issues/24050

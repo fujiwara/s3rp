@@ -197,8 +197,8 @@ func sameRequestURI(a, b string) bool {
 		return false
 	}
 	for i := range as {
-		ad, err1 := url.PathUnescape(as[i])
-		bd, err2 := url.PathUnescape(bs[i])
+		ad, err1 := url.QueryUnescape(as[i])
+		bd, err2 := url.QueryUnescape(bs[i])
 		if err1 != nil || err2 != nil || ad != bd {
 			return false
 		}

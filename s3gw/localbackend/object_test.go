@@ -529,6 +529,16 @@ func testCopyObject(t *testing.T, be *localbackend.Backend) {
 		t.Errorf("copied body = %q", got)
 	}
 
+	// a raw "+" in the source is a space
+	if _, err := f.client.CopyObject(t.Context(), &s3.CopyObjectInput{
+		Bucket: aws.String("archive"), Key: aws.String("plus"), CopySource: aws.String("docs/src+key"),
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if got := f.get("archive", "plus", nil); got != "copy me" {
+		t.Errorf("copied body = %q", got)
+	}
+
 	// replacing them
 	if _, err := f.client.CopyObject(t.Context(), &s3.CopyObjectInput{
 		Bucket: aws.String("archive"), Key: aws.String("replaced"), CopySource: aws.String("docs/src key"),

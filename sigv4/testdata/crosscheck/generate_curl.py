@@ -40,11 +40,12 @@ import subprocess
 # are dot segments, which curl's URL parser resolves before signing, and
 # what curl still signs as S3 does not (docs/sigv4-canonicalization.md "The
 # path"): an escape it keeps where S3 decodes it, "%2F" and an escaped
-# unreserved character.
+# unreserved character, and a raw "+", which curl signs as a plus and S3
+# reads as a space.
 PATH_TOKENS = [
     "photos", "backup-2026", "a", "0", "~user", "_x", "file.txt",
     "", "%20", "%E3%81%82", "%00", "%7F", "%25",
-    "a*b", "a'b", "(1)", "!x", "$y", "&z", "=eq", ":c", "@h", "a+b",
+    "a*b", "a'b", "(1)", "!x", "$y", "&z", "=eq", ":c", "@h",
     "trailing.", "-lead",
 ]
 QUERY_KEYS = ["prefix", "list-type", "marker", "a", "response-content-type", "q k", "empty"]

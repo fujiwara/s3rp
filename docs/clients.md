@@ -81,7 +81,7 @@ such keys.
 ### Keys with `: ( ) * @` and the like
 
 A key may hold any of `! $ & ' ( ) * + , ; = : @`, and every client run
-stores and reads such keys, a `*` in WinSCP excepted. Three things to know:
+stores and reads such keys, a `*` in WinSCP excepted. Four things to know:
 
 - `duck --delete` reads a `*` in the key as a wildcard: deleting
   `a*b.txt` also removes `a+b.txt`, `a:b.txt` and every other key it
@@ -92,6 +92,8 @@ stores and reads such keys, a `*` in WinSCP excepted. Three things to know:
 - curl before 8.24.0 signs these characters as it sends them, which the
   gateway refuses with `SignatureDoesNotMatch`, as S3 does. Escape them in
   the URL (`%3A` for `:`), or use 8.24.0 or later.
+- A `+` written raw in a URL is a space in the key, as on S3: write `%2B`
+  for a plus. curl signs a raw `+` as a plus, which is refused on both.
 
 ### A backend reached over http
 

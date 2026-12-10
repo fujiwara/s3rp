@@ -12,11 +12,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID4CSD72EAMTTJV7LN/20261209/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=ee57a7fb8f5833a238021d22e2eb1612e85a533fe0c5a00b56f927239ba7a378"
+     "AWS4-HMAC-SHA256 Credential=AKID4CSD72EAMTTJV7LN/20261210/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=9d6eb2ff8488698eb318a1a27bd356036930f860993528b6b32fef019c175316"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -39,7 +39,7 @@
    "secret_access_key": "YSPKC8GLCUcEN1pmEBBM79I/zavjcLQ7L3WG4CjC",
    "session_token": "",
    "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -47,15 +47,15 @@
    "type": "header",
    "method": "HEAD",
    "host": "s3.example.com:8080",
-   "uri": "/file.txt/%E3%81%82/-lead?prefix=100%25&response-content-type=100%25&marker=a%20b",
+   "uri": "/file.txt/%E3%81%82/@h?prefix=100%25&response-content-type=100%25&marker=a%20b",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID62JY434KRBF4OCUZ/20261209/us-east-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=2ee3a1f178c2cf890df729f8dcf1deaddc410ee95823a98efb619197c1f16c56"
+     "AWS4-HMAC-SHA256 Credential=AKID62JY434KRBF4OCUZ/20261210/us-east-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=c7b57e847860cc951248d95694ff3929601fde47e7aa13f575c6f37a3be3b301"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -82,7 +82,7 @@
    "secret_access_key": "Ukc3sksO158Kcem2E3w3WPxK80fx8M3DO3Mln4Rt",
    "session_token": "",
    "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -94,11 +94,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDZR4T0DZE6PK77CL4/20261209/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=ab984c1be22fcefda7fe77339c089ead3b58ab0771e4eb34693a024449756248"
+     "AWS4-HMAC-SHA256 Credential=AKIDZR4T0DZE6PK77CL4/20261210/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=654e08705e43e4a71e6df79ae154b33c4626c53b0384148d328a16bbeac8b2f3"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -117,7 +117,7 @@
    "secret_access_key": "oCKr0ZcAk953C3/seWrJa/raQGaMkwGHz6pYy+Gu",
    "session_token": "",
    "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -129,11 +129,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDSYSAM5EUSDX4XA23/20261209/us-east-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date, Signature=067308a998e5fc9d6a6763f36556bae77cd901ec8fc825a81d1212eb868cbf5e"
+     "AWS4-HMAC-SHA256 Credential=AKIDSYSAM5EUSDX4XA23/20261210/us-east-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date, Signature=8cccf7da5d806423b4ff7b3d5435ee59c9084be6098e6149415580fe80eb8c4f"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -156,7 +156,7 @@
    "secret_access_key": "cHXKcfeBmjA12iUbGuZpPDXZb3MPsMj9/uXMekUn",
    "session_token": "",
    "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -164,15 +164,15 @@
    "type": "header",
    "method": "PUT",
    "host": "storage.internal",
-   "uri": "/@h/&z/-lead?prefix=2&prefix=2",
+   "uri": "/@h/&z/trailing.?prefix=2&prefix=2",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDXM2JYMLH2BIBKTMF/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=d69f078d961a68dd1b2860d25e51f38a47f276d4fd91dbbb176c6536ae364f28"
+     "AWS4-HMAC-SHA256 Credential=AKIDXM2JYMLH2BIBKTMF/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=1590396076d31a12a6295385680636c6a1b6fda2f73f505d07db0a9eb1750ad7"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -199,7 +199,7 @@
    "secret_access_key": "j0PX8aWUDl4x5f/mpYbFIGmMGNzY6I3/9lRYqaCp",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -207,15 +207,15 @@
    "type": "header",
    "method": "DELETE",
    "host": "s3.example.com:8080",
-   "uri": "/-lead?marker=a%2Fb&a=a%2Bb&empty=photos%2F&marker=a%2Fb",
+   "uri": "/a*b?a=a%2Fb&marker=a%2Bb&a=a%2Fb",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID99ASX60PWJTYFX0G/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=8fed86e6865d03a0894433be30aa5c15fe2fbc80df9ab293c6ef7a86afb4f54e"
+     "AWS4-HMAC-SHA256 Credential=AKID99ASX60PWJTYFX0G/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=41521f0fd85b6796a191c187fc8f0e096ffb7d90f2c1b5bd4884de346c851406"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -234,7 +234,7 @@
    "secret_access_key": "G7ADuI9SppZrMnIUlXQDnEfCm4wBZCFR+6/xgcGw",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -246,11 +246,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDMO4LIMJZHSNZ6MFM/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-note;x-amz-meta-tag, Signature=6c565d395f73f474f09f0c4b36ba77c4ff49097dbf5b651fb277ffeecebde7b1"
+     "AWS4-HMAC-SHA256 Credential=AKIDMO4LIMJZHSNZ6MFM/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-note;x-amz-meta-tag, Signature=a57802da10db892dc92e9b1ed9c8438307d8f7b98cc637aadd85382632d2ff3a"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -281,7 +281,7 @@
    "secret_access_key": "gDzXXDXF7XDCYEuadOJR9O6rlxlMnLENy7FbVzwt",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -289,101 +289,15 @@
    "type": "header",
    "method": "DELETE",
    "host": "s3.example.com:8080",
-   "uri": "/-lead/!x/_x/_x?prefix=text%2Fplain&marker=a%2Bb",
+   "uri": "/!x/_x/_x/%7F",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDSY8DUV9JY50YX4HZ/20261209/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-note, Signature=6dfeb19b3db0b6358166357119861527a0f4d4dea766fcd475dfdcdc30315bc8"
+     "AWS4-HMAC-SHA256 Credential=AKIDL3DP5XZJJA30LGGG/20261210/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=1b757cbe4844c0b9469eda331d0e7824b24fc19c38d6cd2140ebe97fb6ec7cbd"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
-    ],
-    [
-     "x-amz-content-sha256",
-     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    ],
-    [
-     "User-Agent",
-     "curl/8.24.0"
-    ],
-    [
-     "Accept",
-     "*/*"
-    ],
-    [
-     "x-amz-meta-empty",
-     "hello world"
-    ],
-    [
-     "x-amz-meta-note",
-     "=?utf-8?B?44GC?="
-    ]
-   ],
-   "access_key_id": "AKIDSY8DUV9JY50YX4HZ",
-   "secret_access_key": "IxjNnTTE3U0LvfhzrJZJiH7+iW3HUFOnB4OvVujg",
-   "session_token": "",
-   "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
-   "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-  },
-  {
-   "name": "008-header-DELETE",
-   "type": "header",
-   "method": "DELETE",
-   "host": "s3.example.com",
-   "uri": "/a+b/&z",
-   "headers": [
-    [
-     "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDCVZ2VBQB0HWMZ7NA/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=1a632511bcdef37bca6d6127e0f844979be63fb9958a99904a62801608ce7aa8"
-    ],
-    [
-     "X-Amz-Date",
-     "20261209T225137Z"
-    ],
-    [
-     "x-amz-content-sha256",
-     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    ],
-    [
-     "User-Agent",
-     "curl/8.24.0"
-    ],
-    [
-     "Accept",
-     "*/*"
-    ],
-    [
-     "Content-Type",
-     "a  b   c"
-    ],
-    [
-     "x-amz-meta-empty",
-     "hello world"
-    ]
-   ],
-   "access_key_id": "AKIDCVZ2VBQB0HWMZ7NA",
-   "secret_access_key": "ABl/vCKWAry99OSMc7XFew1TGNlbvDeQ97xXyWpM",
-   "session_token": "",
-   "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
-   "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-  },
-  {
-   "name": "009-header-GET",
-   "type": "header",
-   "method": "GET",
-   "host": "storage.internal",
-   "uri": "/0/backup-2026/%00?empty=photos%2F&response-content-type=100%25",
-   "headers": [
-    [
-     "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDGNFMR1LAWUXATSD3/20261209/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=3a9ca1f248eb337643f4c06c3c88d662780407e06e4be0a6d0ff25d244e07202"
-    ],
-    [
-     "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -398,27 +312,27 @@
      "*/*"
     ]
    ],
-   "access_key_id": "AKIDGNFMR1LAWUXATSD3",
-   "secret_access_key": "AmtVb6O5kX0lsn8lybiB3Ya0xVrOxd0VtLRwqc4W",
+   "access_key_id": "AKIDL3DP5XZJJA30LGGG",
+   "secret_access_key": "UrKDcoxuQ/dVfNcrrrCEDg/hNZv1yh2jud6j5tNu",
    "session_token": "",
    "region": "eu-central-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
-   "name": "010-header-DELETE",
+   "name": "008-header-PUT",
    "type": "header",
-   "method": "DELETE",
-   "host": "storage.internal",
-   "uri": "/a'b/%E3%81%82?q%20k=a%20b&marker=text%2Fplain",
+   "method": "PUT",
+   "host": "s3.example.com",
+   "uri": "/%7F/&z/trailing./backup-2026",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID04H1RX9HA50M088X/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date, Signature=18a88494769647e334ae53a84fd8ca3a0aabfcca92065fffc15618978440d81a"
+     "AWS4-HMAC-SHA256 Credential=AKIDEH7CCVZ2VBQB0HWM/20261210/moon-crater-7/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=0d70e88ce8c8106de122fd41908f5bbee2d0eea50a7ed10a158afc6f2ef571ba"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -434,14 +348,96 @@
     ],
     [
      "Cache-Control",
+     "=?utf-8?B?44GC?="
+    ],
+    [
+     "X-Amz-Meta-Tag",
+     "no-cache, no-store"
+    ]
+   ],
+   "access_key_id": "AKIDEH7CCVZ2VBQB0HWM",
+   "secret_access_key": "T7xaABl/vCKWAry99OSMc7XFew1TGNlbvDeQ97xX",
+   "session_token": "",
+   "region": "moon-crater-7",
+   "timestamp": "2026-12-10T02:46:17Z",
+   "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "name": "009-header-POST",
+   "type": "header",
+   "method": "POST",
+   "host": "s3.example.com:8080",
+   "uri": "/$y?q%20k=text%2Fplain&q%20k=text%2Fplain",
+   "headers": [
+    [
+     "Authorization",
+     "AWS4-HMAC-SHA256 Credential=AKIDDM20UDGNFMR1LAWU/20261210/eu-central-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=174c4f345e8a78a2dd4d5badb13fd7ee86bfe129fa759330edccbc831421888a"
+    ],
+    [
+     "X-Amz-Date",
+     "20261210T024617Z"
+    ],
+    [
+     "x-amz-content-sha256",
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    [
+     "User-Agent",
+     "curl/8.24.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Content-Type",
+     "hello world"
+    ],
+    [
+     "x-amz-meta-note",
      "text/plain; charset=utf-8"
     ]
    ],
-   "access_key_id": "AKID04H1RX9HA50M088X",
-   "secret_access_key": "Zcuq6cbPn98qJjeq2K5Dm9vxh6ljs9EKV3UTgMb9",
+   "access_key_id": "AKIDDM20UDGNFMR1LAWU",
+   "secret_access_key": "QaJGfZAmtVb6O5kX0lsn8lybiB3Ya0xVrOxd0VtL",
    "session_token": "",
-   "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "region": "eu-central-1",
+   "timestamp": "2026-12-10T02:46:17Z",
+   "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "name": "010-header-POST",
+   "type": "header",
+   "method": "POST",
+   "host": "storage.internal",
+   "uri": "/photos/:c/a'b/$y?a=%E3%81%82",
+   "headers": [
+    [
+     "Authorization",
+     "AWS4-HMAC-SHA256 Credential=AKIDXMU504H1RX9HA50M/20261210/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=571390388db35e76e493704cffee01576e0d021e69244e7a49dc192ca02b8d73"
+    ],
+    [
+     "X-Amz-Date",
+     "20261210T024617Z"
+    ],
+    [
+     "x-amz-content-sha256",
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    [
+     "User-Agent",
+     "curl/8.24.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ]
+   ],
+   "access_key_id": "AKIDXMU504H1RX9HA50M",
+   "secret_access_key": "U88PZcuq6cbPn98qJjeq2K5Dm9vxh6ljs9EKV3UT",
+   "session_token": "",
+   "region": "eu-central-1",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -449,15 +445,15 @@
    "type": "header",
    "method": "PUT",
    "host": "storage.internal",
-   "uri": "/-lead",
+   "uri": "/%25?empty=a%2Bb&prefix=text%2Fplain",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDHZFX7FJ0RYDU6UCQ/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=c5d4b388c427abe302ddc67637283dbce395bb46e9590892a2ecb54b510e2053"
+     "AWS4-HMAC-SHA256 Credential=AKIDV1UYHZFX7FJ0RYDU/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date, Signature=7d2175e8ec174b569373ace72efb7e6f84436a37e2f3d99fbefe23fde7e489d5"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -472,238 +468,144 @@
      "*/*"
     ],
     [
-     "x-amz-meta-note",
-     "=?utf-8?B?44GC?="
+     "Cache-Control",
+     "text/plain; charset=utf-8"
     ]
    ],
-   "access_key_id": "AKIDHZFX7FJ0RYDU6UCQ",
-   "secret_access_key": "GT9YfZr4Ltul8trcW4FWc2mXKOo/OM/wkrZdR3CA",
+   "access_key_id": "AKIDV1UYHZFX7FJ0RYDU",
+   "secret_access_key": "5KdDGT9YfZr4Ltul8trcW4FWc2mXKOo/OM/wkrZd",
    "session_token": "",
-   "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "region": "ap-northeast-1",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
-   "name": "012-header-POST",
+   "name": "012-header-GET",
+   "type": "header",
+   "method": "GET",
+   "host": "storage.internal",
+   "uri": "/@h?q%20k=~&list-type=%2A",
+   "headers": [
+    [
+     "Authorization",
+     "AWS4-HMAC-SHA256 Credential=AKIDBDT6IEXGJQZR6T6V/20261210/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=613a71aea49f54c94cd355ab238fc85c54688724b539e002bbcfd22ba5f0c06d"
+    ],
+    [
+     "X-Amz-Date",
+     "20261210T024617Z"
+    ],
+    [
+     "x-amz-content-sha256",
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    [
+     "User-Agent",
+     "curl/8.24.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ]
+   ],
+   "access_key_id": "AKIDBDT6IEXGJQZR6T6V",
+   "secret_access_key": "hasRyNKC6Omu4wuju2SX51lihRe4TEq0ripfSI3j",
+   "session_token": "",
+   "region": "us-east-1",
+   "timestamp": "2026-12-10T02:46:17Z",
+   "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "name": "013-header-PUT",
+   "type": "header",
+   "method": "PUT",
+   "host": "s3.example.com:8080",
+   "uri": "/&z?response-content-type=a%20b&empty=~&a=photos%2F",
+   "headers": [
+    [
+     "Authorization",
+     "AWS4-HMAC-SHA256 Credential=AKIDMSMZPDB5W4TMYPZ4/20261210/eu-central-1/s3/aws4_request, SignedHeaders=cache-control;content-type;host;x-amz-content-sha256;x-amz-date, Signature=5927d073426ed09f54192de99ca9ef3c5a9cad56149e63c117693b32d57a01e1"
+    ],
+    [
+     "X-Amz-Date",
+     "20261210T024617Z"
+    ],
+    [
+     "x-amz-content-sha256",
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    [
+     "User-Agent",
+     "curl/8.24.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "=?utf-8?B?44GC?="
+    ],
+    [
+     "Content-Type",
+     "text/plain; charset=utf-8"
+    ]
+   ],
+   "access_key_id": "AKIDMSMZPDB5W4TMYPZ4",
+   "secret_access_key": "EXhi6OhiaedkYtwGaRl6pRPGiJTmrti9dMJXcw40",
+   "session_token": "",
+   "region": "eu-central-1",
+   "timestamp": "2026-12-10T02:46:17Z",
+   "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "name": "014-header-PUT",
+   "type": "header",
+   "method": "PUT",
+   "host": "s3.example.com",
+   "uri": "//0/-lead?marker=100%25",
+   "headers": [
+    [
+     "Authorization",
+     "AWS4-HMAC-SHA256 Credential=AKID2AI42LZIF0J4ZX3U/20261210/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=a45f5a552a6a4ee4daf9390c894b1e960d72e877d3f619f4c166c258cef2c0e9"
+    ],
+    [
+     "X-Amz-Date",
+     "20261210T024617Z"
+    ],
+    [
+     "x-amz-content-sha256",
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    [
+     "User-Agent",
+     "curl/8.24.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ]
+   ],
+   "access_key_id": "AKID2AI42LZIF0J4ZX3U",
+   "secret_access_key": "n8qywe8VBapGs3mkaR2u8nbr/Frl+kb3ZKy25q27",
+   "session_token": "",
+   "region": "eu-central-1",
+   "timestamp": "2026-12-10T02:46:17Z",
+   "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "name": "015-header-POST",
    "type": "header",
    "method": "POST",
    "host": "storage.internal",
-   "uri": "/!x/a'b?prefix=",
+   "uri": "/trailing.?a=2&prefix&marker=a%2Fb",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDIEXGJQZR6T6VEAKY/20261209/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-note, Signature=7a5eaff04d6977f71e51daad375dcd184265c90dfb860aabf41650435f9d5f83"
+     "AWS4-HMAC-SHA256 Credential=AKID3UP21HJ4DPZNEF9D/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date, Signature=2da20d62e8f29d64ad5fc5026be1fe644dad12054ba497aa88817d4f518b2fe6"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
-    ],
-    [
-     "x-amz-content-sha256",
-     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    ],
-    [
-     "User-Agent",
-     "curl/8.24.0"
-    ],
-    [
-     "Accept",
-     "*/*"
-    ],
-    [
-     "x-amz-meta-empty",
-     ""
-    ],
-    [
-     "x-amz-meta-note",
-     "a  b   c"
-    ]
-   ],
-   "access_key_id": "AKIDIEXGJQZR6T6VEAKY",
-   "secret_access_key": "yNKC6Omu4wuju2SX51lihRe4TEq0ripfSI3japg0",
-   "session_token": "",
-   "region": "eu-central-1",
-   "timestamp": "2026-12-09T22:51:37Z",
-   "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-  },
-  {
-   "name": "013-header-POST",
-   "type": "header",
-   "method": "POST",
-   "host": "s3.example.com:8080",
-   "uri": "/!x/%7F/a+b/file.txt?marker=&prefix=a%2Bb&empty=a%20b",
-   "headers": [
-    [
-     "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDTMYPZ4Q1EF7WEFAC/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=f7af38a63cb86f8bb54f2cfec8f130d8c17df568ce1b3de57487964ff2fc2fe9"
-    ],
-    [
-     "X-Amz-Date",
-     "20261209T225137Z"
-    ],
-    [
-     "x-amz-content-sha256",
-     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    ],
-    [
-     "User-Agent",
-     "curl/8.24.0"
-    ],
-    [
-     "Accept",
-     "*/*"
-    ],
-    [
-     "x-amz-meta-empty",
-     "text/plain; charset=utf-8"
-    ]
-   ],
-   "access_key_id": "AKIDTMYPZ4Q1EF7WEFAC",
-   "secret_access_key": "dkYtwGaRl6pRPGiJTmrti9dMJXcw40Vf/P7xnvo3",
-   "session_token": "",
-   "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
-   "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-  },
-  {
-   "name": "014-header-POST",
-   "type": "header",
-   "method": "POST",
-   "host": "s3.example.com:8080",
-   "uri": "/-lead/photos/?empty=text%2Fplain",
-   "headers": [
-    [
-     "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDUAF4STBEF45ITITL/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=196749d927c940ac6806e3dc1f8cdef822a5a869bef41d12e35688aaf39e22d1"
-    ],
-    [
-     "X-Amz-Date",
-     "20261209T225137Z"
-    ],
-    [
-     "x-amz-content-sha256",
-     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    ],
-    [
-     "User-Agent",
-     "curl/8.24.0"
-    ],
-    [
-     "Accept",
-     "*/*"
-    ]
-   ],
-   "access_key_id": "AKIDUAF4STBEF45ITITL",
-   "secret_access_key": "3ClbUTnF73YnHfp/zsWlugVoYb3V9xPVe5MhA6s0",
-   "session_token": "",
-   "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
-   "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-  },
-  {
-   "name": "015-header-GET",
-   "type": "header",
-   "method": "GET",
-   "host": "s3.example.com",
-   "uri": "/&z/$y",
-   "headers": [
-    [
-     "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDSTVGO4I9EIYN4BPQ/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=df94913bc397fab19dd701c5c2ecf23b928ca276293592fce75b84d28e5fff12"
-    ],
-    [
-     "X-Amz-Date",
-     "20261209T225137Z"
-    ],
-    [
-     "x-amz-content-sha256",
-     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    ],
-    [
-     "User-Agent",
-     "curl/8.24.0"
-    ],
-    [
-     "Accept",
-     "*/*"
-    ],
-    [
-     "Cache-Control",
-     ""
-    ],
-    [
-     "x-amz-meta-note",
-     "text/plain; charset=utf-8"
-    ]
-   ],
-   "access_key_id": "AKIDSTVGO4I9EIYN4BPQ",
-   "secret_access_key": "Egs+FY9luibdwca31R6xvnHOCir52/3QWcOnwbIo",
-   "session_token": "",
-   "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
-   "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-  },
-  {
-   "name": "016-header-GET",
-   "type": "header",
-   "method": "GET",
-   "host": "s3.example.com",
-   "uri": "/%00?q%20k=~",
-   "headers": [
-    [
-     "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDVF4LEXC5ISIGI7YJ/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=cache-control;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=b79e0e6b19bf5208ebd5ed4ddc8a0b713c8de0092512860003610616a2c81d0c"
-    ],
-    [
-     "X-Amz-Date",
-     "20261209T225137Z"
-    ],
-    [
-     "x-amz-content-sha256",
-     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    ],
-    [
-     "User-Agent",
-     "curl/8.24.0"
-    ],
-    [
-     "Accept",
-     "*/*"
-    ],
-    [
-     "x-amz-meta-empty",
-     ""
-    ],
-    [
-     "Content-Type",
-     ""
-    ],
-    [
-     "Cache-Control",
-     "hello world"
-    ]
-   ],
-   "access_key_id": "AKIDVF4LEXC5ISIGI7YJ",
-   "secret_access_key": "/O55CSfoY3s+QA0NbX/ZAa6ow16e7B04nma8FCv1",
-   "session_token": "",
-   "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
-   "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-  },
-  {
-   "name": "017-header-POST",
-   "type": "header",
-   "method": "POST",
-   "host": "s3.example.com",
-   "uri": "/_x?marker=text%2Fplain&q%20k=a%20b",
-   "headers": [
-    [
-     "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDREY5JPTMBOP7D64T/20261209/eu-central-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date, Signature=393392ef551cf0676a5360a9e3fa6487ae90b28e45cac7008ae486bb8c8232c1"
-    ],
-    [
-     "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -722,27 +624,27 @@
      "a  b   c"
     ]
    ],
-   "access_key_id": "AKIDREY5JPTMBOP7D64T",
-   "secret_access_key": "RCau7ESEXpNLGvdXVxXQU+d095zIRrcHl7+JnO+R",
+   "access_key_id": "AKID3UP21HJ4DPZNEF9D",
+   "secret_access_key": "8BssPCXa0ox4fYG4gbJqzKSbLYk0gYKmz4XFHcUY",
    "session_token": "",
-   "region": "eu-central-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "region": "ap-northeast-1",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
-   "name": "018-header-DELETE",
+   "name": "016-header-DELETE",
    "type": "header",
    "method": "DELETE",
    "host": "s3.example.com:8080",
-   "uri": "/",
+   "uri": "/a/a/_x",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID5Q6PW4VEVTKXFS4E/20261209/us-east-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=629312b47b60255b4e9385a80db7336a914c2b101ed92f1397fc38b73ece8bc8"
+     "AWS4-HMAC-SHA256 Credential=AKID7IS2VF4LEXC5ISIG/20261210/eu-central-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=0df86bc6b8b2c7aeb62c3575b88876be181e66fd1ce36acec956fff632fb01c9"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -757,19 +659,97 @@
      "*/*"
     ],
     [
-     "X-Amz-Meta-Tag",
-     "=?utf-8?B?44GC?="
+     "Cache-Control",
+     "text/plain; charset=utf-8"
+    ],
+    [
+     "x-amz-meta-empty",
+     ""
+    ]
+   ],
+   "access_key_id": "AKID7IS2VF4LEXC5ISIG",
+   "secret_access_key": "p6Rq/O55CSfoY3s+QA0NbX/ZAa6ow16e7B04nma8",
+   "session_token": "",
+   "region": "eu-central-1",
+   "timestamp": "2026-12-10T02:46:17Z",
+   "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "name": "017-header-HEAD",
+   "type": "header",
+   "method": "HEAD",
+   "host": "storage.internal",
+   "uri": "/a'b/trailing./&z/%25?prefix=%E3%81%82&a=photos%2F&prefix=%E3%81%82",
+   "headers": [
+    [
+     "Authorization",
+     "AWS4-HMAC-SHA256 Credential=AKIDMYXPREY5JPTMBOP7/20261210/eu-central-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date, Signature=b507623ae05e09ccfdd094fd1f28dbbba904a2393068e10fe0511f0a5c00c9a1"
+    ],
+    [
+     "X-Amz-Date",
+     "20261210T024617Z"
+    ],
+    [
+     "x-amz-content-sha256",
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    [
+     "User-Agent",
+     "curl/8.24.0"
+    ],
+    [
+     "Accept",
+     "*/*"
     ],
     [
      "Cache-Control",
      "no-cache, no-store"
     ]
    ],
-   "access_key_id": "AKID5Q6PW4VEVTKXFS4E",
-   "secret_access_key": "tshrejedq8N0M2xYEmvND7e+DoKW8yE7LPCoYqEV",
+   "access_key_id": "AKIDMYXPREY5JPTMBOP7",
+   "secret_access_key": "f42HRCau7ESEXpNLGvdXVxXQU+d095zIRrcHl7+J",
    "session_token": "",
-   "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "region": "eu-central-1",
+   "timestamp": "2026-12-10T02:46:17Z",
+   "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "name": "018-header-HEAD",
+   "type": "header",
+   "method": "HEAD",
+   "host": "storage.internal",
+   "uri": "/_x/%20?marker=&prefix=%2A&list-type=photos%2F",
+   "headers": [
+    [
+     "Authorization",
+     "AWS4-HMAC-SHA256 Credential=AKIDZ34IAQ62IUASO632/20261210/moon-crater-7/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date, Signature=17ebf3dabba97c1e9e2a39d6ffd4dd40f85504a928a27cec302df368f4f1481a"
+    ],
+    [
+     "X-Amz-Date",
+     "20261210T024617Z"
+    ],
+    [
+     "x-amz-content-sha256",
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    [
+     "User-Agent",
+     "curl/8.24.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "no-cache, no-store"
+    ]
+   ],
+   "access_key_id": "AKIDZ34IAQ62IUASO632",
+   "secret_access_key": "bGgpIGnOuDhQMja4bx8F6L1JA261yzJTbCAVtIK0",
+   "session_token": "",
+   "region": "moon-crater-7",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -781,11 +761,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDW9NNT5XXTH34LLTD/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=d2542443f62b5179bc34ef7491d80d688bada4ad60d008c4de6b67bef12ace8e"
+     "AWS4-HMAC-SHA256 Credential=AKIDW9NNT5XXTH34LLTD/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=e0fd73b8e2180c0bb3e83af08875c3a64392653af94f695497f80ad7d98665b7"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -812,7 +792,7 @@
    "secret_access_key": "AWlz8VS/u119UJbUoIviwgXoRhBwN/x0MKMaANLF",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -820,15 +800,15 @@
    "type": "header",
    "method": "POST",
    "host": "storage.internal",
-   "uri": "/a+b/photos/%25",
+   "uri": "/trailing./photos/%25",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDLA8FY2R9M914VWW6/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-tag, Signature=69f56c272e58494a4c96884baadff7a5921e8013a424b57d32650f99c0797ab3"
+     "AWS4-HMAC-SHA256 Credential=AKIDLA8FY2R9M914VWW6/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-tag, Signature=22e9c1e9db166b7a8bbb69312c58b36c536055828854ec513fb72a3f4fdf41bb"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -855,7 +835,7 @@
    "secret_access_key": "D413uDXOyMZw8ldZPTiSCtHyUxwOePkbc+mHmmXI",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -863,15 +843,15 @@
    "type": "header",
    "method": "DELETE",
    "host": "s3.example.com:8080",
-   "uri": "/trailing./%00/!x?empty=~&marker=2",
+   "uri": "/-lead/%00/!x?empty=~&marker=2",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDP5WCB4SYY7O2B7SN/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=0c92377aa9ff0bad51c9965fe15d546daf0dafc0225ef91c0fea8fa83c971c68"
+     "AWS4-HMAC-SHA256 Credential=AKIDP5WCB4SYY7O2B7SN/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=92ffa77adbadfb1728abe56cca1ec4e9d72598938ec61efdeec1fea00cd93747"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -898,7 +878,7 @@
    "secret_access_key": "V0qJs4LidIff0NNkJgfq3lmas0ZS05ATl3GCYJal",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -910,11 +890,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDUWA5Y74JPV8EVX6T/20261209/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=7e6953347c5ff227dcc2bd633968e99d6e1185fe143b11d273bf6d093b03b682"
+     "AWS4-HMAC-SHA256 Credential=AKIDUWA5Y74JPV8EVX6T/20261210/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=7b3a2c6737a2e508d8ea0752a888ad33b0b8f31cdb185602610531c7fb251f93"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -937,7 +917,7 @@
    "secret_access_key": "I7gew16XSAtfeaTpJTIGzt/VyAxLUirbO2jAu7Nc",
    "session_token": "",
    "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -949,11 +929,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDR7EC0EUXLQ2YN1SY/20261209/us-east-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date, Signature=8fac76125669e5e6f938d4163d8a5c0ed8487023805fed5e2a008af1c9a86ba3"
+     "AWS4-HMAC-SHA256 Credential=AKIDR7EC0EUXLQ2YN1SY/20261210/us-east-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date, Signature=a9c98dd589ba0ac45e073ba1dc085d8e217bd680c17aa8a68408743e91cf10d3"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -976,7 +956,7 @@
    "secret_access_key": "2DMJP2xiW42ynteWtI180VxhhkjTvDoqItMYEzdX",
    "session_token": "",
    "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -988,11 +968,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID1JME40BM7VKHVSFG/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=8ad721e6ae69c8a8dc7b44143357b153b8471b30dcf46257c71dd76ccdb881b2"
+     "AWS4-HMAC-SHA256 Credential=AKID1JME40BM7VKHVSFG/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=bd05bb077b8c60789b90112ea6b035acbf627574891df14df094f47d046f5064"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1011,7 +991,7 @@
    "secret_access_key": "UEEuq17Rrlh42ixBqrMYZBYlLMXWE2muNPvLqsAY",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1023,11 +1003,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID3X2TGMYQD5MXIOPM/20261209/eu-central-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-tag, Signature=ec4ce145e545d4799a2945b26d56a7df05e71a430d05e4628b8d712e4ecc662c"
+     "AWS4-HMAC-SHA256 Credential=AKID3X2TGMYQD5MXIOPM/20261210/eu-central-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-tag, Signature=c09c23530298ed2692c71b2308923e4e531d3f501f41aad510f1956e0c68205f"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1058,7 +1038,7 @@
    "secret_access_key": "xaHIpuWWRGL9Y8gctmDtiKTZUEm4JHR3psQbj3oX",
    "session_token": "",
    "region": "eu-central-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1070,11 +1050,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID70KF5EJS5AMRIK48/20261209/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=63008dfb13c94babd5ad0358519ea86de0ed0ed9814aa3b93af4cb32b9ddbfd4"
+     "AWS4-HMAC-SHA256 Credential=AKID70KF5EJS5AMRIK48/20261210/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=18d50c1645c55fa38d1d1c553087a44d9cdb79fbcbbc8fde4035b13a8bb6c7ca"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1097,7 +1077,7 @@
    "secret_access_key": "JCE7jeEZo36LDRfJ6CRrErNmdocRfKu+hg+Hb1Qf",
    "session_token": "",
    "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1105,15 +1085,15 @@
    "type": "header",
    "method": "POST",
    "host": "s3.example.com:8080",
-   "uri": "/~user/%20/a+b/a*b?empty=photos%2F",
+   "uri": "/~user/%20/trailing./a*b?empty=photos%2F",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDMQ17QM6NQ8LGTWEU/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=e226cce3fb20b5160c739b2f08cfb07dbfb7e407686ffaa9924137909222501e"
+     "AWS4-HMAC-SHA256 Credential=AKIDMQ17QM6NQ8LGTWEU/20261210/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=81846544b9ea0a2792cad9a2b012016129448e8e4f2c95477407157984a6910a"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1136,7 +1116,7 @@
    "secret_access_key": "rVKcf6Pc4cnaeqpiGUSSjoHL+VmCYvGcQuqI0lD+",
    "session_token": "",
    "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1148,11 +1128,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDX64A7TZA2OZ8YI1X/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=9eb55eeedd67bb5e93e69157e7cf091b80e124567b39006bcfadaa5adb188393"
+     "AWS4-HMAC-SHA256 Credential=AKIDX64A7TZA2OZ8YI1X/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=fd8ec15c01673c0506d902b2c0eee773f8e4ce91a6643fcebdfce24de3db4baf"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1175,7 +1155,7 @@
    "secret_access_key": "j+kVbKwKUmMFVVBFzj74/Fxny7cdUlYHdgONvKUt",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1187,11 +1167,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDPFF24O2SS64YM2N1/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-note;x-amz-meta-tag, Signature=a019e32542dcb035cfb7bb3a8648d787f903f1b5ce1dabc3f8667792e501d24a"
+     "AWS4-HMAC-SHA256 Credential=AKIDPFF24O2SS64YM2N1/20261210/moon-crater-7/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-note;x-amz-meta-tag, Signature=ee3ec52dc8d96914d1db9bca58d7c9a2d98a0226d5d905af701f6c2fbd96c2a3"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1222,7 +1202,7 @@
    "secret_access_key": "WO/+vePEUxPmTXQdlLWP2XeDe9pjmbgKDB00Ywxx",
    "session_token": "",
    "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1234,11 +1214,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDGSXBSGX29M2EE08W/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=b32fda1bfe95a01a6c7ab8d00a6fb5491ec600a97f1e15127a1d28a1b160efb4"
+     "AWS4-HMAC-SHA256 Credential=AKIDGSXBSGX29M2EE08W/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=927046bf5431e1ff1c506d2429ca1f31747d22691779c51bff83dc206d90aaf5"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1261,7 +1241,7 @@
    "secret_access_key": "Z3QEHXSONCUkP5iRcqqiCftvyNR2t6sN4n+SX5z+",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1273,11 +1253,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID2CGRP4WQP5TDS5L4/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-note, Signature=c17c7da98f99f048cb023f2624c5841e6ea4ed7339c9fe2feb82aeda3540e098"
+     "AWS4-HMAC-SHA256 Credential=AKID2CGRP4WQP5TDS5L4/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-note, Signature=17399985c9bfa265f2bfd61fcd6e43c8abc3c3755f7abe42a35d5e261385c79b"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1304,7 +1284,7 @@
    "secret_access_key": "CCjv2fheVU++o+RSt4hj+JSXXGyqUoCNXNgNsGIv",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1312,15 +1292,15 @@
    "type": "header",
    "method": "DELETE",
    "host": "s3.example.com:8080",
-   "uri": "/@h/trailing.?list-type=%E3%81%82&a=~",
+   "uri": "/@h/-lead?list-type=%E3%81%82&a=~",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDS0WMUO3OE382JY9T/20261209/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=d6eac94bc38839dde30a84e1e1dca763c76e581794be9e82c3136dfdc0186d55"
+     "AWS4-HMAC-SHA256 Credential=AKIDS0WMUO3OE382JY9T/20261210/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=2da04f55af4677c721c693c8690cc7f91d8333adf94dc9f7e941016b0b5da956"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1339,7 +1319,7 @@
    "secret_access_key": "kycWyt2+/vep34Z/Dxk8wYXSA9qVRS0REagp7PnS",
    "session_token": "",
    "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1351,11 +1331,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDUIO8R8LYE3O9W2I0/20261209/us-east-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=cfb016cae4525f4e9dd1dea098bf74a8e56d8f599899555f44a0d5d26bb8df5a"
+     "AWS4-HMAC-SHA256 Credential=AKIDUIO8R8LYE3O9W2I0/20261210/us-east-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=5e550765c2c3818c7550930ba1c7bbbfae6c6e9dc63b1d7ea22e39fb3b432748"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1382,7 +1362,7 @@
    "secret_access_key": "kfXqPVysKf+HRwq5uhOTxP1L/hKPAwEsIC4Wx9/x",
    "session_token": "",
    "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1394,11 +1374,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDFXBYRJ3EZWVOU1C5/20261209/eu-central-1/s3/aws4_request, SignedHeaders=cache-control;content-type;host;x-amz-content-sha256;x-amz-date, Signature=d771d3cf7f79bc30468adc7b9590aaafd7bf098bfb859e04675f93e9bd7f1709"
+     "AWS4-HMAC-SHA256 Credential=AKIDFXBYRJ3EZWVOU1C5/20261210/eu-central-1/s3/aws4_request, SignedHeaders=cache-control;content-type;host;x-amz-content-sha256;x-amz-date, Signature=1398f9d6985de5e0550c16d55f3b5edb3301049a1722779c0cd1dc1c09e6e859"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1425,7 +1405,7 @@
    "secret_access_key": "2nUD7rUmPFrpko4ldBXGdL70dtk6GLdy9JNfqnT3",
    "session_token": "",
    "region": "eu-central-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1437,11 +1417,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDYLWTYW5IP1ZZ0S1P/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=35331405289d2525e6b9b639f421dfc53865edac320fda929d87c4254ce6bfa1"
+     "AWS4-HMAC-SHA256 Credential=AKIDYLWTYW5IP1ZZ0S1P/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=136387a07074e76ac5e31bb901c6750b9d7fa305954766c2d0eb73a258376acb"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1460,7 +1440,7 @@
    "secret_access_key": "CKUzm1IaOWdLK3gvf2xWqK/1+mQ68riERNlXHwiK",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1472,11 +1452,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDQ0SM5XD58I7HTB1L/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-note;x-amz-meta-tag, Signature=6304e6a1eeb29bff404dde6c4bade68b8f1ec92dcbb6f59f645615f09f6946f6"
+     "AWS4-HMAC-SHA256 Credential=AKIDQ0SM5XD58I7HTB1L/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-note;x-amz-meta-tag, Signature=346c5ab76638b9459f59d9cc70b3f00d2cb9c5139876b67166d82519463e254e"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1507,7 +1487,7 @@
    "secret_access_key": "XLmpZr4MrUafTtCJ1yWxHoykFqRbuLw2F/AqxAeB",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1519,11 +1499,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDVPK0OC93Z16O8IBO/20261209/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=2a39f5dc0c998ee7dd42da7814445eed166796a6481134b3acd10f6e98f073bb"
+     "AWS4-HMAC-SHA256 Credential=AKIDVPK0OC93Z16O8IBO/20261210/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=c642a5517a0aaf89662debfaaf955cd7b6459d36d852364fa46041e5210b668d"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1542,7 +1522,7 @@
    "secret_access_key": "rn/gKtAuBCA2PXKgPixR4yWAeIk1umf0PCDeA+0Z",
    "session_token": "",
    "region": "eu-central-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1554,11 +1534,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDMG6OPXUCLC094WEW/20261209/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=7de07aed35a4c67dac700a82237e4b041401d487a2da73b5dcb9580249ea5e5e"
+     "AWS4-HMAC-SHA256 Credential=AKIDMG6OPXUCLC094WEW/20261210/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=b2b833224c13931ba350850763fe7aeb8aa806068c2fb2f7644969a85c09e3c8"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1581,7 +1561,7 @@
    "secret_access_key": "PJPvpQDoCj8mKYRKKtSRYgAUZvsMCcSk0/rWxKBS",
    "session_token": "",
    "region": "eu-central-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1593,11 +1573,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDMWY8HG8H3EEKDIJF/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=c0e4de39d1385cefd6deb22566694f5f9ccfaad442b611f5e0089e1b89ec77a0"
+     "AWS4-HMAC-SHA256 Credential=AKIDMWY8HG8H3EEKDIJF/20261210/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=acc42a4e0b632c177c3534468cd5ede24c60a6d3234aa75f81b9a719ffe6dac1"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1616,7 +1596,7 @@
    "secret_access_key": "e5cWKPxrB4mEY0qmCT946O78ND6JtHcmfiKzftjH",
    "session_token": "",
    "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1628,11 +1608,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID1T8V3UQCUGHQFQJU/20261209/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=e0b6e4dc4cc9a6bc9c3d5ca7736e3973fca650c22263ccd5c5b2eb6db50c27f7"
+     "AWS4-HMAC-SHA256 Credential=AKID1T8V3UQCUGHQFQJU/20261210/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=88b713ad69c7ee970a5e129aa348524982135988ac853e51601a5471d7567f4b"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1655,7 +1635,7 @@
    "secret_access_key": "msDcujj78D9u8sfPLfd6JAHAaPPvFJVGwqAEXrGX",
    "session_token": "",
    "region": "eu-central-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1663,15 +1643,15 @@
    "type": "header",
    "method": "GET",
    "host": "s3.example.com",
-   "uri": "/backup-2026/backup-2026/@h/a+b?empty=a%2Fb",
+   "uri": "/backup-2026/backup-2026/@h/trailing.?empty=a%2Fb",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID9A2EA0GXHF7VUVAC/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=cache-control;content-type;host;x-amz-content-sha256;x-amz-date, Signature=c1a19bb23e9cd78404216b4ed5835dceb27b2c9f741e5a06607cb11ae8155337"
+     "AWS4-HMAC-SHA256 Credential=AKID9A2EA0GXHF7VUVAC/20261210/moon-crater-7/s3/aws4_request, SignedHeaders=cache-control;content-type;host;x-amz-content-sha256;x-amz-date, Signature=908c2037fb8849dce07421276792bbbbbfc1422bedf5b8571ebc44b2084374ed"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1698,7 +1678,7 @@
    "secret_access_key": "PzTbptEBqRtsuaxBfiH6u5KAvqw9FLUjUBRwVKs9",
    "session_token": "",
    "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1710,11 +1690,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDZF6RNA1ZGWFRNIUP/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=c79aae621d27636be033cd44f02f59cd216584d24c1d446442100627544672de"
+     "AWS4-HMAC-SHA256 Credential=AKIDZF6RNA1ZGWFRNIUP/20261210/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=8854e9d926167bd7b8432aabb4b6e22d0e240d98f001a2ec349f36c57c82985e"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1737,7 +1717,7 @@
    "secret_access_key": "c21KJ4BaQzaVQw/1bRtzBcahqoOUMKkpCnhDRxVy",
    "session_token": "",
    "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1745,15 +1725,15 @@
    "type": "header",
    "method": "DELETE",
    "host": "s3.example.com:8080",
-   "uri": "/-lead/photos?marker=~&a=",
+   "uri": "/photos/-lead?marker=~&a=",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID32MLLYKE1YI888AB/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=cache-control;content-type;host;x-amz-content-sha256;x-amz-date, Signature=74fa25c27095c8e7a204ad4de065d5f11ff35a2ac000b9819f34078236a869cd"
+     "AWS4-HMAC-SHA256 Credential=AKID32MLLYKE1YI888AB/20261210/moon-crater-7/s3/aws4_request, SignedHeaders=cache-control;content-type;host;x-amz-content-sha256;x-amz-date, Signature=446bf31f03a527ceb5780b73692d6b1ea3995c9822d6c4a2d238589628c9876b"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1780,7 +1760,7 @@
    "secret_access_key": "Kp0pRMXgLiDnh6S0OPCLyPjI2OlHhPlMpUwvy3xC",
    "session_token": "",
    "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1792,11 +1772,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDPUF50QMPIVSWXUK7/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=cache-control;content-type;host;x-amz-content-sha256;x-amz-date, Signature=348a747d747e5ed1fa6dcd79f358492e4a9778e580b97835ed28cc77b55bd936"
+     "AWS4-HMAC-SHA256 Credential=AKIDPUF50QMPIVSWXUK7/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=cache-control;content-type;host;x-amz-content-sha256;x-amz-date, Signature=2d6395d421dbb2cedba9a626b1eb035dcc32361003ccf727eda66825d70356ee"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1823,7 +1803,7 @@
    "secret_access_key": "gtTI2S6Gx6ztWtabKyxLMDRqk2SrvA6jP6HhWmVS",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1835,11 +1815,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDDN3W2GR9JBCSNHC2/20261209/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note;x-amz-meta-tag, Signature=7e873a26aec5c50fa492b8a49146e9e3163b6d7cc43810904eb4864967e6909c"
+     "AWS4-HMAC-SHA256 Credential=AKIDDN3W2GR9JBCSNHC2/20261210/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note;x-amz-meta-tag, Signature=3ba7a5b058a1d4c39e42801218579d2a653b7582ebc2bd131696969c1d800cbe"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1866,7 +1846,7 @@
    "secret_access_key": "2sGT4ggcEpez7nukM081AMlNaMPD+gxZxY8D0srs",
    "session_token": "",
    "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1878,11 +1858,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDO3OXJ7B40KLAWTAC/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date, Signature=46d6e2b370b638bbddf630222588c1f4c9f8de2ac754d1a1416d61475dc3076e"
+     "AWS4-HMAC-SHA256 Credential=AKIDO3OXJ7B40KLAWTAC/20261210/moon-crater-7/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date, Signature=13d33cbc95d80e8596c2a03a0b02e8dfcf4648fb97937601e4094ac2a18c6a2c"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1905,7 +1885,7 @@
    "secret_access_key": "5fRbE2MucSB61942YjMe0ln+FrSycRXGtrOSCpSG",
    "session_token": "",
    "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1917,11 +1897,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID8SQDNEJIAO4OOBLM/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date, Signature=db2a5c2513065cda2acf163a5d045c567f4476033cf1cb00e1cfcc7d9b3daec5"
+     "AWS4-HMAC-SHA256 Credential=AKID8SQDNEJIAO4OOBLM/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date, Signature=7aafb2b3c86a4baa1b95897707e1b6691946234d63481fd7d654b1a64ab86d9e"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1944,7 +1924,7 @@
    "secret_access_key": "gXeL9U+03TUOtWrOZf2ujGpcx0BxrmsHFcZwcmCU",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1956,11 +1936,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID3AM8FS03OYFGMYMB/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=4091d51ccab84887d52a64d1648c9d97f9ce018213baf90193e60677c26d0523"
+     "AWS4-HMAC-SHA256 Credential=AKID3AM8FS03OYFGMYMB/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=0ffccc9852e7390a78b800225f5fa244a401082359ab91bd42df98f4b02bf0dc"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -1979,7 +1959,7 @@
    "secret_access_key": "uZ7ZEbH/F1oIbggMUHOK/7dqABnOHrX+vhNA6PSc",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -1991,11 +1971,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDSOSJ6CPNP16OOO2A/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-note;x-amz-meta-tag, Signature=4c138c565c3dfa0e0f7761842165906220658eab600c3a24577e8a91d0d30b2f"
+     "AWS4-HMAC-SHA256 Credential=AKIDSOSJ6CPNP16OOO2A/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-note;x-amz-meta-tag, Signature=e040485b8fd091ce085c05801db4b7628cd536554b8aa98431509c653e46bbcf"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2026,7 +2006,7 @@
    "secret_access_key": "SAB3J7gACTTn209M6/zuQ6szrO8oG8fafUmqqSvG",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2038,11 +2018,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID9S8DKSMUIFVXW5PQ/20261209/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=5c8a5c703789b83cb15e61c38f7ebf64d19f459b13f86c7399b62a695ad8599c"
+     "AWS4-HMAC-SHA256 Credential=AKID9S8DKSMUIFVXW5PQ/20261210/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=b035aaba95a200b8f8a2518c4df3173d5da9cdb5ca323ce20840565786d7328e"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2061,7 +2041,7 @@
    "secret_access_key": "7uLodjZZa8PQs3F8Rl13IDv1heWeXe/2N2cZ7eGB",
    "session_token": "",
    "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2073,11 +2053,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDBYACVCBNLYO2ZM9U/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=097dfd566676a9e95191f2bec1ec56d7c1bf79f49c47e3c687789df2aa2cd6ef"
+     "AWS4-HMAC-SHA256 Credential=AKIDBYACVCBNLYO2ZM9U/20261210/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=d631fc64e27341a6dfecfcd73c719449d103235a76dee5e896e455c81c83e08b"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2100,7 +2080,7 @@
    "secret_access_key": "ynrygXTxpmM/bWf3DPmpn4U8Ra+J5NEW68+NLIDw",
    "session_token": "",
    "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2112,11 +2092,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDTFK6BOB7UTKNU9GA/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note;x-amz-meta-tag, Signature=46de09557abfc31f70b0990f0ac41fd3751801f69ae17fd15b36eb0a91594424"
+     "AWS4-HMAC-SHA256 Credential=AKIDTFK6BOB7UTKNU9GA/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note;x-amz-meta-tag, Signature=ad98a6424b2fd56e0919f8c1b93d39774bd5b1bcde626c183f97a9d0b09f862d"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2143,7 +2123,7 @@
    "secret_access_key": "dwmXKltTn5pQqr2PqnK6sjhn6JRdtdt9Z6ZEg25g",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2151,15 +2131,15 @@
    "type": "header",
    "method": "GET",
    "host": "s3.example.com:8080",
-   "uri": "/!x/trailing./a+b?q%20k=a%2Bb",
+   "uri": "/!x/-lead/trailing.?q%20k=a%2Bb",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDNPN058EIKVE4LMJA/20261209/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=2fed24e75958400f3f1126a20306abb3585b3a9891f9dce20263eb45c124fca5"
+     "AWS4-HMAC-SHA256 Credential=AKIDNPN058EIKVE4LMJA/20261210/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=f52130c3d493afb6c796739692a855c6c9b8068e03e90ab3ac72fc600a1e7202"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2178,7 +2158,7 @@
    "secret_access_key": "Yiyz9nIVW9x6nsn0X2MdzrQF8z/f5ODSczRz4aU1",
    "session_token": "",
    "region": "eu-central-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2190,11 +2170,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID5Y4Z9V0XV79W179L/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=6048722f18300ab0cfe4d48e6b050d5fab7dcf397130abe355dafe990701d72c"
+     "AWS4-HMAC-SHA256 Credential=AKID5Y4Z9V0XV79W179L/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=ca0de44e085a2efe1b6d8ee1682a66cb7edd23ad163045381e4957fb713a1032"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2221,7 +2201,7 @@
    "secret_access_key": "S4J0e3t+Op3zbN2RVACOjMXupeiIGT9mtehr0LE1",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2229,15 +2209,15 @@
    "type": "header",
    "method": "DELETE",
    "host": "storage.internal",
-   "uri": "/-lead/backup-2026/file.txt/=eq?response-content-type=2",
+   "uri": "/backup-2026/file.txt/=eq/~user",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID4BSFZC75TLC55FPG/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=61cf74e61f08afa52ec844fee9c8673aaebe333bba3dfc897aac26ceedd816eb"
+     "AWS4-HMAC-SHA256 Credential=AKID4BSFZC75TLC55FPG/20261210/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=ead168767ead7997a8c4cf7d66452a12f17dc1dfdfca82d0728c595b9ca1695e"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2260,7 +2240,7 @@
    "secret_access_key": "eFCOvuz69+x3ZjlC9NuCK7T/FHpPIU4XNtZ1+k3p",
    "session_token": "",
    "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2272,11 +2252,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDVFMRUKAFUPH1KH0Y/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-note, Signature=b2cb99cab3781088b2438fd7e4d334247c692bbbe78abd512f357e79c9cd8060"
+     "AWS4-HMAC-SHA256 Credential=AKIDVFMRUKAFUPH1KH0Y/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-note, Signature=3d6d8d982cd1e80f7c964421f37e54e60b7f751d5a1452a2c8347ff5c26ff113"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2307,7 +2287,7 @@
    "secret_access_key": "RjWTQ0qcgcPNKRh+dP8BHE/a5ai34oCTTBycLLlx",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2315,15 +2295,15 @@
    "type": "header",
    "method": "DELETE",
    "host": "s3.example.com:8080",
-   "uri": "/_x//$y/trailing.",
+   "uri": "/_x//$y/-lead",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDO6PRQ06963MDGJLR/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=99b41190b6128ee28bea41d474b49e96743a3302dae958821c401df5259bf243"
+     "AWS4-HMAC-SHA256 Credential=AKIDO6PRQ06963MDGJLR/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=3838b35865df6a8868ab2f4bc5541a4d80a23eab3f657d715246953a2525bfd3"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2342,7 +2322,7 @@
    "secret_access_key": "MvLQCmyZQnJX96LbAJ9ifMWv136yz/F57kf3hmuf",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2354,11 +2334,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDP4THTTXU3KKJ1UWF/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=cache-control;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=a72fb717a2c1a35295c2aeb5bb904186518e41c74835125fcdc2fac9618d6a56"
+     "AWS4-HMAC-SHA256 Credential=AKIDP4THTTXU3KKJ1UWF/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=cache-control;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=69552bfd6464909417f578b47590641df83db50ab0a1151056d78b2928807fb7"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2389,7 +2369,7 @@
    "secret_access_key": "fmGytDthxvAgetasea5JPygHxz3c95mRv6Zzs3pT",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2397,15 +2377,15 @@
    "type": "header",
    "method": "DELETE",
    "host": "storage.internal",
-   "uri": "/@h/trailing.?empty=a%20b",
+   "uri": "/@h/-lead?empty=a%20b",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDUL3S71N5ZEG4FPDK/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=0dd151b76c75b31de766b1ec2d6953c5aab93d328369c834cc6f4e1247f85c2f"
+     "AWS4-HMAC-SHA256 Credential=AKIDUL3S71N5ZEG4FPDK/20261210/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=2e8a9cd768f64aafd758d3e7055832db08a0f0e7f0966dac405907904bd7a777"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2428,7 +2408,7 @@
    "secret_access_key": "eHTBn0z9CtjOUN6xv1qwT63Qrouk1BFj5SJlWKRR",
    "session_token": "",
    "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2440,11 +2420,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID6GVD76ENKHYK32RV/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=e4fd78deeb2614393f4cfd023a3f5c36a5fcf7309e61db28ddf8160683afb7c2"
+     "AWS4-HMAC-SHA256 Credential=AKID6GVD76ENKHYK32RV/20261210/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=4c9640904f51663cd8b968fa3b664b52531bad788d8700eb8e55f6edff588d11"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2467,7 +2447,7 @@
    "secret_access_key": "gWX+XDnk7v2Ly/GkNgU7nvXKarWJ5OVhidtY26jt",
    "session_token": "",
    "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2479,11 +2459,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID7JWFMI19K4QUYS28/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=cache-control;content-type;host;x-amz-content-sha256;x-amz-date, Signature=7bb5cbaa5f07c198cfb9526beb405cb2b52d2a5627cb4b18d676ce90ee5789c6"
+     "AWS4-HMAC-SHA256 Credential=AKID7JWFMI19K4QUYS28/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=cache-control;content-type;host;x-amz-content-sha256;x-amz-date, Signature=c8b1f8f98f0b09364ce6a608d65120ba0f4190b223deab4da2371cfc8edd6830"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2510,7 +2490,7 @@
    "secret_access_key": "5PdGZ5XQDduN5/tLZxLUZX1wqrtPm/hjMyk+1SYO",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2518,15 +2498,15 @@
    "type": "header",
    "method": "POST",
    "host": "storage.internal",
-   "uri": "/trailing./backup-2026?q%20k=a%2Bb&prefix=2&empty=a%2Bb",
+   "uri": "/-lead/backup-2026?q%20k=a%2Bb&prefix=2&empty=a%2Bb",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDRLALB143161BAI4C/20261209/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=87f7bdcc431c1354f423a7474516460e938b5d1cec941e8d66eb617cb44300c0"
+     "AWS4-HMAC-SHA256 Credential=AKIDRLALB143161BAI4C/20261210/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=06eab728a734689531abcaacb0d98a6ccb1f0b6f844e9c6d9254c55c70267a0d"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2549,7 +2529,7 @@
    "secret_access_key": "KxZHjZD50K9MPGRtq8XqrGtKYV56Vl+IiZr7YaVE",
    "session_token": "",
    "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2561,11 +2541,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID0STESPZZH10MYSSH/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=e6ffb8ad43b24a2b3598bd5093d83ab3f6838204f5d5cbdd82584dfd3a129d21"
+     "AWS4-HMAC-SHA256 Credential=AKID0STESPZZH10MYSSH/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=7be646a293d43525c0f7b0b8b6f0d0635a95b17dc03e6df4d7af3bf34e571470"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2584,7 +2564,7 @@
    "secret_access_key": "OVcEI3TQxzUPVc8UtZ+fAeJhMzdyZ37huLP4lsFo",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2596,11 +2576,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDX4PZ66YFLBJCBJ01/20261209/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-tag, Signature=e3ca9b3a28fe3bcd1d18ba3d62d298a040767a75b6f811f7dca3adec9df6a110"
+     "AWS4-HMAC-SHA256 Credential=AKIDX4PZ66YFLBJCBJ01/20261210/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-tag, Signature=f97d404437e1907f2663cd5f685a25d945c299b40377774184331d88363cd0a7"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2627,7 +2607,7 @@
    "secret_access_key": "pxtbgVx/x/ro5/rHX9Pq60HNjYdLvMWdd1UtFIwd",
    "session_token": "",
    "region": "eu-central-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2639,11 +2619,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDAOE0HYQCSGB2TPYE/20261209/us-east-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=21a7528399de0cacb62ef8cdb95c759024ed74098af18c070e21ba956edc8aed"
+     "AWS4-HMAC-SHA256 Credential=AKIDAOE0HYQCSGB2TPYE/20261210/us-east-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=f47bd71c283c9d3df9e950354d79fdb182a7573f1d9f74521213ef254f690d37"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2670,7 +2650,7 @@
    "secret_access_key": "XG4d/3H0IOtrs6hUhd3KyP0W7zi1ihBpGvgb3Wfp",
    "session_token": "",
    "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2682,11 +2662,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID7SP0ORH18AUCCUPM/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=4ac29e157969a42d5a7d774782263d37002085095c430936d7bee572d193137e"
+     "AWS4-HMAC-SHA256 Credential=AKID7SP0ORH18AUCCUPM/20261210/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=8beaf43999501ad7d286aa8277abb1650c4d8cb6a93016a1f2e3b8a34e8bcfc9"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2709,7 +2689,7 @@
    "secret_access_key": "NUu68kwtkZnD8oJMsw5WJnHV6BhiB0KudKTyH9wf",
    "session_token": "",
    "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2721,11 +2701,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDON1U4MEZPVPT6P95/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date, Signature=293c19cd1003d5d8189a0447a61f638d3a4e9fce4da116a65c9a1cff11f0149d"
+     "AWS4-HMAC-SHA256 Credential=AKIDON1U4MEZPVPT6P95/20261210/moon-crater-7/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date, Signature=894edfefb24d50abad39f326fa67cc33717b0defad4545a2c4711c68cc5a5ddc"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2748,7 +2728,7 @@
    "secret_access_key": "Ikavpdn4eGVEX3yn8rJ2K1H4AYLQvbusb3SyddwK",
    "session_token": "",
    "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2756,15 +2736,15 @@
    "type": "header",
    "method": "DELETE",
    "host": "storage.internal",
-   "uri": "/:c/a+b",
+   "uri": "/:c/trailing.",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID3QBPVOPPHRJ7J715/20261209/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=de4326513a30175c521e7aeeff6540dbe887e1b254cd2ba983f174330daeb17a"
+     "AWS4-HMAC-SHA256 Credential=AKID3QBPVOPPHRJ7J715/20261210/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=b9b985d53a90650259e6e883d18b8188e10b61796bba7e3cad544421ae4f1359"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2787,7 +2767,7 @@
    "secret_access_key": "FGUmim2XlKIzeoTolu7yzzL1VGm8yK+i7Yhr7cLd",
    "session_token": "",
    "region": "eu-central-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2795,15 +2775,15 @@
    "type": "header",
    "method": "GET",
    "host": "s3.example.com:8080",
-   "uri": "/a+b?a=a%2Bb&list-type=%2A",
+   "uri": "/trailing.?a=a%2Bb&list-type=%2A",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID2A5O6LD4C0Q76M4Y/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=3f2ce610da240468cc65b2023378598138d59e9cba94c79598cc206e06cd0a4f"
+     "AWS4-HMAC-SHA256 Credential=AKID2A5O6LD4C0Q76M4Y/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=905a7e6bacef6a22c8ec679f00e8aac98c669f229bee43a809b7104f9d3179b0"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2826,7 +2806,7 @@
    "secret_access_key": "CMhg94j7J9aKeXkznSBeb6K2DRis+C+7UYY6I1yb",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2838,11 +2818,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDQ231QIBWOL4DW0GH/20261209/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=dc91dd0816ebacb8c24353e03a5458fa73e1cd10ab79eac5faa3690d9fde4ab7"
+     "AWS4-HMAC-SHA256 Credential=AKIDQ231QIBWOL4DW0GH/20261210/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=ae1c990aab4142e763d805af3cd13585681a12c3efb375e3684f055abd63a742"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2861,7 +2841,7 @@
    "secret_access_key": "pj9WffilMKfXMgfvBVnzfPYXg8E70BJKXv0Orrob",
    "session_token": "",
    "region": "eu-central-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2873,11 +2853,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDDCP6XC7D09JTX978/20261209/eu-central-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date, Signature=8558be6e112104d928a73f6787db54f05923ea056071f9bff975236bdbb227c6"
+     "AWS4-HMAC-SHA256 Credential=AKIDDCP6XC7D09JTX978/20261210/eu-central-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date, Signature=fe535ee9230fe146bc981cb86b1d73501803ccd8e09908cca66ca666591627d1"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2900,7 +2880,7 @@
    "secret_access_key": "ACzhFPzjJTXqrt5976SN4VkDmG3hVnvDcyzk4p1s",
    "session_token": "",
    "region": "eu-central-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2912,11 +2892,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDA5OV55C8YL2BS1CE/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=d53ba9f39f7324381b13e26e7def178352efb1de4f9c3c64b75b736dc5212a19"
+     "AWS4-HMAC-SHA256 Credential=AKIDA5OV55C8YL2BS1CE/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=247cda94d8fcf4cf45a6798998a6433dcb84f22880f59a061231d7ffb979b22f"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2935,7 +2915,7 @@
    "secret_access_key": "uS+CTue0uD3ektPDTYyGGPShrMlF8NMDckxMES+9",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2947,11 +2927,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDXE5R637D8GNFCCBA/20261209/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=4c5ab023bf5b6ab167669272c4c6c9e8e00a07c554568e62306b9b8e159a2405"
+     "AWS4-HMAC-SHA256 Credential=AKIDXE5R637D8GNFCCBA/20261210/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=f967731074667d4a46c6dcbdb31783d49e504740376574f6bec7765637e16910"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -2974,7 +2954,7 @@
    "secret_access_key": "8cUSrHROOOHKuSgbkp/5NAQzY6P7RyUZpTve3Ren",
    "session_token": "",
    "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -2982,15 +2962,15 @@
    "type": "header",
    "method": "DELETE",
    "host": "storage.internal",
-   "uri": "/@h/a*b/a+b?response-content-type&prefix=~",
+   "uri": "/@h/a*b/trailing.?response-content-type&prefix=~",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID98Z2GGRU8YSFJKCI/20261209/us-east-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-note, Signature=4f00c04115680abf67ffe46e132832f307845255b3a08b4d5d768502763f7903"
+     "AWS4-HMAC-SHA256 Credential=AKID98Z2GGRU8YSFJKCI/20261210/us-east-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-note, Signature=eca96c3640cf1c7501fa47bfd12ac83a9eab63076112ee26babedf29a459f6ae"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -3021,7 +3001,7 @@
    "secret_access_key": "7CgRuUiRs5ALvg2+ZkrVhQI6dRsen9FJlQ2yh8kL",
    "session_token": "",
    "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -3029,50 +3009,15 @@
    "type": "header",
    "method": "POST",
    "host": "s3.example.com",
-   "uri": "/-lead/trailing./(1)",
+   "uri": "/-lead/(1)/backup-2026?empty=text%2Fplain&a=a%20b&prefix=a%2Fb",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID43NIRHR5GC9ARWN3/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=680c0da352780102e81baa5fe99433ccfa654370dd87b50e0a968361174d82e3"
+     "AWS4-HMAC-SHA256 Credential=AKIDHR5GC9ARWN3I1KW3/20261210/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=30b24105024bdd013ef77f6713b38d9db714f8f06a70d2bb7173165b928f6258"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
-    ],
-    [
-     "x-amz-content-sha256",
-     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    ],
-    [
-     "User-Agent",
-     "curl/8.24.0"
-    ],
-    [
-     "Accept",
-     "*/*"
-    ]
-   ],
-   "access_key_id": "AKID43NIRHR5GC9ARWN3",
-   "secret_access_key": "oXsNZeDlqMTZWHWsjfiOZLuvQNdgRjimR18g3IMb",
-   "session_token": "",
-   "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
-   "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-  },
-  {
-   "name": "076-header-POST",
-   "type": "header",
-   "method": "POST",
-   "host": "storage.internal",
-   "uri": "/_x/a/:c/$y?prefix=photos%2F&q%20k=photos%2F&marker=~",
-   "headers": [
-    [
-     "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID3R0O1I6L3MN6GVJ7/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=172d42b12790407e0e06e8c6458411bcf5375b644d60bae75647e73ab2adc430"
-    ],
-    [
-     "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -3091,27 +3036,62 @@
      "hello world"
     ]
    ],
-   "access_key_id": "AKID3R0O1I6L3MN6GVJ7",
-   "secret_access_key": "fHTON52bsltaJc/FWdJbKLlAssSrNa6o0OzllRvV",
+   "access_key_id": "AKIDHR5GC9ARWN3I1KW3",
+   "secret_access_key": "eDlqMTZWHWsjfiOZLuvQNdgRjimR18g3IMbYcT9M",
    "session_token": "",
-   "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "region": "eu-central-1",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
-   "name": "077-header-GET",
+   "name": "076-header-DELETE",
    "type": "header",
-   "method": "GET",
-   "host": "s3.example.com:8080",
-   "uri": "//-lead//trailing.?prefix=2&list-type=&prefix=2",
+   "method": "DELETE",
+   "host": "s3.example.com",
+   "uri": "/~user/_x/$y?q%20k=a%2Bb&a=%2A",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDSK9Q3CHGPK0WM2UG/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=eb3d176710a1ce16312f1a5b09665d1e40a21d330a5a3ba7353ad4f3645b12f5"
+     "AWS4-HMAC-SHA256 Credential=AKIDO1I6L3MN6GVJ7DSZ/20261210/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=1c0f60e7089d644d8db26cfb96071e465d84691f62f616ff73d594fd5c2e8d78"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
+    ],
+    [
+     "x-amz-content-sha256",
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    [
+     "User-Agent",
+     "curl/8.24.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ]
+   ],
+   "access_key_id": "AKIDO1I6L3MN6GVJ7DSZ",
+   "secret_access_key": "ON52bsltaJc/FWdJbKLlAssSrNa6o0OzllRvVmWZ",
+   "session_token": "",
+   "region": "us-east-1",
+   "timestamp": "2026-12-10T02:46:17Z",
+   "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "name": "077-header-DELETE",
+   "type": "header",
+   "method": "DELETE",
+   "host": "s3.example.com:8080",
+   "uri": "//-lead?prefix=2&list-type=&prefix=2",
+   "headers": [
+    [
+     "Authorization",
+     "AWS4-HMAC-SHA256 Credential=AKIDSK9Q3CHGPK0WM2UG/20261210/moon-crater-7/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=537f723ca1f57dc3eb706a7a89bb26fb0a708ace826732d8496d03aa67769a64"
+    ],
+    [
+     "X-Amz-Date",
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -3134,7 +3114,7 @@
    "secret_access_key": "eZA4CS3h3SDp/00NJuRWEh/pIty1A55/8N2TVqIx",
    "session_token": "",
    "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -3146,11 +3126,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDJPKX0XSLUFS7PO10/20261209/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=6c48da4434b27603bcecd7f65a844d18ff1beb918e05030b60005542d4abc44d"
+     "AWS4-HMAC-SHA256 Credential=AKIDJPKX0XSLUFS7PO10/20261210/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=47efac7ef1a1337f550e668f3c22d74c64fb34562121604e29f3c9d9e018c634"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -3173,7 +3153,7 @@
    "secret_access_key": "HHiaVRt9A0EPG9IqdST9XrQ2g8rNqmU/wkwzDwaR",
    "session_token": "",
    "region": "eu-central-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -3185,11 +3165,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDWJCJNCGYU4QI0I7B/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=bf47c960944e0201f20d2b6b899b7e709c3adb59d914fc6a8d261f426585a373"
+     "AWS4-HMAC-SHA256 Credential=AKIDWJCJNCGYU4QI0I7B/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=7f13d2a8fc85c2abe4ae9ac372e63fcaf5bb8dcbe52e778fa3563242f76c2e7a"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -3208,7 +3188,7 @@
    "secret_access_key": "ryu1ITRXHuBosbC6rOxfzKkxhmLOj/6eMyWZ0JbS",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -3220,11 +3200,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDDY8AD8RF9NJ5GS2M/20261209/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=f42d338eeaacaff9a481a92500a85f792d091c4f9f74e49323408e66ab7518ef"
+     "AWS4-HMAC-SHA256 Credential=AKIDDY8AD8RF9NJ5GS2M/20261210/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=bbe7b0c8290342ecfbd79460261f28284932e7c11caa32d818478d89f4b2ae77"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -3247,7 +3227,7 @@
    "secret_access_key": "B8htsMOIANZ1B1qZyyNk3l5RcFhdwQXgRrh0ODZW",
    "session_token": "",
    "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -3259,11 +3239,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDD02RFLGKAZZV93GU/20261209/us-east-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date, Signature=40a21628555e68d50778cc8fff88f5b1d4e851acc2b5b1fa7a1f8206660dce37"
+     "AWS4-HMAC-SHA256 Credential=AKIDD02RFLGKAZZV93GU/20261210/us-east-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date, Signature=7b2658495732959132601c80510f9731cc57324185b3fa85305c1d3d51b03603"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -3286,7 +3266,7 @@
    "secret_access_key": "W8NObnospHcB3ngO+TIaE3VZ4YCK50RSbkvyxT6D",
    "session_token": "",
    "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -3294,15 +3274,15 @@
    "type": "header",
    "method": "HEAD",
    "host": "s3.example.com:8080",
-   "uri": "/photos/-lead/%7F/%25?list-type=100%25&response-content-type=a%20b",
+   "uri": "/photos/%7F/%25/$y?list-type=100%25&response-content-type=a%20b",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDUPV6OFUHSTIWARH0/20261209/eu-central-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=8c0b5f33c05571b13e80e9828072cf84f00a3938b8f9ce0d4a2250994ded7371"
+     "AWS4-HMAC-SHA256 Credential=AKIDUPV6OFUHSTIWARH0/20261210/eu-central-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-note, Signature=18201eed695a0452bba2d198929ad38d2000d8b01cda0265fb0727f958fe4b29"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -3329,7 +3309,7 @@
    "secret_access_key": "3BpBRwtZSTMsJmUCrCNvKFISIuHxly0RpSIVaiLf",
    "session_token": "",
    "region": "eu-central-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -3341,11 +3321,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDC5N59YOW4CBNOLGG/20261209/eu-central-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-note, Signature=cbe156e3370e27845cc8864f61d3ef1253243897db3bba6446e2ba9d1f26c7cf"
+     "AWS4-HMAC-SHA256 Credential=AKIDC5N59YOW4CBNOLGG/20261210/eu-central-1/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty;x-amz-meta-note, Signature=8ad7529976701a5263968ff721bff9642d15e5ce2adaf17f9e56f55a8a5a55c9"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -3376,7 +3356,7 @@
    "secret_access_key": "j0mNZjceiYw3CimE48cJmgWKmEKhwaPccpt4K+uj",
    "session_token": "",
    "region": "eu-central-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -3388,11 +3368,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDYOUI6QR2LL40ERF2/20261209/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=397c316144828b937e0ffcf9cf51fed40afdf43fcc17eaba478d71c482036639"
+     "AWS4-HMAC-SHA256 Credential=AKIDYOUI6QR2LL40ERF2/20261210/eu-central-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=9fb142bf98d79e587361093a21a411518badffddf5d131265f73c6802406e1a5"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -3411,7 +3391,7 @@
    "secret_access_key": "ZgcF/3LUZBmf725I6QeY6gInX7ha5i/P48CxQd+A",
    "session_token": "",
    "region": "eu-central-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -3423,11 +3403,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID2GRJUN9U0PAEHDRT/20261209/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=60cff25e3d6847f65f2a702e63910b413e85a8c3762299be326de3bb86aa1110"
+     "AWS4-HMAC-SHA256 Credential=AKID2GRJUN9U0PAEHDRT/20261210/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=b4753e5bfafda28e746ab764eb26fe80d40a7cec1f6d04ff335e5be957efdff0"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -3446,7 +3426,7 @@
    "secret_access_key": "peBwNMrvGS6+f8o+sTkE/jmExXO8lB/jW3RT6giZ",
    "session_token": "",
    "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -3458,11 +3438,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDZSCCNOX0QKQ4ABZW/20261209/eu-central-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=b61294a31e5ac5ec42e8a9a87f504671353f2ffc8d91bf3111e841f1cc6407f9"
+     "AWS4-HMAC-SHA256 Credential=AKIDZSCCNOX0QKQ4ABZW/20261210/eu-central-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=8f31dc69f141765ca9f74826c53e9788de0635a8ea25b6a3070b96c0187073f6"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -3489,7 +3469,7 @@
    "secret_access_key": "rKDNIZRS68VKwWlvMA0lAcnCwEibcFbcEZKpZjyX",
    "session_token": "",
    "region": "eu-central-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -3501,11 +3481,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDWL1XV163397YTT26/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=6d26bbf009240cf86ec0cfa018adcb7e181268b950550725b14d25733d99bcdf"
+     "AWS4-HMAC-SHA256 Credential=AKIDWL1XV163397YTT26/20261210/moon-crater-7/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=08140f39b2bc9c0fb2047edb19f5a7c3b53106963d1da57224deb60ef2155edc"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024617Z"
     ],
     [
      "x-amz-content-sha256",
@@ -3532,7 +3512,7 @@
    "secret_access_key": "HEsTgmgy7HWL40+ASwV0xHMfdTW8ayD/eKC/YecB",
    "session_token": "",
    "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:17Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -3544,11 +3524,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID884CSDHS1MXP0W8N/20261209/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=8e73ccf1e255aa053df918d04b6f64b2d80cf96d65d7b794054f9e94fcd957ec"
+     "AWS4-HMAC-SHA256 Credential=AKID884CSDHS1MXP0W8N/20261210/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=6cf3a872de0659bc076ae2868169ee4617d619fae77e8b92cdeaae31f103ebd3"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024618Z"
     ],
     [
      "x-amz-content-sha256",
@@ -3567,7 +3547,7 @@
    "secret_access_key": "N9PDAGv4PNqdW7fFUD6lN6eaFRM+5RHzhOTnJr2R",
    "session_token": "",
    "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:18Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -3579,11 +3559,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID6A8PAGMVLJFXFSZW/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=cache-control;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=6cc95151f7448d708ddcdddc87bfd7b77c7d0919fad947fc9b8b3a4b792276bf"
+     "AWS4-HMAC-SHA256 Credential=AKID6A8PAGMVLJFXFSZW/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=cache-control;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=81cd37f4b661c413fbaa2fb65d63433779d196e234e30074ab8b78c7689f0897"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024618Z"
     ],
     [
      "x-amz-content-sha256",
@@ -3614,7 +3594,7 @@
    "secret_access_key": "S1h9EmPw6wBdyw7QhK/vIysC0cN9RZsm9W9zHnzs",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:18Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -3626,11 +3606,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDN9GUJRCZ7QEB2901/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=89162467626dd22474424412c213ac4958ec23e9dfccc746b057c32a910971b1"
+     "AWS4-HMAC-SHA256 Credential=AKIDN9GUJRCZ7QEB2901/20261210/moon-crater-7/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=81d10e8ed558a2f13afd7449bbe61020b6200c436f9465e630ea318af41a5083"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024618Z"
     ],
     [
      "x-amz-content-sha256",
@@ -3657,7 +3637,7 @@
    "secret_access_key": "0uhpsRsRs3IjrrW1iKmIzpLOkK2rQiJePBKkLc0E",
    "session_token": "",
    "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:18Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -3669,11 +3649,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKID73A75Z0T0P6DGU3O/20261209/moon-crater-7/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date, Signature=cc6eab18a6d7bc581b333d808b5d4038ffc65aeb4ed5cde473d73b693e09f67c"
+     "AWS4-HMAC-SHA256 Credential=AKID73A75Z0T0P6DGU3O/20261210/moon-crater-7/s3/aws4_request, SignedHeaders=content-type;host;x-amz-content-sha256;x-amz-date, Signature=52ffe1ef5877a7749fa4a0cfe99a0cd89162790d6398e0a5afa808bc6c8fe884"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024618Z"
     ],
     [
      "x-amz-content-sha256",
@@ -3696,7 +3676,7 @@
    "secret_access_key": "za9/hbRh2trHyNxDRUoJA7e9BwO1bg/SrYzYACPk",
    "session_token": "",
    "region": "moon-crater-7",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:18Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -3704,15 +3684,15 @@
    "type": "header",
    "method": "DELETE",
    "host": "s3.example.com",
-   "uri": "/%00//a+b/%25?prefix=a%2Bb&empty=2&a=a%20b",
+   "uri": "/%00//trailing./%25?prefix=a%2Bb&empty=2&a=a%20b",
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDROWZBX735EZLTHQ3/20261209/us-east-1/s3/aws4_request, SignedHeaders=cache-control;content-type;host;x-amz-content-sha256;x-amz-date, Signature=b08b19599186d17cf36c349e9d3abb8e869581dca2f34979da7e20af2245c848"
+     "AWS4-HMAC-SHA256 Credential=AKIDROWZBX735EZLTHQ3/20261210/us-east-1/s3/aws4_request, SignedHeaders=cache-control;content-type;host;x-amz-content-sha256;x-amz-date, Signature=8783cf452f81d21a3f483ae103cf2cce7ec8511958e1481a22f4eccafadd5a7c"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024618Z"
     ],
     [
      "x-amz-content-sha256",
@@ -3739,7 +3719,7 @@
    "secret_access_key": "+QPaQEdKEvIgc8XL1sR8kLtTvqp6m90bsdx5v0RV",
    "session_token": "",
    "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:18Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -3751,11 +3731,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDJSJ3QTKMLM3WJJWN/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=1ce5c8dba09cde4f6e7c85e668074e2fa23430f121c35e509413485e23ad7df4"
+     "AWS4-HMAC-SHA256 Credential=AKIDJSJ3QTKMLM3WJJWN/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date;x-amz-meta-empty, Signature=340dccacde7efc0122e6ae387c5f22ac3d2b22e3343a1ccc42b3e419894591a5"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024618Z"
     ],
     [
      "x-amz-content-sha256",
@@ -3778,7 +3758,7 @@
    "secret_access_key": "y91btCPfp+tO1FJa+E9VeaDGmWQHxGj5BNQUW1/r",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:18Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -3790,11 +3770,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDSWBMR5O8LGFLVV0J/20261209/us-east-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=a67e24e746291da3f11e66c0e40e1744802adafd9f405d5b402377af420000d3"
+     "AWS4-HMAC-SHA256 Credential=AKIDSWBMR5O8LGFLVV0J/20261210/us-east-1/s3/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date;x-amz-meta-tag, Signature=cd49bbb9cd619a2409f3cbbe2ca23429d71a473fbf2887b65123884a92fee17b"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024618Z"
     ],
     [
      "x-amz-content-sha256",
@@ -3821,7 +3801,7 @@
    "secret_access_key": "s6oRToD9CIBi6sOIf9ZkZoQ6J/OghhGue7CATMc1",
    "session_token": "",
    "region": "us-east-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:18Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   {
@@ -3833,11 +3813,11 @@
    "headers": [
     [
      "Authorization",
-     "AWS4-HMAC-SHA256 Credential=AKIDA2NKDF3WO0DDH1JT/20261209/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=df5c1d5b21f0e2a7b9ae37d31028e37312b6d8fc2ff2edf1a057e6773e30bd4f"
+     "AWS4-HMAC-SHA256 Credential=AKIDA2NKDF3WO0DDH1JT/20261210/ap-northeast-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=514192b48f7af5e70399b0377c27f84ecea834a6fccd0ecaac44267c7dc47ce8"
     ],
     [
      "X-Amz-Date",
-     "20261209T225137Z"
+     "20261210T024618Z"
     ],
     [
      "x-amz-content-sha256",
@@ -3856,7 +3836,7 @@
    "secret_access_key": "4Tfnxwhp6hX9AWGkyd1rU6gqcFdk/eOWwTu/JT+X",
    "session_token": "",
    "region": "ap-northeast-1",
-   "timestamp": "2026-12-09T22:51:37Z",
+   "timestamp": "2026-12-10T02:46:18Z",
    "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   }
  ]

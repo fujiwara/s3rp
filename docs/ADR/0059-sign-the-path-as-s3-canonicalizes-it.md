@@ -27,6 +27,11 @@ decoding the path and encoding it again: every byte outside
 repeated slashes stay. It accepts that form and no other, the path as sent
 included wherever the two differ.
 
+Amazon S3, asked the same way (`probe_path.py`), gives the emulator's
+verdict on every form but one: a raw `+` in the path is a space to S3, for
+the signature (`%20`) and for the key, and in `x-amz-copy-source` too. The
+emulator reads it as a plus. The gateway read it as a plus as well.
+
 Run against the gateway with keys holding each such character, no client
 signed a raw character raw. Eighteen send them escaped, where both rules
 agree. OpenDAL (`( ) * !`) and Cyberduck (`@`) send some raw and sign them
@@ -35,14 +40,18 @@ the client scenarios having no key with those characters.
 
 ## Decision
 
-The canonical path is the path decoded and encoded again, as above. The
-verifier accepts that form alone.
+The canonical path is the path decoded and encoded again, as above, a raw
+`+` decoded as a space. The verifier accepts that form alone. The gateway
+reads the key and the copy source the same way, and escapes a plus in
+what it writes itself (a `Location`, the copy source handed to the
+backend).
 
 What S3 does is now asked of the emulator and kept as a test: requests
 signed in several forms, each recorded with the emulator's verdict, which
 the verifier must give too (`generate_emulator.py`, `emulator.json`, fresh
-ones nightly with the latest emulator). The client run has a scenario with
-a key for each character a path may hold raw.
+ones nightly with the latest emulator), without a raw `+`, where the
+emulator is not S3. The client run has a scenario with a key for each
+character a path may hold raw.
 
 ## Alternatives considered
 
@@ -68,7 +77,10 @@ a key for each character a path may hold raw.
   `%2F` and `/`. The first pair is one request. The second is not where
   the slash would separate the bucket from the key, and there it names a
   bucket with a slash in it, which cannot exist.
-- The answer is the emulator's, not Amazon S3's. If S3 is found to differ,
-  the emulator vectors are where it shows first.
+- A raw `+` in the path or the copy source now names a key with a space,
+  where it named one with a plus. No client run sends one; a plus in a key
+  is `%2B`. curl signs a raw `+` as `%2B` and is refused, as on S3.
+- The nightly's answer is the emulator's, not Amazon S3's. S3 was measured
+  once, and is measured again when the emulator's answer moves.
 - [0029](0029-build-sigv4-canonical-request-in-verifier.md) stands except
   for "the path is signed as sent".

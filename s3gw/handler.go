@@ -335,11 +335,13 @@ func invalidTarget(err error) *s3err.Error {
 }
 
 // unescapeKey unescapes each segment of an object key, preserving
-// slashes between segments (so that %2F inside a segment survives).
+// slashes between segments (so that %2F inside a segment survives). A raw
+// "+" is a space, as S3 reads it and as the signature covers it; a plus in
+// a key arrives as "%2B".
 func unescapeKey(rawKey string) (string, error) {
 	segments := strings.Split(rawKey, "/")
 	for i, s := range segments {
-		u, err := url.PathUnescape(s)
+		u, err := url.QueryUnescape(s)
 		if err != nil {
 			return "", err
 		}

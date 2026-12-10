@@ -26,8 +26,9 @@ import (
 func (g *Gateway) resolveCopySource(c *opCtx, rt *route) (string, *CopySource, string, *s3err.Error) {
 	raw, versionID, _ := strings.Cut(c.signed(hdrCopySource), "?")
 	// unescaped before it is split, as S3 does: the AWS SDK for .NET
-	// escapes the slash between bucket and key as well
-	path, err := url.PathUnescape(raw)
+	// escapes the slash between bucket and key as well. S3 reads a raw "+"
+	// here as a space, as it does in the path.
+	path, err := url.QueryUnescape(raw)
 	if err == nil && !utf8.ValidString(path) {
 		err = errNotUTF8
 	}
@@ -70,7 +71,7 @@ func (g *Gateway) resolveCopySource(c *opCtx, rt *route) (string, *CopySource, s
 	if sb.Endpoint != db.Endpoint || sb.Region != db.Region || sb.AccessKeyID != db.AccessKeyID {
 		return "", nil, "", s3err.NotImplemented("copying between different backends")
 	}
-	copySource := (&url.URL{Path: "/" + sb.Bucket + "/" + srcKey}).EscapedPath()[1:]
+	copySource := escapePath("/" + sb.Bucket + "/" + srcKey)[1:]
 	if versionID != "" {
 		copySource += "?" + versionID
 	}
