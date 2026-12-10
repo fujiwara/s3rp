@@ -1,6 +1,7 @@
 package s3gw_test
 
 import (
+	"os"
 	"reflect"
 	"slices"
 	"strings"
@@ -93,5 +94,62 @@ func TestCatalogCoversSDK(t *testing.T) {
 	if len(unaccounted) > 0 {
 		t.Errorf("SDK operations neither in the s3op catalog nor listed as unsupported (s3op/operations.json): %s",
 			strings.Join(unaccounted, ", "))
+	}
+}
+
+const sdkInputFieldsFile = "testdata/sdk_input_fields.txt"
+
+// The fields of the SDK's input for every supported operation are the ones
+// listed in testdata/sdk_input_fields.txt. A field is a header or a query
+// parameter a client may send, so a new one is a request the gateway
+// refuses (501 for a header or parameter it does not know) until its
+// handler reads it: an SDK update that brings one fails here, where the
+// operation's own name would not change, until someone decides whether to
+// handle it and records the field. S3RP_SDK_FIELDS_UPDATE=1 rewrites the
+// file.
+func TestSDKInputFieldsListed(t *testing.T) {
+	inputs := map[string]reflect.Type{}
+	client := reflect.TypeFor[*s3.Client]()
+	for m := range client.Methods() {
+		if m.Type.NumIn() == 4 && m.Type.In(2).Kind() == reflect.Pointer && m.Type.In(2).Elem().Name() == m.Name+"Input" {
+			inputs[m.Name] = m.Type.In(2).Elem()
+		}
+	}
+	var sdk []string
+	for _, op := range s3op.Operations() {
+		if op.Support != s3op.Supported || op.Name == s3op.OpPostObject {
+			continue
+		}
+		in, ok := inputs[op.Name]
+		if !ok {
+			t.Fatalf("%s has no input type on the SDK client", op.Name)
+		}
+		for f := range in.Fields() {
+			if f.IsExported() {
+				sdk = append(sdk, op.Name+"."+f.Name)
+			}
+		}
+	}
+	slices.Sort(sdk)
+	if os.Getenv("S3RP_SDK_FIELDS_UPDATE") != "" {
+		if err := os.WriteFile(sdkInputFieldsFile, []byte(strings.Join(sdk, "\n")+"\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		return
+	}
+	data, err := os.ReadFile(sdkInputFieldsFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	listed := strings.Fields(string(data))
+	for _, f := range sdk {
+		if !slices.Contains(listed, f) {
+			t.Errorf("%s is a field of the SDK's input that %s does not list: decide whether the gateway handles it, then list it", f, sdkInputFieldsFile)
+		}
+	}
+	for _, f := range listed {
+		if !slices.Contains(sdk, f) {
+			t.Errorf("%s lists %s, which is not a field of a supported operation's SDK input", sdkInputFieldsFile, f)
+		}
 	}
 }
