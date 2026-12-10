@@ -703,6 +703,12 @@ var unsupported = []Feature{
 		Operations: []string{"GetObjectTorrent"},
 	},
 	{
+		Name:       "Reading a part of a multipart upload",
+		Kind:       FeatureObject,
+		Operations: []string{"GetPart"},
+		Note:       "GetObject and HeadObject read a part of a completed object with partNumber",
+	},
+	{
 		Name:       "Analytics, inventory, metrics and Intelligent-Tiering configurations",
 		Kind:       FeatureBucketConfiguration,
 		Operations: []string{"GetBucketAnalyticsConfiguration", "PutBucketAnalyticsConfiguration", "DeleteBucketAnalyticsConfiguration", "ListBucketAnalyticsConfigurations", "GetBucketInventoryConfiguration", "PutBucketInventoryConfiguration", "DeleteBucketInventoryConfiguration", "ListBucketInventoryConfigurations", "GetBucketMetricsConfiguration", "PutBucketMetricsConfiguration", "DeleteBucketMetricsConfiguration", "ListBucketMetricsConfigurations", "GetBucketIntelligentTieringConfiguration", "PutBucketIntelligentTieringConfiguration", "DeleteBucketIntelligentTieringConfiguration", "ListBucketIntelligentTieringConfigurations"},
@@ -712,6 +718,11 @@ var unsupported = []Feature{
 		Kind:       FeatureBucketConfiguration,
 		Operations: []string{"GetBucketAbac", "PutBucketAbac"},
 		Note:       "authorization is the gateway's own policy evaluation",
+	},
+	{
+		Name:       "Default storage class of a bucket",
+		Kind:       FeatureBucketConfiguration,
+		Operations: []string{"GetBucketDefaultStorageClass", "PutBucketDefaultStorageClass"},
 	},
 	{
 		Name:       "Static website hosting",

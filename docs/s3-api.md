@@ -443,6 +443,7 @@ Operations on objects. A backend that implements one would be passed the request
 | Changing an object's encryption in place | UpdateObjectEncryption |  |
 | S3 Select | SelectObjectContent |  |
 | BitTorrent | GetObjectTorrent |  |
+| Reading a part of a multipart upload | GetPart | GetObject and HeadObject read a part of a completed object with partNumber |
 
 ### Bucket configuration
 
@@ -452,6 +453,7 @@ Configuration of a bucket, which the control plane writes and a data-plane key m
 |---|---|---|
 | Analytics, inventory, metrics and Intelligent-Tiering configurations | GetBucketAnalyticsConfiguration, PutBucketAnalyticsConfiguration, DeleteBucketAnalyticsConfiguration, ListBucketAnalyticsConfigurations, GetBucketInventoryConfiguration, PutBucketInventoryConfiguration, DeleteBucketInventoryConfiguration, ListBucketInventoryConfigurations, GetBucketMetricsConfiguration, PutBucketMetricsConfiguration, DeleteBucketMetricsConfiguration, ListBucketMetricsConfigurations, GetBucketIntelligentTieringConfiguration, PutBucketIntelligentTieringConfiguration, DeleteBucketIntelligentTieringConfiguration, ListBucketIntelligentTieringConfigurations |  |
 | Attribute-based access control | GetBucketAbac, PutBucketAbac | authorization is the gateway's own policy evaluation |
+| Default storage class of a bucket | GetBucketDefaultStorageClass, PutBucketDefaultStorageClass |  |
 
 ### Outside the gateway's model
 
