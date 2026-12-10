@@ -248,7 +248,7 @@ func TestKnownAmzHeadersCoverSource(t *testing.T) {
 	// query auth fields
 	notRequestHeaders := map[string]bool{
 		"x-amz-request-id": true, "x-amz-version-id": true, "x-amz-delete-marker": true,
-		"x-amz-mp-parts-count": true, "x-amz-tagging-count": true, "x-amz-bucket-region": true,
+		"x-amz-mp-parts-count": true, "x-amz-multipart-upload-status": true, "x-amz-tagging-count": true, "x-amz-bucket-region": true,
 		"x-amz-copy-source-version-id": true,
 		"x-amz-algorithm":              true, "x-amz-credential": true, "x-amz-signature": true,
 	}

@@ -603,3 +603,57 @@ func (b *Backend) ListMultipartUploads(ctx context.Context, in *s3.ListMultipart
 	}
 	return out, nil
 }
+
+// GetPart reads a part of an upload in progress. A completed upload is
+// answered NoSuchUpload, where S3 goes on serving the parts of the object
+// it made: the books keep no link from a finished upload to its object.
+func (b *Backend) GetPart(ctx context.Context, in *s3.GetPartInput, _ ...func(*s3.Options)) (*s3.GetPartOutput, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	n := aws.ToInt32(in.PartNumber)
+	if n < 1 || n > maxPartNumber {
+		return nil, invalidArgument("Part number must be an integer between 1 and 10000, inclusive").err()
+	}
+	b.mu.RLock()
+	defer b.mu.RUnlock()
+	bkt, f := b.getBucket(in.Bucket)
+	if f != nil {
+		return nil, f.err()
+	}
+	u, f := bkt.findUpload(in.Key, in.UploadId, uploadUsed)
+	if f != nil {
+		return nil, f.err()
+	}
+	p, ok := u.parts[n]
+	if !ok {
+		return nil, fail(http.StatusNotFound, "NoSuchPart", "The specified part does not exist.").err()
+	}
+	v := view{end: p.size, whole: true}
+	if in.Range != nil {
+		start, end, ok, f := parseRange(*in.Range, p.size)
+		if f != nil {
+			return nil, f.err()
+		}
+		if ok {
+			v.start, v.end, v.partial, v.whole = start, end, true, false
+		}
+	}
+	out := &s3.GetPartOutput{
+		Body:                  p.body.slice(v.start, v.end-v.start).open(),
+		ContentLength:         aws.Int64(v.end - v.start),
+		ContentRange:          v.contentRange(p.size),
+		AcceptRanges:          aws.String("bytes"),
+		ETag:                  aws.String(p.etag),
+		MultipartUploadStatus: types.MultipartUploadStatusInProgress,
+		StorageClass:          types.StorageClass(u.proto.listedStorageClass()),
+		ServerSideEncryption:  u.proto.sse,
+		SSEKMSKeyId:           u.proto.kmsKeyIDOut(),
+	}
+	// S3 sends a part's checksum whatever x-amz-checksum-mode says, and
+	// none for a range of it
+	if v.whole {
+		setChecksums(out, p.checksums)
+	}
+	return out, nil
+}

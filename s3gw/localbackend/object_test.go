@@ -704,6 +704,73 @@ func testMultipart(t *testing.T, be *localbackend.Backend) {
 	wantError(t, err, http.StatusNotFound, "NoSuchUpload")
 }
 
+func TestGetPart(t *testing.T) { eachBackend(t, testGetPart) }
+
+func testGetPart(t *testing.T, be *localbackend.Backend) {
+	f := newFixture(t, be)
+	f.createBucket("docs", false)
+	ctx := t.Context()
+	create, err := f.client.CreateMultipartUpload(ctx, &s3.CreateMultipartUploadInput{
+		Bucket: aws.String("docs"), Key: aws.String("big"), ChecksumAlgorithm: types.ChecksumAlgorithmCrc32,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	up, err := f.client.UploadPart(ctx, &s3.UploadPartInput{
+		Bucket: aws.String("docs"), Key: aws.String("big"), UploadId: create.UploadId,
+		PartNumber: aws.Int32(2), Body: strings.NewReader("the second part"), ChecksumAlgorithm: types.ChecksumAlgorithmCrc32,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	get := func(n int32, rng *string) (*s3.GetPartOutput, string, error) {
+		out, err := f.client.GetPart(ctx, &s3.GetPartInput{
+			Bucket: aws.String("docs"), Key: aws.String("big"), UploadId: create.UploadId, PartNumber: aws.Int32(n), Range: rng,
+		})
+		if err != nil {
+			return nil, "", err
+		}
+		defer out.Body.Close()
+		body, err := io.ReadAll(out.Body)
+		return out, string(body), err
+	}
+
+	out, body, err := get(2, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if body != "the second part" || out.MultipartUploadStatus != types.MultipartUploadStatusInProgress {
+		t.Errorf("part 2: body %q, status %q", body, out.MultipartUploadStatus)
+	}
+	if aws.ToString(out.ETag) != aws.ToString(up.ETag) || aws.ToString(out.ChecksumCRC32) != aws.ToString(up.ChecksumCRC32) || out.StorageClass != types.StorageClassStandard {
+		t.Errorf("part 2: ETag %q, CRC32 %q, class %q", aws.ToString(out.ETag), aws.ToString(out.ChecksumCRC32), out.StorageClass)
+	}
+	out, body, err = get(2, aws.String("bytes=4-9"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if body != "second" || aws.ToString(out.ContentRange) != "bytes 4-9/15" || out.ChecksumCRC32 != nil {
+		t.Errorf("a range of part 2: body %q, Content-Range %q, CRC32 %v", body, aws.ToString(out.ContentRange), out.ChecksumCRC32)
+	}
+	_, _, err = get(1, nil)
+	wantError(t, err, http.StatusNotFound, "NoSuchPart")
+	_, _, err = get(2, aws.String("bytes=100-200"))
+	wantError(t, err, http.StatusRequestedRangeNotSatisfiable, "InvalidRange")
+
+	if _, err := f.client.CompleteMultipartUpload(ctx, &s3.CompleteMultipartUploadInput{
+		Bucket: aws.String("docs"), Key: aws.String("big"), UploadId: create.UploadId,
+		MultipartUpload: &types.CompletedMultipartUpload{Parts: []types.CompletedPart{
+			{PartNumber: aws.Int32(2), ETag: up.ETag, ChecksumCRC32: up.ChecksumCRC32},
+		}},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	// S3 serves the object's parts from here on; this backend keeps no
+	// link from a finished upload to its object
+	_, _, err = get(2, nil)
+	wantError(t, err, http.StatusNotFound, "NoSuchUpload")
+}
+
 func TestMultipartPartTooSmall(t *testing.T) { eachBackend(t, testMultipartPartTooSmall) }
 
 func testMultipartPartTooSmall(t *testing.T, be *localbackend.Backend) {

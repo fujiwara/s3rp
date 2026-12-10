@@ -72,6 +72,7 @@ retroactively").
 | [0058](0058-report-the-tags-a-request-writes.md) | The tags a request writes are reported to the hooks | 2026-11-27 | Accepted |
 | [0059](0059-sign-the-path-as-s3-canonicalizes-it.md) | The canonical path is the path decoded and encoded again | 2026-12-10 | Accepted |
 | [0060](0060-apply-the-bucket-default-storage-class.md) | A bucket's default storage class is served from the store and applied to writes | 2026-12-10 | Accepted |
+| [0061](0061-pass-getpart-through-behind-a-guard.md) | GetPart is passed to the backend behind a guard | 2026-12-10 | Accepted |
 
 ## Writing a record
 
