@@ -73,6 +73,7 @@ const (
 	OpCompleteMultipartUpload            = "CompleteMultipartUpload"
 	OpAbortMultipartUpload               = "AbortMultipartUpload"
 	OpListParts                          = "ListParts"
+	OpGetPart                            = "GetPart"
 )
 
 // Actions some operation authorizes.
@@ -97,6 +98,7 @@ const (
 	ActionGetBucketTagging                 = "s3:GetBucketTagging"
 	ActionGetBucketVersioning              = "s3:GetBucketVersioning"
 	ActionGetEncryptionConfiguration       = "s3:GetEncryptionConfiguration"
+	ActionGetIncompleteUpload              = "s3:GetIncompleteUpload"
 	ActionGetLifecycleConfiguration        = "s3:GetLifecycleConfiguration"
 	ActionGetObject                        = "s3:GetObject"
 	ActionGetObjectAcl                     = "s3:GetObjectAcl"
@@ -648,6 +650,16 @@ var operations = []Operation{
 			{Action: ActionListMultipartUploadParts, On: OnTarget},
 		},
 	},
+	{
+		Name:    OpGetPart,
+		Scope:   ScopeObject,
+		Support: Supported,
+		Authorizations: []Authorization{
+			{Action: ActionGetObject, On: OnTarget},
+			{Action: ActionGetIncompleteUpload, On: OnTarget},
+		},
+		Note: "both actions whatever the upload's state, which only the backend knows; answered NotImplemented when the backend does not implement the operation",
+	},
 }
 
 var actions = []string{
@@ -671,6 +683,7 @@ var actions = []string{
 	ActionGetBucketTagging,
 	ActionGetBucketVersioning,
 	ActionGetEncryptionConfiguration,
+	ActionGetIncompleteUpload,
 	ActionGetLifecycleConfiguration,
 	ActionGetObject,
 	ActionGetObjectAcl,
@@ -720,12 +733,6 @@ var unsupported = []Feature{
 		Name:       "BitTorrent",
 		Kind:       FeatureObject,
 		Operations: []string{"GetObjectTorrent"},
-	},
-	{
-		Name:       "Reading a part of a multipart upload",
-		Kind:       FeatureObject,
-		Operations: []string{"GetPart"},
-		Note:       "GetObject and HeadObject read a part of a completed object with partNumber",
 	},
 	{
 		Name:       "Analytics, inventory, metrics and Intelligent-Tiering configurations",

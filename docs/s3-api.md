@@ -54,6 +54,7 @@ Because operations are reconstructed rather than forwarded, each one is implemen
 | CompleteMultipartUpload | `s3:PutObject` |
 | AbortMultipartUpload | `s3:AbortMultipartUpload` |
 | ListParts | `s3:ListMultipartUploadParts` |
+| GetPart | `s3:GetObject`, `s3:GetIncompleteUpload` |
 
 The actions are what bucket and user policies match ([Bucket policies](#bucket-policies), [User policies](#user-policies)); some headers add one ([Actions a header adds](#actions-a-header-adds)). ListBuckets has no bucket policy to consult, so `s3:ListAllMyBuckets` is decided by the user policy alone; it lists only the requester's own buckets. PostObject is the browser-based POST upload ([below](#browser-based-uploads-post)).
 
@@ -74,6 +75,8 @@ A backend the gateway has stopped calling — its circuit breaker is open after 
 ListBuckets answers from the store without calling any backend: the bucket names are the front names, and each `CreationDate` is the store's `created_at` for the bucket (the Unix epoch when the store does not track one).
 
 The `versionId` query parameter is passed through on GetObject, HeadObject, DeleteObject, GetObjectAcl and the object tagging operations. GetObject and HeadObject also accept `partNumber` to read a single part of a multipart object, returning `x-amz-mp-parts-count`; both answer `206` with the part's `Content-Range`, as they do for a `Range`. Versioning requires a backend that supports it. The versioning **state** is bucket configuration: PutBucketVersioning is not proxied (see [Limitations](#limitations)), so it is set on the backend bucket by whoever created it; GetBucketVersioning reports it.
+
+GetPart (`GET /key?part&partNumber=N&uploadId=ID`) reads one part of a multipart upload, in progress or completed, with an optional `Range`; the response names the upload's state in `x-amz-multipart-upload-status`. It is passed to the backend, and **only a backend that implements it answers**: Ceph RGW, versitygw and RustFS (measured on 21.2.0, 1.11.0 and 1.0.6) ignore the `part` subresource and answer as ListParts, which the gateway recognizes by the missing status header and turns into `501 NotImplemented` instead of handing the listing over as the part's bytes. It requires both `s3:GetObject` and `s3:GetIncompleteUpload` whatever the upload's state — S3 asks for the second only while the upload is in progress, which the gateway cannot know before the backend answers — so a grant of `s3:GetObject` alone does not open unfinished uploads. As on S3, it takes no `versionId` and no conditional header (`InvalidArgument`).
 
 ListBuckets supports pagination (`max-buckets` / `continuation-token`) and the `prefix` filter, served from the store's listing; `bucket-region` is not supported. `max-keys`, which is not a ListBuckets parameter but which WinSCP sends when it connects, is accepted and ignored, as on S3.
 
@@ -457,7 +460,6 @@ Operations on objects. A backend that implements one would be passed the request
 | Changing an object's encryption in place | UpdateObjectEncryption |  |
 | S3 Select | SelectObjectContent |  |
 | BitTorrent | GetObjectTorrent |  |
-| Reading a part of a multipart upload | GetPart | GetObject and HeadObject read a part of a completed object with partNumber |
 
 ### Bucket configuration
 

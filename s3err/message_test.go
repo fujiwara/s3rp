@@ -96,6 +96,20 @@ func TestOwnErrorsKeepTheirMessage(t *testing.T) {
 	}
 }
 
+// TestCanonicalMessagesMeasured pins the messages read off Amazon S3's own
+// responses, for codes no fidelity test asserts.
+func TestCanonicalMessagesMeasured(t *testing.T) {
+	for code, want := range map[string]string{
+		// GetPart of a part that was not uploaded, 2026-12-10
+		"NoSuchPart": "The specified part does not exist.",
+	} {
+		e := s3err.FromSDKError(&smithy.GenericAPIError{Code: code, Message: "backend wording"}, "/b/k")
+		if e.Message != want {
+			t.Errorf("%s: %q, want %q", code, e.Message, want)
+		}
+	}
+}
+
 // TestCanonicalMessagesVerified pins the messages that were checked against
 // Amazon S3 itself: each is asserted literally by a fidelity test of
 // aws-emulator-evaluation-suite (commit abd08117, behavioral/s3), whose

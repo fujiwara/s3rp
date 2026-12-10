@@ -58,6 +58,21 @@ func checksumsFromHeadObjectOutput(x *s3.HeadObjectOutput) checksum.Values {
 	return v
 }
 
+func checksumsFromGetPartOutput(x *s3.GetPartOutput) checksum.Values {
+	var v checksum.Values
+	addChecksum(&v, "CRC32", x.ChecksumCRC32)
+	addChecksum(&v, "CRC32C", x.ChecksumCRC32C)
+	addChecksum(&v, "CRC64NVME", x.ChecksumCRC64NVME)
+	addChecksum(&v, "SHA1", x.ChecksumSHA1)
+	addChecksum(&v, "SHA256", x.ChecksumSHA256)
+	addChecksum(&v, "SHA512", x.ChecksumSHA512)
+	addChecksum(&v, "MD5", x.ChecksumMD5)
+	addChecksum(&v, "XXHASH64", x.ChecksumXXHASH64)
+	addChecksum(&v, "XXHASH3", x.ChecksumXXHASH3)
+	addChecksum(&v, "XXHASH128", x.ChecksumXXHASH128)
+	return v
+}
+
 func checksumsFromPutObjectOutput(x *s3.PutObjectOutput) checksum.Values {
 	var v checksum.Values
 	addChecksum(&v, "CRC32", x.ChecksumCRC32)

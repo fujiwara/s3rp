@@ -441,6 +441,7 @@ var isoRoutes = map[string][2]string{
 	s3op.OpCompleteMultipartUpload:            {"POST", "uploadId=u"},
 	s3op.OpAbortMultipartUpload:               {"DELETE", "uploadId=u"},
 	s3op.OpListParts:                          {"GET", "uploadId=u"},
+	s3op.OpGetPart:                            {"GET", "part&partNumber=1&uploadId=u"},
 }
 
 // a value each action-bearing header is sent with

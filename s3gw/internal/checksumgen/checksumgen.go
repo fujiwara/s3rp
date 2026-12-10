@@ -30,6 +30,7 @@ type sdkType struct {
 var readTypes = []sdkType{
 	{"s3.GetObjectOutput", "GetObjectOutput"},
 	{"s3.HeadObjectOutput", "HeadObjectOutput"},
+	{"s3.GetPartOutput", "GetPartOutput"},
 	{"s3.PutObjectOutput", "PutObjectOutput"},
 	{"s3.UploadPartOutput", "UploadPartOutput"},
 	{"s3.CompleteMultipartUploadOutput", "CompleteMultipartUploadOutput"},

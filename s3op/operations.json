@@ -740,6 +740,22 @@
           "on": "target"
         }
       ]
+    },
+    {
+      "name": "GetPart",
+      "scope": "object",
+      "support": "supported",
+      "authorizations": [
+        {
+          "action": "s3:GetObject",
+          "on": "target"
+        },
+        {
+          "action": "s3:GetIncompleteUpload",
+          "on": "target"
+        }
+      ],
+      "note": "both actions whatever the upload's state, which only the backend knows; answered NotImplemented when the backend does not implement the operation"
     }
   ],
   "unsupported": [
@@ -782,14 +798,6 @@
       "operations": [
         "GetObjectTorrent"
       ]
-    },
-    {
-      "feature": "Reading a part of a multipart upload",
-      "kind": "object",
-      "operations": [
-        "GetPart"
-      ],
-      "note": "GetObject and HeadObject read a part of a completed object with partNumber"
     },
     {
       "feature": "Analytics, inventory, metrics and Intelligent-Tiering configurations",

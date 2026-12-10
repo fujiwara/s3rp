@@ -606,9 +606,8 @@ type route struct {
 	handle  func(*Gateway, *opCtx) error
 
 	// bound from the s3op catalog entry of name by bind
-	action        string         // s3:* action to authorize ("" = handler authorizes itself)
-	versionAction string         // authorized instead of action when the request names a version ("" = action)
-	hdrActions    []headerAction // actions a header adds to the authorization
+	actions    []targetAction // s3:* actions to authorize (none = handler authorizes itself)
+	hdrActions []headerAction // actions a header adds to the authorization
 	// the copy variant's read of its source, and its versioned form
 	copyAction, copyVersionAction string
 }
@@ -631,7 +630,7 @@ func (rt *route) bind() {
 		return
 	}
 	op := mustLookup(rt.name)
-	rt.action, rt.versionAction, rt.hdrActions = targetAuthorizations(op)
+	rt.actions, rt.hdrActions = targetAuthorizations(op)
 	if rt.copy == "" {
 		return
 	}
@@ -671,15 +670,12 @@ func onTarget(op s3op.Operation) []s3op.Authorization {
 // targetAuthorizations splits an operation's authorizations on its target
 // into the unconditional action (with its versioned form) and the
 // header-conditional ones.
-func targetAuthorizations(op s3op.Operation) (string, string, []headerAction) {
-	var action, versionAction string
+func targetAuthorizations(op s3op.Operation) ([]targetAction, []headerAction) {
+	var actions []targetAction
 	var hdr []headerAction
 	for _, a := range onTarget(op) {
 		if a.Header == "" {
-			if action != "" {
-				panic("s3gw: s3op catalog: " + op.Name + " has more than one unconditional action")
-			}
-			action, versionAction = a.Action, a.VersionAction
+			actions = append(actions, targetAction{a.Action, a.VersionAction})
 			continue
 		}
 		present, ok := headerPresence[a.Header]
@@ -688,7 +684,14 @@ func targetAuthorizations(op s3op.Operation) (string, string, []headerAction) {
 		}
 		hdr = append(hdr, headerAction{present, a.Action})
 	}
-	return action, versionAction, hdr
+	return actions, hdr
+}
+
+// targetAction is an action a route authorizes whatever the request's
+// headers, and the one authorized in its place when the request names a
+// version ("" = the same).
+type targetAction struct {
+	action, versionAction string
 }
 
 // versioned picks the action a request authorizes: the versioned form when
@@ -700,13 +703,13 @@ func versioned(action, versionAction string, version bool) string {
 	return action
 }
 
-// authorizeRoute authorizes the route's actions, the unconditional one (its
-// versioned form when version is set) and those the headers in hdr add, and
-// returns them in authorization order.
+// authorizeRoute authorizes the route's actions, the unconditional ones
+// (their versioned form when version is set) and those the headers in hdr
+// add, and returns them in authorization order.
 func (c *opCtx) authorizeRoute(rt *route, hdr signedHeader, version bool) ([]string, *s3err.Error) {
 	var actions []string
-	if rt.action != "" {
-		action := versioned(rt.action, rt.versionAction, version)
+	for _, ta := range rt.actions {
+		action := versioned(ta.action, ta.versionAction, version)
 		if err := c.authorize(action); err != nil {
 			return nil, err
 		}
@@ -978,6 +981,7 @@ var bucketRoutes = bindRoutes(map[string][]route{
 
 var objectRoutes = bindRoutes(map[string][]route{
 	http.MethodGet: {
+		{match: has(subPart), params: getPartParams, name: s3op.OpGetPart, handle: (*Gateway).getPart},
 		{match: has(qpUploadID), params: listPartsParams, name: s3op.OpListParts, handle: (*Gateway).listParts},
 		{match: has(subTagging), params: taggingParams, name: s3op.OpGetObjectTagging, handle: (*Gateway).getObjectTagging},
 		{match: has(subACL), params: aclParams, name: s3op.OpGetObjectAcl, handle: (*Gateway).getObjectACL},
@@ -1056,6 +1060,7 @@ const (
 	subLifecycle           = "lifecycle"
 	subLocation            = "location"
 	subLogging             = "logging"
+	subPart                = "part"
 	subNotification        = "notification"
 	subObjectLock          = "object-lock"
 	subOwnership           = "ownershipControls"
@@ -1106,6 +1111,7 @@ var (
 	loggingOnlyParams             = newParamSet(subLogging)
 	defaultStorageClassOnlyParams = newParamSet(subDefaultStorageClass)
 	uploadPartParams              = newParamSet(qpUploadID, qpPartNumber)
+	getPartParams                 = newParamSet(subPart, qpUploadID, qpPartNumber)
 	listPartsParams               = newParamSet(qpUploadID, "max-parts", "part-number-marker")
 	listObjectsV1Params           = newParamSet(
 		"prefix", "delimiter", "marker", "max-keys", "encoding-type")

@@ -43,6 +43,9 @@ type stubBackend struct {
 	abortMPUIn     *s3.AbortMultipartUploadInput
 	listPartsIn    *s3.ListPartsInput
 	listPartsOut   *s3.ListPartsOutput
+	getPartIn      *s3.GetPartInput
+	getPartOut     *s3.GetPartOutput
+	getPartErr     error
 	listMPUIn      *s3.ListMultipartUploadsInput
 	listMPUOut     *s3.ListMultipartUploadsOutput
 
@@ -158,6 +161,11 @@ func (b *stubBackend) AbortMultipartUpload(ctx context.Context, in *s3.AbortMult
 func (b *stubBackend) ListParts(ctx context.Context, in *s3.ListPartsInput, _ ...func(*s3.Options)) (*s3.ListPartsOutput, error) {
 	b.listPartsIn = in
 	return b.listPartsOut, nil
+}
+
+func (b *stubBackend) GetPart(ctx context.Context, in *s3.GetPartInput, _ ...func(*s3.Options)) (*s3.GetPartOutput, error) {
+	b.getPartIn = in
+	return b.getPartOut, b.getPartErr
 }
 
 func (b *stubBackend) ListMultipartUploads(ctx context.Context, in *s3.ListMultipartUploadsInput, _ ...func(*s3.Options)) (*s3.ListMultipartUploadsOutput, error) {

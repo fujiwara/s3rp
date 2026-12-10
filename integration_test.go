@@ -347,6 +347,43 @@ func runIntegration(t *testing.T, backend integrationBackend) {
 			t.Fatal(err)
 		}
 	})
+	t.Run("GetPart", func(t *testing.T) {
+		key := aws.String("dir/getpart.bin")
+		create, err := client.CreateMultipartUpload(t.Context(), &s3.CreateMultipartUploadInput{Bucket: aws.String("it-bucket"), Key: key})
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() {
+			client.AbortMultipartUpload(context.WithoutCancel(t.Context()), &s3.AbortMultipartUploadInput{
+				Bucket: aws.String("it-bucket"), Key: key, UploadId: create.UploadId,
+			})
+		})
+		if _, err := client.UploadPart(t.Context(), &s3.UploadPartInput{
+			Bucket: aws.String("it-bucket"), Key: key, UploadId: create.UploadId,
+			PartNumber: aws.Int32(1), Body: strings.NewReader("an uploaded part"),
+		}); err != nil {
+			t.Fatal(err)
+		}
+		out, err := client.GetPart(t.Context(), &s3.GetPartInput{
+			Bucket: aws.String("it-bucket"), Key: key, UploadId: create.UploadId, PartNumber: aws.Int32(1),
+		})
+		var apiErr smithy.APIError
+		if errors.As(err, &apiErr) && apiErr.ErrorCode() == "NotImplemented" {
+			t.Skip("the backend does not implement GetPart")
+		}
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer out.Body.Close()
+		body, err := io.ReadAll(out.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if string(body) != "an uploaded part" || out.MultipartUploadStatus != types.MultipartUploadStatusInProgress {
+			t.Errorf("body %q, status %q", body, out.MultipartUploadStatus)
+		}
+	})
+
 	t.Run("MultipartUpload", func(t *testing.T) {
 		// non-last parts must be at least 5MiB
 		part1 := strings.Repeat("p", 5*1024*1024)

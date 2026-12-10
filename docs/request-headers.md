@@ -30,7 +30,7 @@ Which request headers the gateway honors, which it refuses by name, and what hap
 | `x-amz-checksum-<algorithm>`, `x-amz-sdk-checksum-algorithm` | PutObject, UploadPart, CompleteMultipartUpload | precomputed checksums, forwarded for the algorithms the service offers ([checksum support](s3-api.md#checksums)); the value header of a refused one is `501` |
 | `x-amz-checksum-algorithm` | CreateMultipartUpload, CopyObject | checked against the [checksum support](s3-api.md#checksums) (`501` refused, `400` not an S3 algorithm); on CopyObject, the algorithm the backend computes for the destination |
 | `x-amz-checksum-type` | CreateMultipartUpload, CompleteMultipartUpload | |
-| `x-amz-checksum-mode` | GetObject, HeadObject | `ENABLED` returns the stored checksum headers |
+| `x-amz-checksum-mode` | GetObject, HeadObject, GetPart | `ENABLED` returns the stored checksum headers |
 | `x-amz-mp-object-size` | CompleteMultipartUpload | |
 | `x-amz-if-match-size`, `x-amz-if-match-last-modified-time` | DeleteObject | conditional delete, with `If-Match` |
 | `x-amz-object-attributes`, `x-amz-max-parts`, `x-amz-part-number-marker` | GetObjectAttributes | an attribute name S3 does not define is `InvalidArgument` |
@@ -77,9 +77,9 @@ Every other `x-amz-*` header is `501 NotImplemented`. The ones real SDK options 
 | `Host` | all | bucket addressing (path-style, or virtual-hosted-style under the configured suffix) |
 | `Content-Length`, `Content-MD5` | PutObject, UploadPart, POST upload | length required (`411 MissingContentLength` otherwise); an invalid `Content-MD5` is `400 InvalidDigest` |
 | `Content-Type`, `Cache-Control`, `Content-Disposition`, `Content-Encoding`, `Content-Language`, `Expires` | PutObject, CreateMultipartUpload, POST upload, CopyObject (applied by the backend with `x-amz-metadata-directive: REPLACE`) | stored as the object's attributes; `aws-chunked` is stripped from `Content-Encoding` |
-| `If-Match`, `If-None-Match`, `If-Modified-Since`, `If-Unmodified-Since` | GetObject, HeadObject | conditional reads, forwarded |
+| `If-Match`, `If-None-Match`, `If-Modified-Since`, `If-Unmodified-Since` | GetObject, HeadObject | conditional reads, forwarded; refused on GetPart (`InvalidArgument`), which has no conditional form |
 | `If-Match`, `If-None-Match` | PutObject, CompleteMultipartUpload; `If-Match` on DeleteObject | conditional writes, forwarded; enforcement is the backend's |
-| `Range` | GetObject, HeadObject | forwarded |
+| `Range` | GetObject, HeadObject, GetPart | forwarded |
 | `Origin`, `Access-Control-Request-*` | all, and unauthenticated `OPTIONS` | CORS ([CORS](s3-api.md#cors)) |
 | `Expect: 100-continue` | uploads | handled by the Go HTTP server |
 | `User-Agent`, `Content-Length` and any other header | all | may be signed: verification canonicalizes every header the client lists, `Content-Length: 0` included (aws-cli's CRT transfer client signs it on bodiless requests) |
