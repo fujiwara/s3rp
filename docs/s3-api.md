@@ -26,6 +26,7 @@ Because operations are reconstructed rather than forwarded, each one is implemen
 | GetBucketTagging | `s3:GetBucketTagging` |
 | GetBucketNotificationConfiguration | `s3:GetBucketNotification` |
 | GetBucketLogging | `s3:GetBucketLogging` |
+| GetBucketDefaultStorageClass | `s3:GetBucketDefaultStorageClass` |
 | GetBucketVersioning | `s3:GetBucketVersioning` |
 | GetBucketEncryption | `s3:GetEncryptionConfiguration` |
 | GetBucketOwnershipControls | `s3:GetBucketOwnershipControls` |
@@ -56,7 +57,7 @@ Because operations are reconstructed rather than forwarded, each one is implemen
 
 The actions are what bucket and user policies match ([Bucket policies](#bucket-policies), [User policies](#user-policies)); some headers add one ([Actions a header adds](#actions-a-header-adds)). ListBuckets has no bucket policy to consult, so `s3:ListAllMyBuckets` is decided by the user policy alone; it lists only the requester's own buckets. PostObject is the browser-based POST upload ([below](#browser-based-uploads-post)).
 
-These operations are recognized and always refused — `NotImplemented`, or `AccessControlListNotSupported` for the ACL writes — and recorded under their name on `Op.Operation` so a service can count attempts: CreateBucket, DeleteBucket, PutBucketAcl, PutBucketPolicy, DeleteBucketPolicy, PutBucketCors, DeleteBucketCors, PutBucketLifecycleConfiguration, DeleteBucketLifecycle, PutBucketReplication, DeleteBucketReplication, PutBucketTagging, DeleteBucketTagging, PutBucketNotificationConfiguration, PutBucketLogging, PutBucketVersioning, PutObjectLockConfiguration, PutBucketEncryption, DeleteBucketEncryption, PutBucketOwnershipControls, DeleteBucketOwnershipControls, PutPublicAccessBlock, DeletePublicAccessBlock, PutObjectAcl. Any other request is `NotImplemented` as well. The S3 operations that fall under that are listed by feature in [Unsupported features](#unsupported-features).
+These operations are recognized and always refused — `NotImplemented`, or `AccessControlListNotSupported` for the ACL writes — and recorded under their name on `Op.Operation` so a service can count attempts: CreateBucket, DeleteBucket, PutBucketAcl, PutBucketPolicy, DeleteBucketPolicy, PutBucketCors, DeleteBucketCors, PutBucketLifecycleConfiguration, DeleteBucketLifecycle, PutBucketReplication, DeleteBucketReplication, PutBucketTagging, DeleteBucketTagging, PutBucketNotificationConfiguration, PutBucketLogging, PutBucketDefaultStorageClass, PutBucketVersioning, PutObjectLockConfiguration, PutBucketEncryption, DeleteBucketEncryption, PutBucketOwnershipControls, DeleteBucketOwnershipControls, PutPublicAccessBlock, DeletePublicAccessBlock, PutObjectAcl. Any other request is `NotImplemented` as well. The S3 operations that fall under that are listed by feature in [Unsupported features](#unsupported-features).
 
 The same catalog is machine-readable: [`s3op/operations.json`](../s3op/operations.json), exposed to Go as package `s3op` (`Operations`, `Lookup`, `Unsupported`, `Actions`, `CheckActionPattern` and generated `Op*` / `Action*` constants), for a control plane validating the policies it stores or a console listing what a policy can grant.
 
@@ -133,7 +134,7 @@ SSE-S3 (`x-amz-server-side-encryption: AES256`) and SSE-KMS (`aws:kms` + `x-amz-
 
 ### Storage class
 
-`x-amz-storage-class` on uploads (PutObject, POST upload, CopyObject, CreateMultipartUpload) is forwarded to the backend as is, and the class the backend reports is returned as is (the `x-amz-storage-class` header of GetObject/HeadObject, the `StorageClass` element of the listings, GetObjectAttributes and ListParts) — **unless the service decides otherwise**. A service built on the gateway can install a `StorageClassMapper` that chooses the backend class of every write itself (from the object size, the tenant, the bucket) and decides what class the client is shown, so that the backend's class names never appear in the API ([Hooks and metering](building-a-service.md#hooks-and-metering)); the bundled `s3rp` binary installs none. Whether a tenant may name a class at all is a service decision made on `Op.Request.StorageClass` in the Authorizer. Note that a backend does not verify a class it does not define — Ceph RGW refuses the write with `InvalidArgument`, versitygw stores the object as `STANDARD` — and no S3 write returns the class the object landed in.
+`x-amz-storage-class` on uploads (PutObject, POST upload, CopyObject, CreateMultipartUpload) is forwarded to the backend as is — an upload without one is sent with the bucket's [default storage class](#default-storage-class), where it has one — and the class the backend reports is returned as is (the `x-amz-storage-class` header of GetObject/HeadObject, the `StorageClass` element of the listings, GetObjectAttributes and ListParts) — **unless the service decides otherwise**. A service built on the gateway can install a `StorageClassMapper` that chooses the backend class of every write itself (from the object size, the tenant, the bucket) and decides what class the client is shown, so that the backend's class names never appear in the API ([Hooks and metering](building-a-service.md#hooks-and-metering)); the bundled `s3rp` binary installs none. Whether a tenant may name a class at all is a service decision made on `Op.Request.StorageClass` in the Authorizer. Note that a backend does not verify a class it does not define — Ceph RGW refuses the write with `InvalidArgument`, versitygw stores the object as `STANDARD` — and no S3 write returns the class the object landed in.
 
 Backend notes for Ceph RGW: SSE requests require TLS toward RGW by default (`rgw_crypt_require_ssl`) — terminate or disable it deliberately; the compose file's ceph service configures the built-in `testing` KMS backend with a static key (`testkey-1`) so the integration suite can exercise SSE-KMS without a real KMS.
 
@@ -399,6 +400,19 @@ buckets:
 
 The gateway delivers no log and does not read the document. It reports every request to the service's observer; a service that turns those into access logs in a tenant's bucket configures that in its control plane and records here what the tenant is to be shown, the target being a front bucket. PutBucketLogging is refused like every bucket-configuration write.
 
+### Default storage class
+
+GetBucketDefaultStorageClass returns the default storage class recorded in the bucket's definition, from the store and without asking the backend. A bucket without one answers `STANDARD`, as on S3.
+
+```yaml
+buckets:
+  - name: photos
+    backend: { ... }
+    default_storage_class: INTELLIGENT_TIERING
+```
+
+Unlike the configurations above, the gateway applies this one: a write that names no class — PutObject, POST upload, CopyObject, CreateMultipartUpload without `x-amz-storage-class` — is sent to the backend with the bucket's default, and a class the request names takes precedence, as on S3. A service that installs a `StorageClassMapper` chooses the class of every write itself, this case included ([Storage class](#storage-class)). The name is not checked against a list, like any storage class name; it is 1 to 128 visible ASCII characters. PutBucketDefaultStorageClass is refused like every bucket-configuration write.
+
 ### ACLs
 
 The gateway behaves like a bucket with ACLs disabled (Object Ownership = bucket owner enforced, the AWS default since 2023). GetBucketAcl / GetObjectAcl return a fixed policy granting FULL_CONTROL to the tenant; PutBucketAcl / PutObjectAcl return `AccessControlListNotSupported`, and canned ACLs other than `private` / `bucket-owner-full-control` — and any explicit `x-amz-grant-*` header — are rejected on uploads. Use bucket policies for access control instead.
@@ -453,7 +467,6 @@ Configuration of a bucket, which the control plane writes and a data-plane key m
 |---|---|---|
 | Analytics, inventory, metrics and Intelligent-Tiering configurations | GetBucketAnalyticsConfiguration, PutBucketAnalyticsConfiguration, DeleteBucketAnalyticsConfiguration, ListBucketAnalyticsConfigurations, GetBucketInventoryConfiguration, PutBucketInventoryConfiguration, DeleteBucketInventoryConfiguration, ListBucketInventoryConfigurations, GetBucketMetricsConfiguration, PutBucketMetricsConfiguration, DeleteBucketMetricsConfiguration, ListBucketMetricsConfigurations, GetBucketIntelligentTieringConfiguration, PutBucketIntelligentTieringConfiguration, DeleteBucketIntelligentTieringConfiguration, ListBucketIntelligentTieringConfigurations |  |
 | Attribute-based access control | GetBucketAbac, PutBucketAbac | authorization is the gateway's own policy evaluation |
-| Default storage class of a bucket | GetBucketDefaultStorageClass, PutBucketDefaultStorageClass |  |
 
 ### Outside the gateway's model
 

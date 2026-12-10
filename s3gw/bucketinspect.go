@@ -89,6 +89,16 @@ func (g *Gateway) getBucketLogging(c *opCtx) error {
 	return writeStoredXML(c.w, text)
 }
 
+// getBucketDefaultStorageClass answers a bucket without a default class of
+// its own with STANDARD, as S3 does.
+func (g *Gateway) getBucketDefaultStorageClass(c *opCtx) error {
+	class := c.rt.cfg.DefaultStorageClass
+	if class == "" {
+		class = "STANDARD"
+	}
+	return s3xml.Write(c.w, &s3xml.DefaultStorageClassConfiguration{XMLNS: s3xml.Namespace, DefaultStorageClass: class})
+}
+
 // getBucketTagging renders the store's tags, sorted by key: a map has no
 // order of its own and a client should not see one request differ from the
 // next.

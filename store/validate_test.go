@@ -205,6 +205,19 @@ func TestValidateNotificationText(t *testing.T) {
 	}
 }
 
+func TestValidateStorageClassName(t *testing.T) {
+	for _, name := range []string{"STANDARD", "INTELLIGENT_TIERING", "hdd", "cold-2", strings.Repeat("A", store.MaxStorageClassNameLength)} {
+		if err := store.ValidateStorageClassName(name); err != nil {
+			t.Errorf("%q: %v", name, err)
+		}
+	}
+	for _, name := range []string{"", "TWO WORDS", "line\nbreak", "tab\t", "クラス", strings.Repeat("A", store.MaxStorageClassNameLength+1)} {
+		if err := store.ValidateStorageClassName(name); err == nil {
+			t.Errorf("%q: accepted", name)
+		}
+	}
+}
+
 func TestValidateLoggingText(t *testing.T) {
 	if err := store.ValidateLoggingText(`<BucketLoggingStatus><LoggingEnabled><TargetBucket>b</TargetBucket><TargetPrefix>p/</TargetPrefix></LoggingEnabled></BucketLoggingStatus>`); err != nil {
 		t.Errorf("must be valid: %v", err)

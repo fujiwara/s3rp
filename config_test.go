@@ -368,6 +368,19 @@ tenants:
 		errStr: "notification: invalid NotificationConfiguration document",
 	},
 	{
+		name: "default storage class with a space",
+		yaml: `
+tenants:
+  - name: foo
+    users: [{name: user1, keys: [{access_key_id: k, secret_access_key: s}]}]
+    buckets:
+      - name: bucket1
+        backend: {endpoint: http://b.example.com, access_key_id: a, secret_access_key: s}
+        default_storage_class: "TWO WORDS"
+`,
+		errStr: "default_storage_class: storage class",
+	},
+	{
 		name: "logging with another root element",
 		yaml: `
 tenants:

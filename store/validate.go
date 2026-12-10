@@ -135,6 +135,26 @@ func ValidateBucketTags(tags map[string]string) error {
 	return nil
 }
 
+// MaxStorageClassNameLength bounds a storage class name. S3 defines no
+// limit, its own names being an enumeration.
+const MaxStorageClassNameLength = 128
+
+// ValidateStorageClassName checks that name can be a bucket's default
+// storage class: 1 to 128 visible ASCII characters, which is what an HTTP
+// header value and an XML element carry unchanged. Which names exist is not
+// checked, since a backend or a service defines its own.
+func ValidateStorageClassName(name string) error {
+	if name == "" || len(name) > MaxStorageClassNameLength {
+		return fmt.Errorf("storage class %q: must be 1 to %d characters", name, MaxStorageClassNameLength)
+	}
+	for i := 0; i < len(name); i++ {
+		if c := name[i]; c <= ' ' || c > '~' {
+			return fmt.Errorf("storage class %q: must be visible ASCII characters without spaces", name)
+		}
+	}
+	return nil
+}
+
 // ValidateLifecycleText checks that text can be served as a bucket's
 // lifecycle configuration: a well-formed XML document whose root element
 // is LifecycleConfiguration. The rules themselves are not checked — the

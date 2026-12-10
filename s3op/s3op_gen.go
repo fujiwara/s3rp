@@ -20,6 +20,7 @@ const (
 	OpGetBucketTagging                   = "GetBucketTagging"
 	OpGetBucketNotificationConfiguration = "GetBucketNotificationConfiguration"
 	OpGetBucketLogging                   = "GetBucketLogging"
+	OpGetBucketDefaultStorageClass       = "GetBucketDefaultStorageClass"
 	OpGetBucketVersioning                = "GetBucketVersioning"
 	OpGetBucketEncryption                = "GetBucketEncryption"
 	OpGetBucketOwnershipControls         = "GetBucketOwnershipControls"
@@ -42,6 +43,7 @@ const (
 	OpDeleteBucketTagging                = "DeleteBucketTagging"
 	OpPutBucketNotificationConfiguration = "PutBucketNotificationConfiguration"
 	OpPutBucketLogging                   = "PutBucketLogging"
+	OpPutBucketDefaultStorageClass       = "PutBucketDefaultStorageClass"
 	OpPutBucketVersioning                = "PutBucketVersioning"
 	OpPutObjectLockConfiguration         = "PutObjectLockConfiguration"
 	OpPutBucketEncryption                = "PutBucketEncryption"
@@ -83,6 +85,7 @@ const (
 	ActionDeleteObjectVersionTagging       = "s3:DeleteObjectVersionTagging"
 	ActionGetBucketAcl                     = "s3:GetBucketAcl"
 	ActionGetBucketCORS                    = "s3:GetBucketCORS"
+	ActionGetBucketDefaultStorageClass     = "s3:GetBucketDefaultStorageClass"
 	ActionGetBucketLocation                = "s3:GetBucketLocation"
 	ActionGetBucketLogging                 = "s3:GetBucketLogging"
 	ActionGetBucketNotification            = "s3:GetBucketNotification"
@@ -252,6 +255,15 @@ var operations = []Operation{
 		Note: "answered from the store; the status a tenant is shown, not the backend bucket's",
 	},
 	{
+		Name:    OpGetBucketDefaultStorageClass,
+		Scope:   ScopeBucket,
+		Support: Supported,
+		Authorizations: []Authorization{
+			{Action: ActionGetBucketDefaultStorageClass, On: OnTarget},
+		},
+		Note: "answered from the store; STANDARD for a bucket without one",
+	},
+	{
 		Name:    OpGetBucketVersioning,
 		Scope:   ScopeBucket,
 		Support: Supported,
@@ -396,6 +408,12 @@ var operations = []Operation{
 	},
 	{
 		Name:    OpPutBucketLogging,
+		Scope:   ScopeBucket,
+		Support: Refused,
+		Note:    "bucket configuration is written where the bucket is created, not through the S3 API",
+	},
+	{
+		Name:    OpPutBucketDefaultStorageClass,
 		Scope:   ScopeBucket,
 		Support: Refused,
 		Note:    "bucket configuration is written where the bucket is created, not through the S3 API",
@@ -641,6 +659,7 @@ var actions = []string{
 	ActionDeleteObjectVersionTagging,
 	ActionGetBucketAcl,
 	ActionGetBucketCORS,
+	ActionGetBucketDefaultStorageClass,
 	ActionGetBucketLocation,
 	ActionGetBucketLogging,
 	ActionGetBucketNotification,
@@ -718,11 +737,6 @@ var unsupported = []Feature{
 		Kind:       FeatureBucketConfiguration,
 		Operations: []string{"GetBucketAbac", "PutBucketAbac"},
 		Note:       "authorization is the gateway's own policy evaluation",
-	},
-	{
-		Name:       "Default storage class of a bucket",
-		Kind:       FeatureBucketConfiguration,
-		Operations: []string{"GetBucketDefaultStorageClass", "PutBucketDefaultStorageClass"},
 	},
 	{
 		Name:       "Static website hosting",

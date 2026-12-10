@@ -71,6 +71,7 @@ retroactively").
 | [0057](0057-state-machines-are-tables-checked-in-tla.md) | State machines are transition tables, model-checked in TLA+ | 2026-11-26 | Accepted |
 | [0058](0058-report-the-tags-a-request-writes.md) | The tags a request writes are reported to the hooks | 2026-11-27 | Accepted |
 | [0059](0059-sign-the-path-as-s3-canonicalizes-it.md) | The canonical path is the path decoded and encoded again | 2026-12-10 | Accepted |
+| [0060](0060-apply-the-bucket-default-storage-class.md) | A bucket's default storage class is served from the store and applied to writes | 2026-12-10 | Accepted |
 
 ## Writing a record
 
