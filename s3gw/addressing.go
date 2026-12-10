@@ -87,5 +87,11 @@ func objectURL(r *http.Request, t target, key string) string {
 	if !t.vhost {
 		path = "/" + t.bucket + path
 	}
-	return scheme + "://" + r.Host + (&url.URL{Path: path}).EscapedPath()
+	return scheme + "://" + r.Host + escapePath(path)
+}
+
+// escapePath escapes a path for a URL or a copy source. A "+" is escaped
+// as well: S3 reads a raw one as a space.
+func escapePath(path string) string {
+	return strings.ReplaceAll((&url.URL{Path: path}).EscapedPath(), "+", "%2B")
 }

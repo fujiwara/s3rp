@@ -120,6 +120,14 @@ Why each entry of `clients/expected.tsv` is expected.
   (client). Each removes the empty segment and stores `dir/x.txt`. On S3, as on RGW,
   that is another key (AWS Emulator 1.0.533), so the object is not where
   it was put.
+- **duck, `special-keys`** (client). Every key is stored and read back.
+  `duck --delete` of `special/a*b.txt` then reads the `*` as a wildcard and
+  removes the keys after it in the scenario, which match, so their own
+  deletes find nothing.
+- **winscp, `special-keys`** (client). WinSCP reads a `*` in a remote name
+  as a file mask: the upload to `special/a*b.txt` stores `special/akb.txt`,
+  and the delete removes the keys the mask matches. The other eleven keys
+  are stored and read back.
 - **sdk-java, sdk-ruby, `multipart`** (backend). The upload succeeds. The
   transfer manager then downloads the object part by part (`GetObject`
   with `partNumber`) and requires `Content-Range` on each response; RGW

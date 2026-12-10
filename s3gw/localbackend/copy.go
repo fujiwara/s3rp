@@ -20,7 +20,8 @@ import (
 func (b *Backend) copySource(source *string) (*bucket, string, *object, *failure) {
 	invalid := invalidArgument("Invalid copy source object key")
 	raw, query, _ := strings.Cut(aws.ToString(source), "?")
-	path, err := url.PathUnescape(raw)
+	// a raw "+" is a space, as S3 reads it
+	path, err := url.QueryUnescape(raw)
 	if err != nil {
 		return nil, "", nil, invalid
 	}

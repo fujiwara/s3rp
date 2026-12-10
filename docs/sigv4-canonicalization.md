@@ -1,11 +1,12 @@
-# SigV4 query canonicalization across implementations
+# SigV4 canonicalization across implementations
 
 How S3 implementations verify requests whose query string is not in
 canonical encoding — measured, because it is specified nowhere. This
 records what the [signer cross-checks](../sigv4/testdata/crosscheck/)
 surfaced, what probing real implementations showed, and why s3rp's behavior
-is deliberately left as it is. A last section covers the one header-value
-divergence measured the same way, where s3rp follows Amazon S3.
+is deliberately left as it is. The last sections cover a header-value
+divergence and the path, both measured the same way, where s3rp follows
+S3.
 
 ## The two schools
 
@@ -124,6 +125,10 @@ real aws4 clients send canonically encoded paths, where the schemes agree.
 The aws4 corpus generator therefore emits only canonical path encodings
 and no duplicate keys, the same rule the query already follows.
 
+On the path this reading was wrong, and aws4 right, down to the raw `+`
+it signs as a space: see [The path](#the-path-2026-12-10). Its generator
+signs raw and lower-case forms again.
+
 ## curl 8.18.0's `%2B` (2026-11-07)
 
 curl 8.18.0 signs an encoded plus in the query (`a%2Bb` on the wire) as
@@ -159,7 +164,7 @@ the latest curl release instead of using the runner's.
 
 The [cross-check corpora](../sigv4/testdata/crosscheck/) — botocore, curl
 `--aws-sigv4`, aws4 and AWS CRT (aws-cli) vectors committed and replayed in `go test`, with
-fresh ones generated nightly — only ever emit canonical encodings,
+fresh ones generated nightly — only ever emit canonical query encodings,
 matching what real clients send. If a
 real client ever surfaces on the wrong side of this table, the revisit path
 is a second verification pass against the alternative ordering, applied
@@ -188,3 +193,78 @@ tabs canonicalizes to one space. A tab-carrying header signed by the Go SDK
 is refused, as S3 itself refuses it. The CRT corpus carries such a vector,
 and the fuzz targets keep tabs out of SDK-signed header values for this
 reason.
+
+## The path (2026-12-10)
+
+Until now the verifier signed the path as sent, and every signer it was
+checked against signs the path it is handed, so nothing disagreed. What S3
+does with a path that is not in canonical encoding had not been asked.
+
+curl 8.24.0 raised it: it signs a raw `:` as `%3A`, after the AWS Emulator
+refused the raw form ([curl/curl#24050]). The emulator (1.0.1170) was asked
+with requests written to the socket, so that no client escapes anything,
+and its refusal names the canonical request it built:
+
+| On the wire | Canonical path |
+|---|---|
+| `/b/a:b`, `/b/a(1)`, `/b/a*b`, … | `/b/a%3Ab`, `/b/a%281%29`, `/b/a%2Ab` |
+| `/b/a%3ab` | `/b/a%3Ab` |
+| `/b/a%7Eb`, `/b/a%41b` | `/b/a~b`, `/b/aAb` |
+| `/b/a%2Fb` | `/b/a/b` |
+| `/b/あ` (raw UTF-8) | `/b/%E3%81%82` |
+| `/b/a//b`, `/b/a/./b`, `/b/a/../b` | unchanged |
+
+The path is decoded, and every byte outside `A-Za-z0-9-._~` and `/` is
+escaped in upper case: one pass of escaping, no normalization. Signed in
+that form a request is accepted; signed as sent it is refused wherever the
+two differ, and so is a form that keeps the escapes as sent (`%2F`, `%7E`).
+
+Amazon S3 was then asked the same way (`ap-northeast-1`, both addressing
+forms, [probe_path.py](../sigv4/testdata/crosscheck/probe_path.py)): every
+path token signed over each of four forms, and the emulator's 192 vectors
+sent again. It gives the emulator's verdict on all but one thing, a raw
+`+`:
+
+| On the wire | Signed as | Emulator | Amazon S3 |
+|---|---|---|---|
+| `/b/a+b` | `/b/a%2Bb` | accepted, key `a+b` | refused |
+| `/b/a+b` | `/b/a%20b` | refused | accepted, key `a b` |
+| `/b/a%2Bb` | `/b/a%2Bb` | accepted, key `a+b` | accepted, key `a+b` |
+
+S3 decodes a raw `+` in the path as a space, for the signature and for the
+key alike, and in `x-amz-copy-source` too. No SDK shows it, since each
+sends a plus as `%2B`, and neither does the emulator's evaluation suite,
+whose requests go through botocore.
+
+Which clients reach the difference was measured by running each client of
+the [compatibility run](client-compat.md) with a key for every character a
+path may hold raw (`! $ & ' ( ) * + , ; = : @`):
+
+| On the wire, and signed | Clients | As sent | As S3 |
+|---|---|---|---|
+| escaped, signed escaped | the AWS SDKs, aws-cli (both transfer clients), mc, rclone, s5cmd, s3cmd, s3fs, Mountpoint, DuckDB, Bun, obstore, WinSCP | accepted | accepted |
+| some raw, signed escaped | OpenDAL (`( ) * !`), Cyberduck (`@`), curl from 8.24.0, aws4 | **refused** | accepted |
+| raw, signed raw | curl before 8.24.0 | accepted | **refused** |
+
+s3rp follows S3: the canonical path is the path decoded, a raw `+` as a
+space, and encoded again
+([ADR 0059](ADR/0059-sign-the-path-as-s3-canonicalizes-it.md)), and the
+key is read the same way. The form is what aws4 has signed all along, the
+raw `+` included.
+
+curl still differs from it where it keeps an escape S3 decodes — `%2F`, an
+escaped unreserved character — and on a raw `+`, which it signs as
+`%2B`. It is refused there by S3 and by s3rp alike; its generator leaves
+those out.
+
+The rule is kept as a test rather than as these tables:
+[generate_emulator.py](../sigv4/testdata/crosscheck/generate_emulator.py)
+signs each request in one of several forms, sends it to the emulator and
+records the verdict, and the verifier must accept and refuse the same
+requests. The nightly does that with the latest emulator. Its answer is
+the emulator's: where Amazon S3 was found to differ, the raw `+`
+([aws/aws-emulator#780]), the generator sends none, and a later difference is one to measure on S3 with
+the probe.
+
+[curl/curl#24050]: https://github.com/curl/curl/issues/24050
+[aws/aws-emulator#780]: https://github.com/aws/aws-emulator/issues/780

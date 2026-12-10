@@ -96,9 +96,14 @@ func canonicalRequest(r *http.Request, signedHeaders []string, dropQuery, payloa
 	return b.String(), nil
 }
 
-// canonicalURI is the path exactly as sent: S3 signs it without the extra
-// escaping pass other services apply, so a key containing "/" or "%2F" keeps
-// its wire form.
+// canonicalURI is the path decoded and encoded again, each byte outside the
+// unreserved set and "/" as an upper-case escape: a raw ":" on the wire is
+// signed as "%3A", and "%3a" or "%7E" as "%3A" or "~". A raw "+" is decoded
+// as a space, so it is signed as "%20". That is one pass of escaping, where
+// other services apply a second, and no normalization of dot segments or
+// repeated slashes. S3 accepts this form alone, so a path signed as sent
+// verifies only where the client sent it canonically encoded
+// (docs/sigv4-canonicalization.md "The path").
 func canonicalURI(u *url.URL) string {
 	var p string
 	if u.Opaque != "" {
@@ -115,7 +120,48 @@ func canonicalURI(u *url.URL) string {
 	if p == "" {
 		return "/"
 	}
-	return p
+	decoded, err := url.QueryUnescape(p)
+	if err != nil {
+		// not reachable from a server, which refuses the request line
+		return p
+	}
+	return encodePath(decoded)
+}
+
+const upperHex = "0123456789ABCDEF"
+
+func encodePath(s string) string {
+	n := 0
+	for i := 0; i < len(s); i++ {
+		if !pathByteUnescaped(s[i]) {
+			n++
+		}
+	}
+	if n == 0 {
+		return s
+	}
+	b := make([]byte, 0, len(s)+2*n)
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if pathByteUnescaped(c) {
+			b = append(b, c)
+		} else {
+			b = append(b, '%', upperHex[c>>4], upperHex[c&0x0f])
+		}
+	}
+	return string(b)
+}
+
+func pathByteUnescaped(c byte) bool {
+	switch {
+	case 'A' <= c && c <= 'Z', 'a' <= c && c <= 'z', '0' <= c && c <= '9':
+		return true
+	}
+	switch c {
+	case '-', '.', '_', '~', '/':
+		return true
+	}
+	return false
 }
 
 // canonicalQuery decodes the query and re-encodes it with spaces as %20,

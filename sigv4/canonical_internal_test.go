@@ -65,3 +65,51 @@ func TestCanonicalQueryOrder(t *testing.T) {
 		})
 	}
 }
+
+// The canonical path is the path decoded and encoded again. The cases are
+// what the AWS Emulator answered as the canonical request of each path
+// (docs/sigv4-canonicalization.md "The path").
+func TestCanonicalURI(t *testing.T) {
+	tests := []struct{ uri, want string }{
+		{"/", "/"},
+		{"/b/key.txt", "/b/key.txt"},
+		{"/b/a:b", "/b/a%3Ab"},
+		{"/b/a(1)", "/b/a%281%29"},
+		{"/b/a*b", "/b/a%2Ab"},
+		{"/b/a@b", "/b/a%40b"},
+		{"/b/a=b", "/b/a%3Db"},
+		{"/b/a+b", "/b/a%20b"},
+		{"/b/a%2Bb", "/b/a%2Bb"},
+		{"/b/a&b", "/b/a%26b"},
+		{"/b/a$b", "/b/a%24b"},
+		{"/b/a!b", "/b/a%21b"},
+		{"/b/a'b", "/b/a%27b"},
+		{"/b/a,b;c", "/b/a%2Cb%3Bc"},
+		{"/b/a%3Ab", "/b/a%3Ab"},
+		{"/b/a%3ab", "/b/a%3Ab"},
+		{"/b/a%2Fb", "/b/a/b"},
+		{"/b/a%41b", "/b/aAb"},
+		{"/b/a%7Eb", "/b/a~b"},
+		{"/b/a%20b", "/b/a%20b"},
+		{"/b/a%25b", "/b/a%25b"},
+		{"/b/a%00b", "/b/a%00b"},
+		{"/b/a%ffb", "/b/a%FFb"},
+		{"/b/%e3%81%82", "/b/%E3%81%82"},
+		{"/b/あ", "/b/%E3%81%82"},
+		{"/b/a//b", "/b/a//b"},
+		{"/b//", "/b//"},
+		{"/b/a/./b", "/b/a/./b"},
+		{"/b/a/../b", "/b/a/../b"},
+		{"/b/a:b?prefix=x", "/b/a%3Ab"},
+		{"http://s3.example.com/b/a:b", "/b/a%3Ab"},
+	}
+	for _, tt := range tests {
+		u, err := url.ParseRequestURI(tt.uri)
+		if err != nil {
+			t.Fatalf("%q: %v", tt.uri, err)
+		}
+		if got := canonicalURI(u); got != tt.want {
+			t.Errorf("canonicalURI(%q) = %q, want %q", tt.uri, got, tt.want)
+		}
+	}
+}

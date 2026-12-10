@@ -31,15 +31,17 @@ from botocore.credentials import Credentials
 SIGNING_TIME = datetime.datetime(2026, 8, 1, 12, 0, 0, tzinfo=datetime.timezone.utc)
 EMPTY_SHA256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
-# What paths are built from. Raw characters cover the pchar set that clients
-# send unencoded; encoded tokens cover what they escape — including %2F,
-# which is part of a key and not a separator, and dot segments, which S3
-# treats as opaque.
+# What paths are built from, in the encoding botocore's serializer gives a
+# key: everything outside the unreserved set escaped. The signer signs the
+# path it is handed, and S3 signs the path decoded and encoded again
+# (docs/sigv4-canonicalization.md "The path"), so the two agree on this
+# form alone: a raw ":" or an encoded slash handed to the signer is signed
+# as S3 does not. Dot segments are left as they are, which S3 does too.
 PATH_TOKENS = [
     "photos", "backup-2026", "a", "0", "~user", "_x", "file.txt", "...",
-    "..", ".", "", "%2F", "%20", "%E3%81%82", "%00", "%7F", "%25",
-    "a*b", "a'b", "(1)", "!x", "$y", "&z", "=eq", ":c", "@h", "a+b",
-    "%2Fnested%2Fkey", "trailing.", "-lead",
+    "..", ".", "", "%20", "%E3%81%82", "%00", "%7F", "%25",
+    "a%2Ab", "a%27b", "%281%29", "%21x", "%24y", "%26z", "%3Deq", "%3Ac",
+    "%40h", "a%2Bb", "trailing.", "-lead",
 ]
 # Decoded query parts; make_query percent-encodes them the way client
 # serializers do (only unreserved characters stay literal). The wire forms

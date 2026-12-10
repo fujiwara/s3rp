@@ -34,14 +34,19 @@ import socket
 import string
 import subprocess
 
-# The same shape sets as generate.py, minus dot segments: curl's URL parser
-# resolves them client-side (RFC 3986 dedotdotify) before signing, so they
-# never reach the wire and would only shrink path diversity.
+# What paths are built from. Raw characters are what a user types into a
+# URL: since 8.24.0 curl sends them raw and signs them escaped, as S3 does
+# (curl/curl#24050); before, it signed them raw, which S3 refuses. Left out
+# are dot segments, which curl's URL parser resolves before signing, and
+# what curl still signs as S3 does not (docs/sigv4-canonicalization.md "The
+# path"): an escape it keeps where S3 decodes it, "%2F" and an escaped
+# unreserved character, and a raw "+", which curl signs as a plus and S3
+# reads as a space.
 PATH_TOKENS = [
     "photos", "backup-2026", "a", "0", "~user", "_x", "file.txt",
-    "", "%2F", "%20", "%E3%81%82", "%00", "%7F", "%25",
-    "a*b", "a'b", "(1)", "!x", "$y", "&z", "=eq", ":c", "@h", "a+b",
-    "%2Fnested%2Fkey", "trailing.", "-lead",
+    "", "%20", "%E3%81%82", "%00", "%7F", "%25",
+    "a*b", "a'b", "(1)", "!x", "$y", "&z", "=eq", ":c", "@h",
+    "trailing.", "-lead",
 ]
 QUERY_KEYS = ["prefix", "list-type", "marker", "a", "response-content-type", "q k", "empty"]
 QUERY_VALUES = ["", "2", "photos/", "a/b", "あ", "text/plain", "a+b", "*", "~", "100%", "a b"]

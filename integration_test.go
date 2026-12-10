@@ -475,6 +475,39 @@ func runIntegration(t *testing.T, backend integrationBackend) {
 			t.Errorf("copied content mismatch: %d bytes", len(body))
 		}
 	})
+	t.Run("CopyObjectPlusInSource", func(t *testing.T) {
+		// a raw "+" in the copy source is a space, a plus is "%2B", and
+		// the backend must be handed the key that was meant
+		const plus, space, dst = "dir/copy a+b.txt", "dir/copy a b.txt", "dir/copy-plus-dst.txt"
+		for key, body := range map[string]string{plus: "plus", space: "space"} {
+			if _, err := client.PutObject(t.Context(), &s3.PutObjectInput{
+				Bucket: aws.String("it-bucket"), Key: aws.String(key), Body: strings.NewReader(body),
+			}); err != nil {
+				t.Fatal(err)
+			}
+			defer client.DeleteObject(t.Context(), &s3.DeleteObjectInput{Bucket: aws.String("it-bucket"), Key: aws.String(key)})
+		}
+		defer client.DeleteObject(t.Context(), &s3.DeleteObjectInput{Bucket: aws.String("it-bucket"), Key: aws.String(dst)})
+		for source, want := range map[string]string{
+			"it-bucket/dir/copy%20a%2Bb.txt": "plus",
+			"it-bucket/dir/copy+a+b.txt":     "space",
+		} {
+			if _, err := client.CopyObject(t.Context(), &s3.CopyObjectInput{
+				Bucket: aws.String("it-bucket"), Key: aws.String(dst), CopySource: aws.String(source),
+			}); err != nil {
+				t.Fatalf("%s: %v", source, err)
+			}
+			got, err := client.GetObject(t.Context(), &s3.GetObjectInput{Bucket: aws.String("it-bucket"), Key: aws.String(dst)})
+			if err != nil {
+				t.Fatal(err)
+			}
+			body, _ := io.ReadAll(got.Body)
+			got.Body.Close()
+			if string(body) != want {
+				t.Errorf("copy source %q copied %q, want %q", source, body, want)
+			}
+		}
+	})
 	t.Run("DeleteObjects", func(t *testing.T) {
 		for _, key := range []string{"del/1.txt", "del/2.txt"} {
 			if _, err := client.PutObject(t.Context(), &s3.PutObjectInput{
