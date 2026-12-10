@@ -183,6 +183,18 @@
       "note": "answered from the store; the status a tenant is shown, not the backend bucket's"
     },
     {
+      "name": "GetBucketDefaultStorageClass",
+      "scope": "bucket",
+      "support": "supported",
+      "authorizations": [
+        {
+          "action": "s3:GetBucketDefaultStorageClass",
+          "on": "target"
+        }
+      ],
+      "note": "answered from the store; STANDARD for a bucket without one"
+    },
+    {
       "name": "GetBucketVersioning",
       "scope": "bucket",
       "support": "supported",
@@ -357,6 +369,12 @@
     },
     {
       "name": "PutBucketLogging",
+      "scope": "bucket",
+      "support": "refused",
+      "note": "bucket configuration is written where the bucket is created, not through the S3 API"
+    },
+    {
+      "name": "PutBucketDefaultStorageClass",
       "scope": "bucket",
       "support": "refused",
       "note": "bucket configuration is written where the bucket is created, not through the S3 API"
@@ -803,14 +821,6 @@
         "PutBucketAbac"
       ],
       "note": "authorization is the gateway's own policy evaluation"
-    },
-    {
-      "feature": "Default storage class of a bucket",
-      "kind": "bucket-configuration",
-      "operations": [
-        "GetBucketDefaultStorageClass",
-        "PutBucketDefaultStorageClass"
-      ]
     },
     {
       "feature": "Static website hosting",

@@ -303,7 +303,9 @@ const SizeUnknown int64 = -1
 //	}
 //	return op.Request.StorageClass
 //
-// Without a mapper both directions pass through unchanged.
+// Without a mapper both directions pass through unchanged, a write that
+// names no class being sent with the bucket's DefaultStorageClass. With one
+// that default is the mapper's to apply.
 type StorageClassMapper interface {
 	// ToBackend returns the class every write sends the backend —
 	// PutObject, POST upload, CopyObject and CreateMultipartUpload — in
@@ -378,6 +380,9 @@ func (g *Gateway) SetStorageClassMapper(m StorageClassMapper) { g.storageClass =
 func (c *opCtx) backendStorageClass(requested string, size int64) types.StorageClass {
 	if c.g.storageClass != nil {
 		return types.StorageClass(c.g.storageClass.ToBackend(c.op, size))
+	}
+	if requested == "" {
+		requested = c.rt.cfg.DefaultStorageClass
 	}
 	return types.StorageClass(requested)
 }

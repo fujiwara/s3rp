@@ -368,6 +368,14 @@ type ObjectLockLegalHold struct {
 	Status  string   `xml:"Status,omitempty"`
 }
 
+// DefaultStorageClassConfiguration is the response body of
+// GetBucketDefaultStorageClass.
+type DefaultStorageClassConfiguration struct {
+	XMLName             xml.Name `xml:"DefaultStorageClassConfiguration"`
+	XMLNS               string   `xml:"xmlns,attr,omitempty"`
+	DefaultStorageClass string   `xml:"DefaultStorageClass"`
+}
+
 // Tagging is the request and response body of PutObjectTagging /
 // GetObjectTagging.
 type Tagging struct {

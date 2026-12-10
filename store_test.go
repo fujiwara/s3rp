@@ -75,6 +75,9 @@ func storeContract(t *testing.T, st store.Store) {
 		if err := store.ValidateNotificationText(logs.NotificationText); err != nil {
 			t.Errorf("logs notification configuration: %v", err)
 		}
+		if b.DefaultStorageClass != "" || logs.DefaultStorageClass != "INTELLIGENT_TIERING" {
+			t.Errorf("default storage class: photos %q, logs %q", b.DefaultStorageClass, logs.DefaultStorageClass)
+		}
 		if b.LoggingText != "" {
 			t.Errorf("photos has no logging status, got %q", b.LoggingText)
 		}

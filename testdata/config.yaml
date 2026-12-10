@@ -43,6 +43,7 @@ tenants:
               <Expiration><Days>30</Days></Expiration>
             </Rule>
           </LifecycleConfiguration>
+        default_storage_class: INTELLIGENT_TIERING
         logging: |
           <BucketLoggingStatus xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
             <LoggingEnabled><TargetBucket>photos</TargetBucket><TargetPrefix>logs-access/</TargetPrefix></LoggingEnabled>

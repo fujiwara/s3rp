@@ -110,6 +110,10 @@ type BucketConfig struct {
 	// Logging is the server access logging status XML GetBucketLogging
 	// returns, a declaration like Lifecycle.
 	Logging string `yaml:"logging,omitempty" json:"logging,omitempty"`
+	// DefaultStorageClass is the storage class of objects written without
+	// naming one, which GetBucketDefaultStorageClass returns (STANDARD
+	// when unset).
+	DefaultStorageClass string `yaml:"default_storage_class,omitempty" json:"default_storage_class,omitempty"`
 	// Notification is the notification configuration XML
 	// GetBucketNotificationConfiguration returns, a declaration like Lifecycle.
 	Notification string `yaml:"notification,omitempty" json:"notification,omitempty"`
@@ -349,6 +353,11 @@ func (n *configNames) validateBucket(tenant string, b *BucketConfig) error {
 	if b.Notification != "" {
 		if err := store.ValidateNotificationText(b.Notification); err != nil {
 			return fmt.Errorf("bucket %s: notification: %w", b.Name, err)
+		}
+	}
+	if b.DefaultStorageClass != "" {
+		if err := store.ValidateStorageClassName(b.DefaultStorageClass); err != nil {
+			return fmt.Errorf("bucket %s: default_storage_class: %w", b.Name, err)
 		}
 	}
 	if b.Logging != "" {

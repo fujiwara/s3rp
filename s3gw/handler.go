@@ -916,6 +916,7 @@ var bucketRoutes = bindRoutes(map[string][]route{
 		{match: has(subReplication), params: replicationOnlyParams, name: s3op.OpGetBucketReplication, handle: (*Gateway).getBucketReplication},
 		{match: has(subTagging), params: bucketTaggingParams, name: s3op.OpGetBucketTagging, handle: (*Gateway).getBucketTagging},
 		{match: has(subLogging), params: loggingOnlyParams, name: s3op.OpGetBucketLogging, handle: (*Gateway).getBucketLogging},
+		{match: has(subDefaultStorageClass), params: defaultStorageClassOnlyParams, name: s3op.OpGetBucketDefaultStorageClass, handle: (*Gateway).getBucketDefaultStorageClass},
 		{match: has(subNotification), params: notificationOnlyParams, name: s3op.OpGetBucketNotificationConfiguration, handle: (*Gateway).getBucketNotificationConfiguration},
 		{match: has(subObjectLock), params: objectLockOnlyParams, name: s3op.OpGetObjectLockConfiguration, handle: (*Gateway).getObjectLockConfiguration},
 		{match: has(subVersioning), params: versioningOnlyParams, name: s3op.OpGetBucketVersioning, handle: (*Gateway).getBucketVersioning},
@@ -948,6 +949,7 @@ var bucketRoutes = bindRoutes(map[string][]route{
 		notImplemented(has(subTagging), s3op.OpPutBucketTagging),
 		notImplemented(has(subNotification), s3op.OpPutBucketNotificationConfiguration),
 		notImplemented(has(subLogging), s3op.OpPutBucketLogging),
+		notImplemented(has(subDefaultStorageClass), s3op.OpPutBucketDefaultStorageClass),
 		notImplemented(has(subEncryption), s3op.OpPutBucketEncryption),
 		notImplemented(has(subOwnership), s3op.OpPutBucketOwnershipControls),
 		notImplemented(has(subPublicAccess), s3op.OpPutPublicAccessBlock),
@@ -1045,27 +1047,28 @@ func (p paramSet) check(query url.Values) *s3err.Error {
 // defined in one place.
 const (
 	// subresource discriminators
-	subACL          = "acl"
-	subCORS         = "cors"
-	subDelete       = "delete"
-	subEncryption   = "encryption"
-	subLegalHold    = "legal-hold"
-	subLifecycle    = "lifecycle"
-	subLocation     = "location"
-	subLogging      = "logging"
-	subNotification = "notification"
-	subObjectLock   = "object-lock"
-	subOwnership    = "ownershipControls"
-	subPolicy       = "policy"
-	subPolicyStatus = "policyStatus"
-	subPublicAccess = "publicAccessBlock"
-	subAttributes   = "attributes"
-	subReplication  = "replication"
-	subRetention    = "retention"
-	subTagging      = "tagging"
-	subUploads      = "uploads"
-	subVersioning   = "versioning"
-	subVersions     = "versions"
+	subACL                 = "acl"
+	subCORS                = "cors"
+	subDelete              = "delete"
+	subEncryption          = "encryption"
+	subDefaultStorageClass = "default-storage-class"
+	subLegalHold           = "legal-hold"
+	subLifecycle           = "lifecycle"
+	subLocation            = "location"
+	subLogging             = "logging"
+	subNotification        = "notification"
+	subObjectLock          = "object-lock"
+	subOwnership           = "ownershipControls"
+	subPolicy              = "policy"
+	subPolicyStatus        = "policyStatus"
+	subPublicAccess        = "publicAccessBlock"
+	subAttributes          = "attributes"
+	subReplication         = "replication"
+	subRetention           = "retention"
+	subTagging             = "tagging"
+	subUploads             = "uploads"
+	subVersioning          = "versioning"
+	subVersions            = "versions"
 	// other operation-selecting parameters
 	qpUploadID   = "uploadId"
 	qpPartNumber = "partNumber"
@@ -1081,29 +1084,30 @@ var (
 	// withUpdatedAt is accepted and not read: minio-go sends it on every
 	// lifecycle read, asking MinIO for a response header no other server
 	// has, and reads the configuration the same without it
-	lifecycleOnlyParams    = newParamSet(subLifecycle, "withUpdatedAt")
-	replicationOnlyParams  = newParamSet(subReplication)
-	objectLockOnlyParams   = newParamSet(subObjectLock)
-	retentionParams        = newParamSet(subRetention, qpVersionID)
-	legalHoldParams        = newParamSet(subLegalHold, qpVersionID)
-	aclParams              = newParamSet(subACL, qpVersionID)
-	locationOnlyParams     = newParamSet(subLocation)
-	deleteOnlyParams       = newParamSet(subDelete)
-	uploadsOnlyParams      = newParamSet(subUploads)
-	uploadIDOnlyParams     = newParamSet(qpUploadID)
-	versionIDOnlyParams    = newParamSet(qpVersionID)
-	versioningOnlyParams   = newParamSet(subVersioning)
-	encryptionOnlyParams   = newParamSet(subEncryption)
-	policyStatusOnlyParams = newParamSet(subPolicyStatus)
-	ownershipOnlyParams    = newParamSet(subOwnership)
-	publicAccessOnlyParams = newParamSet(subPublicAccess)
-	taggingParams          = newParamSet(subTagging, qpVersionID)
-	bucketTaggingParams    = newParamSet(subTagging)
-	notificationOnlyParams = newParamSet(subNotification)
-	loggingOnlyParams      = newParamSet(subLogging)
-	uploadPartParams       = newParamSet(qpUploadID, qpPartNumber)
-	listPartsParams        = newParamSet(qpUploadID, "max-parts", "part-number-marker")
-	listObjectsV1Params    = newParamSet(
+	lifecycleOnlyParams           = newParamSet(subLifecycle, "withUpdatedAt")
+	replicationOnlyParams         = newParamSet(subReplication)
+	objectLockOnlyParams          = newParamSet(subObjectLock)
+	retentionParams               = newParamSet(subRetention, qpVersionID)
+	legalHoldParams               = newParamSet(subLegalHold, qpVersionID)
+	aclParams                     = newParamSet(subACL, qpVersionID)
+	locationOnlyParams            = newParamSet(subLocation)
+	deleteOnlyParams              = newParamSet(subDelete)
+	uploadsOnlyParams             = newParamSet(subUploads)
+	uploadIDOnlyParams            = newParamSet(qpUploadID)
+	versionIDOnlyParams           = newParamSet(qpVersionID)
+	versioningOnlyParams          = newParamSet(subVersioning)
+	encryptionOnlyParams          = newParamSet(subEncryption)
+	policyStatusOnlyParams        = newParamSet(subPolicyStatus)
+	ownershipOnlyParams           = newParamSet(subOwnership)
+	publicAccessOnlyParams        = newParamSet(subPublicAccess)
+	taggingParams                 = newParamSet(subTagging, qpVersionID)
+	bucketTaggingParams           = newParamSet(subTagging)
+	notificationOnlyParams        = newParamSet(subNotification)
+	loggingOnlyParams             = newParamSet(subLogging)
+	defaultStorageClassOnlyParams = newParamSet(subDefaultStorageClass)
+	uploadPartParams              = newParamSet(qpUploadID, qpPartNumber)
+	listPartsParams               = newParamSet(qpUploadID, "max-parts", "part-number-marker")
+	listObjectsV1Params           = newParamSet(
 		"prefix", "delimiter", "marker", "max-keys", "encoding-type")
 	listObjectsV2Params = newParamSet(
 		qpListType, "prefix", "delimiter", "max-keys", "continuation-token",

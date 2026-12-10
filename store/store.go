@@ -176,6 +176,17 @@ type Bucket struct {
 	// ValidateLoggingText where it is written.
 	LoggingText string
 
+	// DefaultStorageClass is the storage class of an object written to
+	// the bucket without naming one (empty if the bucket has none of its
+	// own), which GetBucketDefaultStorageClass returns, an empty one as
+	// STANDARD. Unlike the documents above the gateway applies it: without
+	// a StorageClassMapper a write that names no class is sent to the
+	// backend with this one. It is shown to the tenant, so where the
+	// backend's class names are not for a client to see it is the
+	// service's name and a mapper resolves it. Check it with
+	// ValidateStorageClassName where it is written.
+	DefaultStorageClass string
+
 	// Tags are the bucket's tags (nil if none), which GetBucketTagging
 	// returns. Unlike the configuration documents above they are typed: a
 	// tag set has one small shape, which the gateway renders. They are
