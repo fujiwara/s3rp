@@ -17,3 +17,6 @@ verbs:
   list:     find "$MNT/$PREFIX" -type f
   delete:   rm "$MNT/$KEY"
   put_tree: mkdir -p "$MNT/$PREFIX" && cp -r "$DIR/." "$MNT/$PREFIX/"
+  # -f: the directory is gone with its last file, and rm fails on removing it
+  delete_tree: rm -rf "$MNT/$PREFIX"
+  get_range: dd if="$MNT/$KEY" of="$OUT" bs=64k iflag=skip_bytes,count_bytes skip="$OFFSET" count="$LENGTH" status=none

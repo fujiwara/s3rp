@@ -49,5 +49,13 @@ match verb:
         directory, prefix = args
         for path in sorted(Path(directory).iterdir()):
             obstore.put(store, f"{prefix}/{path.name}", path)
+    case "delete_tree":
+        # a list of paths is deleted in bulk
+        paths = [meta["path"] for batch in obstore.list(store, prefix=args[0]) for meta in batch]
+        if paths:
+            obstore.delete(store, paths)
+    case "get_range":
+        key, offset, length, out = args[0], int(args[1]), int(args[2]), args[3]
+        Path(out).write_bytes(bytes(obstore.get_range(store, key, start=offset, length=length)))
     case _:
         sys.exit(f"unknown verb {verb}")

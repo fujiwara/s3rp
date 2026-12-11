@@ -39,6 +39,11 @@ switch (verb) {
     for (const name of readdirSync(args[0]).sort())
       await s3.write(`${args[1]}/${name}`, Bun.file(`${args[0]}/${name}`));
     break;
+  case "get_range": {
+    const [offset, length] = [Number(args[1]), Number(args[2])];
+    await Bun.write(args[3], s3.file(args[0]).slice(offset, offset + length));
+    break;
+  }
   default:
     throw new Error(`unknown verb ${verb}`);
 }

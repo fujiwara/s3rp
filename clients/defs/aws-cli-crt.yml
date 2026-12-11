@@ -30,3 +30,5 @@ verbs:
   notification: aws s3api get-bucket-notification-configuration --bucket "$BUCKET"
   logging:  aws s3api get-bucket-logging --bucket "$BUCKET"
   put_tree: aws s3 sync --no-progress "$DIR" "s3://$BUCKET/$PREFIX/"
+  delete_tree: aws s3 rm --recursive "s3://$BUCKET/$PREFIX/"
+  get_range: aws s3api get-object --bucket "$BUCKET" --key "$KEY" --range "bytes=$OFFSET-$((OFFSET + LENGTH - 1))" "$OUT"

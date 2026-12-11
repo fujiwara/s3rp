@@ -15,3 +15,5 @@ verbs:
   list:     find "$MNT/$PREFIX" -type f
   delete:   rm "$MNT/$KEY"
   put_tree: mkdir -p "$MNT/$PREFIX" && cp -r "$DIR/." "$MNT/$PREFIX/"
+  delete_tree: rm -r "$MNT/$PREFIX"
+  get_range: dd if="$MNT/$KEY" of="$OUT" bs=64k iflag=skip_bytes,count_bytes skip="$OFFSET" count="$LENGTH" status=none

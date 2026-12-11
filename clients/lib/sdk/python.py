@@ -63,5 +63,16 @@ match verb:
     case "put_tree":
         for path in sorted(Path(args[0]).iterdir()):
             s3.upload_file(str(path), bucket, f"{args[1]}/{path.name}")
+    case "delete_tree":
+        for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix=args[0] + "/"):
+            keys = [{"Key": obj["Key"]} for obj in page.get("Contents", [])]
+            if keys:
+                errors = s3.delete_objects(Bucket=bucket, Delete={"Objects": keys}).get("Errors")
+                if errors:
+                    sys.exit(f"not deleted: {errors}")
+    case "get_range":
+        key, offset, length, out = args[0], int(args[1]), int(args[2]), args[3]
+        res = s3.get_object(Bucket=bucket, Key=key, Range=f"bytes={offset}-{offset + length - 1}")
+        Path(out).write_bytes(res["Body"].read())
     case _:
         sys.exit(f"unknown verb {verb}")

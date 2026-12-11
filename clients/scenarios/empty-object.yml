@@ -1,0 +1,26 @@
+desc: Put an object of no bytes and read it back
+vars:
+  client: yaml://${CLIENT_FILE}
+steps:
+  put:
+    exec:
+      command: |
+        FILE=$FIXTURES/empty.bin KEY=empty/empty.bin
+        {{ vars.client.verbs.put }}
+    test: current.exit_code == 0
+  stored:
+    desc: an independent reader sees an object, and no bytes in it
+    exec:
+      command: same-object empty/empty.bin $FIXTURES/empty.bin
+    test: current.exit_code == 0
+  get:
+    exec:
+      command: |
+        KEY=empty/empty.bin OUT=$OUT_DIR/empty.bin
+        rm -f "$OUT"
+        {{ vars.client.verbs.get }}
+    test: current.exit_code == 0
+  same:
+    exec:
+      command: cmp $FIXTURES/empty.bin $OUT_DIR/empty.bin
+    test: current.exit_code == 0

@@ -19,3 +19,4 @@ verbs:
   delete:   $WINSCP delete "$KEY"
   copy:     $WINSCP copy "$SRC" "$DST"
   put_tree: $WINSCP put_tree "$DIR" "$PREFIX"
+  delete_tree: $WINSCP delete_tree "$PREFIX"

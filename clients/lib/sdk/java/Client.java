@@ -12,14 +12,17 @@ import java.security.KeyStore;
 import java.security.cert.Certificate;
 import java.security.cert.CertificateFactory;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import javax.net.ssl.TrustManagerFactory;
 import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
 import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
+import software.amazon.awssdk.core.async.AsyncResponseTransformer;
 import software.amazon.awssdk.http.nio.netty.NettyNioAsyncHttpClient;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3AsyncClient;
 import software.amazon.awssdk.services.s3.S3Configuration;
+import software.amazon.awssdk.services.s3.model.ObjectIdentifier;
 import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 import software.amazon.awssdk.transfer.s3.S3TransferManager;
 
@@ -107,6 +110,26 @@ public class Client {
                     for (Path file : files) {
                         upload(transfer, bucket, file.toString(), args[2] + "/" + file.getFileName());
                     }
+                }
+                case "delete_tree" -> {
+                    var keys = new ArrayList<ObjectIdentifier>();
+                    s3.listObjectsV2Paginator(l -> l.bucket(bucket).prefix(args[1] + "/"))
+                        .contents().subscribe(o -> keys.add(ObjectIdentifier.builder().key(o.key()).build())).join();
+                    // DeleteObjects takes 1000 keys
+                    for (int i = 0; i < keys.size(); i += 1000) {
+                        var batch = keys.subList(i, Math.min(i + 1000, keys.size()));
+                        var errors = s3.deleteObjects(d -> d.bucket(bucket).delete(x -> x.objects(batch))).join().errors();
+                        if (!errors.isEmpty()) {
+                            throw new IllegalStateException("not deleted: " + errors);
+                        }
+                    }
+                }
+                case "get_range" -> {
+                    long offset = Long.parseLong(args[2]);
+                    long length = Long.parseLong(args[3]);
+                    Files.deleteIfExists(Path.of(args[4]));
+                    s3.getObject(g -> g.bucket(bucket).key(args[1]).range("bytes=" + offset + "-" + (offset + length - 1)),
+                        AsyncResponseTransformer.toFile(Path.of(args[4]))).join();
                 }
                 default -> throw new IllegalArgumentException("unknown verb " + args[0]);
             }

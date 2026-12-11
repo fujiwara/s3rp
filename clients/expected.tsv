@@ -16,3 +16,4 @@ sdk-java	https	multipart	backend: RGW answers GetObject partNumber without Conte
 sdk-ruby	https	multipart	backend: RGW answers GetObject partNumber without Content-Range, which the SDK's parallel download requires (https://tracker.ceph.com/issues/83398)
 mc	https	bucket-replication	client: mc replicate ls reads the configuration, then asks MinIO's admin API for the remote targets
 winscp	https	special-keys	client: reads a * in the key as a file mask, storing another key and removing the keys it matches
+mountpoint-s3	https	empty-object	client: completes the upload of a file nothing was written to after cp has returned

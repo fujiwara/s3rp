@@ -66,6 +66,19 @@ switch (args[0])
         foreach (var file in Directory.GetFiles(args[1]).Order())
             await transfer.UploadAsync(file, bucket, args[2] + "/" + Path.GetFileName(file));
         break;
+    case "delete_tree":
+        var keys = new List<KeyVersion>();
+        await foreach (var obj in s3.Paginators.ListObjectsV2(new ListObjectsV2Request { BucketName = bucket, Prefix = args[1] + "/" }).S3Objects)
+            keys.Add(new KeyVersion { Key = obj.Key });
+        // DeleteObjects takes 1000 keys, and throws DeleteObjectsException for one it could not delete
+        foreach (var batch in keys.Chunk(1000))
+            await s3.DeleteObjectsAsync(new DeleteObjectsRequest { BucketName = bucket, Objects = batch.ToList() });
+        break;
+    case "get_range":
+        var (offset, length) = (long.Parse(args[2]), long.Parse(args[3]));
+        using (var res = await s3.GetObjectAsync(new GetObjectRequest { BucketName = bucket, Key = args[1], ByteRange = new ByteRange(offset, offset + length - 1) }))
+            await res.WriteResponseStreamToFileAsync(args[4], false, default);
+        break;
     default:
         throw new ArgumentException($"unknown verb {args[0]}");
 }

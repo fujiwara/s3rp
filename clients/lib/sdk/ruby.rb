@@ -62,6 +62,16 @@ when "put_tree"
   Dir.children(args[0]).sort.each do |name|
     transfer.upload_file(File.join(args[0], name), bucket: bucket, key: "#{args[1]}/#{name}")
   end
+when "delete_tree"
+  s3.list_objects_v2(bucket: bucket, prefix: "#{args[0]}/").each do |page|
+    keys = page.contents.map { |object| { key: object.key } }
+    next if keys.empty?
+    errors = s3.delete_objects(bucket: bucket, delete: { objects: keys }).errors
+    abort "not deleted: #{errors.inspect}" unless errors.empty?
+  end
+when "get_range"
+  offset, length = args[1].to_i, args[2].to_i
+  s3.get_object(bucket: bucket, key: args[0], range: "bytes=#{offset}-#{offset + length - 1}", response_target: args[3])
 else
   abort "unknown verb #{verb}"
 end

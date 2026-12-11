@@ -10,3 +10,4 @@ verbs:
   delete:   $BUN_S3 delete "$KEY"
   presign:  $BUN_S3 presign "$KEY"
   put_tree: $BUN_S3 put_tree "$DIR" "$PREFIX"
+  get_range: $BUN_S3 get_range "$KEY" "$OFFSET" "$LENGTH" "$OUT"

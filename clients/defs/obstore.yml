@@ -11,3 +11,5 @@ verbs:
   copy:     $OBSTORE copy "$SRC" "$DST"
   presign:  $OBSTORE presign "$KEY"
   put_tree: $OBSTORE put_tree "$DIR" "$PREFIX"
+  delete_tree: $OBSTORE delete_tree "$PREFIX"
+  get_range: $OBSTORE get_range "$KEY" "$OFFSET" "$LENGTH" "$OUT"

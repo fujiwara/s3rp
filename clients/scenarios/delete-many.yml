@@ -1,0 +1,26 @@
+desc: Delete more keys under a prefix than one DeleteObjects request takes
+vars:
+  client: yaml://${CLIENT_FILE}
+steps:
+  put:
+    exec:
+      command: |
+        DIR=$FIXTURES/tree PREFIX=gone
+        {{ vars.client.verbs.put_tree }}
+    test: current.exit_code == 0
+  stored:
+    desc: there is something to delete
+    exec:
+      command: same-object gone/f1100.txt $FIXTURES/tree/f1100.txt
+    test: current.exit_code == 0
+  delete:
+    exec:
+      command: |
+        PREFIX=gone
+        {{ vars.client.verbs.delete_tree }}
+    test: current.exit_code == 0
+  gone:
+    desc: an independent listing finds nothing left
+    exec:
+      command: no-objects gone
+    test: current.exit_code == 0

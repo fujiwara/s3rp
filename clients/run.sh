@@ -59,6 +59,7 @@ export PATH=$ROOT/clients/bin:$PATH
 
 echo "==> generating fixtures"
 [ -f "$FIXTURES/1k.bin" ] || head -c 1024 /dev/urandom > "$FIXTURES/1k.bin"
+: > "$FIXTURES/empty.bin"
 # above the largest multipart threshold among the clients (the AWS SDK for
 # Ruby: 100 MiB)
 BIG=$((128 * 1024 * 1024))

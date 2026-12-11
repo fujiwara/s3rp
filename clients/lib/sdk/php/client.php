@@ -81,6 +81,14 @@ switch ($verb) {
             $upload($args[0] . '/' . $name, $args[1] . '/' . $name);
         }
         break;
+    case 'delete_tree':
+        // BatchDelete underneath: the listing's keys, a thousand to a DeleteObjects
+        $s3->deleteMatchingObjects($bucket, $args[0] . '/');
+        break;
+    case 'get_range':
+        $end = (int) $args[1] + (int) $args[2] - 1;
+        $s3->getObject(['Bucket' => $bucket, 'Key' => $args[0], 'Range' => "bytes={$args[1]}-{$end}", 'SaveAs' => $args[3]]);
+        break;
     default:
         fwrite(STDERR, "unknown verb $verb\n");
         exit(1);

@@ -47,5 +47,12 @@ match verb:
         directory, prefix = args
         for path in sorted(Path(directory).iterdir()):
             put(f"{prefix}/{path.name}", path)
+    case "delete_tree":
+        op.remove_all(args[0] + "/")
+    case "get_range":
+        key, offset, length, out = args[0], int(args[1]), int(args[2]), args[3]
+        with op.open(key, "rb") as src:
+            src.seek(offset)
+            Path(out).write_bytes(src.read(length))
     case _:
         sys.exit(f"unknown verb {verb}")

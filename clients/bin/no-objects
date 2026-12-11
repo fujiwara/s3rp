@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# no-objects PREFIX: the gateway lists nothing under PREFIX/, asked with
+# curl so the check does not rest on the client under test.
+set -euo pipefail
+prefix=$(jq -rn --arg p "$1/" '$p | @uri')
+listing=$(curl -fsS --aws-sigv4 "aws:amz:us-east-1:s3" --user "$ACCESS_KEY:$SECRET_KEY" \
+    "$ENDPOINT/$BUCKET?list-type=2&prefix=$prefix")
+case $listing in
+    *"<KeyCount>0</KeyCount>"*) ;;
+    *) echo "$1/ still holds objects: ${listing:0:400}" >&2; exit 1 ;;
+esac
