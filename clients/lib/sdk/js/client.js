@@ -2,7 +2,7 @@
 const { createReadStream, createWriteStream, readdirSync } = require("node:fs");
 const { pipeline } = require("node:stream/promises");
 const {
-  S3Client, GetObjectCommand, DeleteObjectCommand, CopyObjectCommand, paginateListObjectsV2,
+  S3Client, GetObjectCommand, DeleteObjectCommand, DeleteObjectsCommand, CopyObjectCommand, paginateListObjectsV2,
   GetBucketLifecycleConfigurationCommand, GetBucketReplicationCommand,
   GetBucketTaggingCommand, GetBucketNotificationConfigurationCommand,
   GetBucketLoggingCommand,
@@ -83,6 +83,20 @@ async function main([verb, ...args]) {
     case "put_tree":
       for (const name of readdirSync(args[0]).sort()) await upload(`${args[0]}/${name}`, `${args[1]}/${name}`);
       break;
+    case "delete_tree":
+      for await (const page of paginateListObjectsV2({ client: s3 }, { Bucket, Prefix: args[0] + "/" })) {
+        const Objects = (page.Contents ?? []).map(({ Key }) => ({ Key }));
+        if (Objects.length === 0) continue;
+        const { Errors } = await s3.send(new DeleteObjectsCommand({ Bucket, Delete: { Objects } }));
+        if (Errors?.length) throw new Error(`not deleted: ${JSON.stringify(Errors)}`);
+      }
+      break;
+    case "get_range": {
+      const [Key, offset, length, out] = [args[0], Number(args[1]), Number(args[2]), args[3]];
+      const res = await s3.send(new GetObjectCommand({ Bucket, Key, Range: `bytes=${offset}-${offset + length - 1}` }));
+      await pipeline(res.Body, createWriteStream(out));
+      break;
+    }
     default:
       throw new Error(`unknown verb ${verb}`);
   }

@@ -115,6 +115,8 @@ command with its output (`<scenario>.log`).
 | `copy` | `SRC`, `DST` | server-side |
 | `presign` | `KEY` | prints a URL for GET |
 | `put_tree` | `DIR`, `PREFIX` | |
+| `delete_tree` | `PREFIX` | removes every key under the prefix, the way the client removes many |
+| `get_range` | `KEY`, `OFFSET`, `LENGTH`, `OUT` | writes `LENGTH` bytes from `OFFSET` |
 | `lifecycle` | | prints the bucket's lifecycle rules |
 | `replication` | | prints the bucket's replication rules |
 | `tags` | | prints the bucket's tags |

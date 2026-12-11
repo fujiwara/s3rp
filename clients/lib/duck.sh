@@ -29,5 +29,6 @@ case $verb in
     list)     duck --list "$url/$1/" | grep -v 'sent in plaintext' ;;
     delete)   duck --delete "$url/$1" ;;
     put_tree) duck --existing overwrite --upload "$url/$2/" "$1/" ;;
+    delete_tree) duck --delete "$url/$1/" ;;
     *)        echo "unknown verb: $verb" >&2; exit 2 ;;
 esac

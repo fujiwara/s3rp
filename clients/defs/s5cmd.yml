@@ -15,3 +15,4 @@ verbs:
   copy:     s5cmd cp --raw "s3://$BUCKET/$SRC" "s3://$BUCKET/$DST"
   presign:  s5cmd presign "s3://$BUCKET/$KEY"
   put_tree: s5cmd cp "$DIR/" "s3://$BUCKET/$PREFIX/"
+  delete_tree: s5cmd rm "s3://$BUCKET/$PREFIX/*"

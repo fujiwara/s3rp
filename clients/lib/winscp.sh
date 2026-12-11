@@ -40,5 +40,7 @@ case $verb in
     delete)   session "rm $(q "/$BUCKET/$1")" ;;
     copy)     session "cp $(q "/$BUCKET/$1") $(q "/$BUCKET/$2")" ;;
     put_tree) session "put -nopermissions -nopreservetime $(q "$(win "$1")\\*") $(q "/$BUCKET/$2/")" ;;
+    # rm removes a directory with what it holds
+    delete_tree) session "rm $(q "/$BUCKET/$1")" ;;
     *)        echo "unknown verb: $verb" >&2; exit 2 ;;
 esac

@@ -1,0 +1,21 @@
+desc: Read a range of an object
+vars:
+  client: yaml://${CLIENT_FILE}
+steps:
+  put:
+    exec:
+      command: |
+        FILE=$FIXTURES/1k.bin KEY=range/1k.bin
+        {{ vars.client.verbs.put }}
+    test: current.exit_code == 0
+  get:
+    exec:
+      command: |
+        KEY=range/1k.bin OFFSET=100 LENGTH=300 OUT=$OUT_DIR/range.bin
+        rm -f "$OUT"
+        {{ vars.client.verbs.get_range }}
+    test: current.exit_code == 0
+  same:
+    exec:
+      command: tail -c +101 $FIXTURES/1k.bin | head -c 300 | cmp - $OUT_DIR/range.bin
+    test: current.exit_code == 0

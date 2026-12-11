@@ -8,7 +8,7 @@ use aws_config::{BehaviorVersion, Region};
 use aws_sdk_s3::config::Credentials;
 use aws_sdk_s3::presigning::PresigningConfig;
 use aws_sdk_s3::primitives::{ByteStream, Length};
-use aws_sdk_s3::types::{CompletedMultipartUpload, CompletedPart};
+use aws_sdk_s3::types::{CompletedMultipartUpload, CompletedPart, Delete, ObjectIdentifier};
 use aws_sdk_s3::Client;
 use tokio::io::AsyncWriteExt;
 
@@ -184,6 +184,48 @@ async fn main() -> Result<()> {
             for name in names {
                 upload(&s3, &bucket, &format!("{}/{}", args[1], name), &format!("{}/{}", args[2], name)).await?;
             }
+        }
+        "delete_tree" => {
+            let mut pages = s3
+                .list_objects_v2()
+                .bucket(&bucket)
+                .prefix(format!("{}/", args[1]))
+                .into_paginator()
+                .send();
+            while let Some(page) = pages.next().await {
+                let mut ids = Vec::new();
+                for object in page?.contents() {
+                    ids.push(ObjectIdentifier::builder().key(object.key().unwrap_or_default()).build()?);
+                }
+                if ids.is_empty() {
+                    continue;
+                }
+                let out = s3
+                    .delete_objects()
+                    .bucket(&bucket)
+                    .delete(Delete::builder().set_objects(Some(ids)).build()?)
+                    .send()
+                    .await?;
+                if !out.errors().is_empty() {
+                    return Err(format!("not deleted: {:?}", out.errors()).into());
+                }
+            }
+        }
+        "get_range" => {
+            let offset: u64 = args[2].parse()?;
+            let length: u64 = args[3].parse()?;
+            let mut object = s3
+                .get_object()
+                .bucket(&bucket)
+                .key(&args[1])
+                .range(format!("bytes={}-{}", offset, offset + length - 1))
+                .send()
+                .await?;
+            let mut out = tokio::fs::File::create(&args[4]).await?;
+            while let Some(chunk) = object.body.try_next().await? {
+                out.write_all(&chunk).await?;
+            }
+            out.flush().await?;
         }
         verb => return Err(format!("unknown verb {verb}").into()),
     }

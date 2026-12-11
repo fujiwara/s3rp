@@ -20,3 +20,5 @@ verbs:
   notification: $SDK notification
   logging:  $SDK logging
   put_tree: $SDK put_tree "$DIR" "$PREFIX"
+  delete_tree: $SDK delete_tree "$PREFIX"
+  get_range: $SDK get_range "$KEY" "$OFFSET" "$LENGTH" "$OUT"

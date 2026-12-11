@@ -4,10 +4,12 @@ package main
 import (
 	"context"
 	"fmt"
+	"io"
 	"log"
 	"net/url"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"time"
 
@@ -16,6 +18,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/credentials"
 	"github.com/aws/aws-sdk-go-v2/feature/s3/manager"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
+	"github.com/aws/aws-sdk-go-v2/service/s3/types"
 )
 
 func main() {
@@ -172,6 +175,52 @@ func run(ctx context.Context, verb string, args []string) error {
 			}
 		}
 		return nil
+	case "delete_tree":
+		p := s3.NewListObjectsV2Paginator(client, &s3.ListObjectsV2Input{Bucket: bucket, Prefix: aws.String(args[0] + "/")})
+		for p.HasMorePages() {
+			page, err := p.NextPage(ctx)
+			if err != nil {
+				return err
+			}
+			if len(page.Contents) == 0 {
+				continue
+			}
+			ids := make([]types.ObjectIdentifier, len(page.Contents))
+			for i, object := range page.Contents {
+				ids[i] = types.ObjectIdentifier{Key: object.Key}
+			}
+			out, err := client.DeleteObjects(ctx, &s3.DeleteObjectsInput{Bucket: bucket, Delete: &types.Delete{Objects: ids}})
+			if err != nil {
+				return err
+			}
+			if len(out.Errors) > 0 {
+				return fmt.Errorf("%d objects not deleted, the first: %s", len(out.Errors), aws.ToString(out.Errors[0].Code))
+			}
+		}
+		return nil
+	case "get_range":
+		offset, err := strconv.ParseInt(args[1], 10, 64)
+		if err != nil {
+			return err
+		}
+		length, err := strconv.ParseInt(args[2], 10, 64)
+		if err != nil {
+			return err
+		}
+		out, err := client.GetObject(ctx, &s3.GetObjectInput{
+			Bucket: bucket, Key: &args[0], Range: aws.String(fmt.Sprintf("bytes=%d-%d", offset, offset+length-1)),
+		})
+		if err != nil {
+			return err
+		}
+		defer out.Body.Close()
+		f, err := os.Create(args[3])
+		if err != nil {
+			return err
+		}
+		defer f.Close()
+		_, err = io.Copy(f, out.Body)
+		return err
 	}
 	return fmt.Errorf("unknown verb %s", verb)
 }

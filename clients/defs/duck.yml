@@ -36,3 +36,4 @@ verbs:
   list:     $DUCK list "$PREFIX"
   delete:   $DUCK delete "$KEY"
   put_tree: $DUCK put_tree "$DIR" "$PREFIX"
+  delete_tree: $DUCK delete_tree "$PREFIX"

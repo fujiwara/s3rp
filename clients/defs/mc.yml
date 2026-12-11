@@ -16,3 +16,5 @@ verbs:
   tags:     mc tag list --json "s3rp/$BUCKET"
   notification: mc event list --json "s3rp/$BUCKET"
   put_tree: mc cp --recursive "$DIR/" "s3rp/$BUCKET/$PREFIX/"
+  delete_tree: mc rm --recursive --force "s3rp/$BUCKET/$PREFIX/"
+  get_range: mc cat --offset "$OFFSET" "s3rp/$BUCKET/$KEY" | head -c "$LENGTH" > "$OUT"

@@ -11,6 +11,8 @@ env:
   # small enough that the multipart scenario's file is uploaded in parts
   RCLONE_CONFIG_S3RP_UPLOAD_CUTOFF: 5Mi
   RCLONE_CONFIG_S3RP_CHUNK_SIZE: 5Mi
+  # and the copy-big scenario's object is copied in parts (default: 4.656Gi)
+  RCLONE_CONFIG_S3RP_COPY_CUTOFF: 5Mi
 verbs:
   put:      rclone copyto "$FILE" "s3rp:$BUCKET/$KEY"
   get:      rclone copyto "s3rp:$BUCKET/$KEY" "$OUT"
@@ -19,3 +21,5 @@ verbs:
   copy:     rclone copyto "s3rp:$BUCKET/$SRC" "s3rp:$BUCKET/$DST"
   presign:  rclone link "s3rp:$BUCKET/$KEY"
   put_tree: rclone copy "$DIR" "s3rp:$BUCKET/$PREFIX"
+  delete_tree: rclone purge "s3rp:$BUCKET/$PREFIX"
+  get_range: rclone cat --offset "$OFFSET" --count "$LENGTH" "s3rp:$BUCKET/$KEY" > "$OUT"

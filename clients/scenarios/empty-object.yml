@@ -1,0 +1,32 @@
+desc: Put an object of no bytes and read it back
+vars:
+  client: yaml://${CLIENT_FILE}
+steps:
+  put:
+    exec:
+      command: |
+        FILE=$FIXTURES/empty.bin KEY=empty/empty.bin
+        {{ vars.client.verbs.put }}
+    test: current.exit_code == 0
+  stored:
+    # within a few seconds: Mountpoint completes the upload of a file
+    # nothing was written to after cp has returned
+    desc: an independent reader sees an object, and no bytes in it
+    loop:
+      count: 10
+      until: current.exit_code == 0
+      minInterval: 500ms
+      maxInterval: 500ms
+    exec:
+      command: same-object empty/empty.bin $FIXTURES/empty.bin
+  get:
+    exec:
+      command: |
+        KEY=empty/empty.bin OUT=$OUT_DIR/empty.bin
+        rm -f "$OUT"
+        {{ vars.client.verbs.get }}
+    test: current.exit_code == 0
+  same:
+    exec:
+      command: cmp $FIXTURES/empty.bin $OUT_DIR/empty.bin
+    test: current.exit_code == 0

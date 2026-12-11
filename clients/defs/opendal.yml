@@ -11,3 +11,5 @@ verbs:
   delete:   $OPENDAL delete "$KEY"
   copy:     $OPENDAL copy "$SRC" "$DST"
   put_tree: $OPENDAL put_tree "$DIR" "$PREFIX"
+  delete_tree: $OPENDAL delete_tree "$PREFIX"
+  get_range: $OPENDAL get_range "$KEY" "$OFFSET" "$LENGTH" "$OUT"
