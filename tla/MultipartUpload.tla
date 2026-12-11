@@ -103,7 +103,17 @@ Abort(u) ==
             /\ UNCHANGED <<ust, ended>>
     /\ UNCHANGED <<parts, reading, objects>>
 
-Next == \/ \E u \in Uploads : Create(u) \/ Abort(u)
+\* GetPart reads and changes nothing. An upload that ended is read through
+\* the object it made, which an aborted one never did and which may since
+\* have been replaced or deleted — not modeled, so a completed upload is
+\* answered either way.
+Read(u) ==
+    /\ IF Has(ust[u], "read") /\ ended[u] # "aborted"
+       THEN \E ok \in IF ust[u] = "open" THEN {TRUE} ELSE BOOLEAN : Answer("read", u, ok)
+       ELSE Answer("read", u, FALSE)
+    /\ UNCHANGED <<ust, parts, reading, objects, ended>>
+
+Next == \/ \E u \in Uploads : Create(u) \/ Abort(u) \/ Read(u)
         \/ \E u \in Uploads, named \in SUBSET Parts : Complete(u, named)
         \/ \E r \in Requests, u \in Uploads, p \in Parts : PartBegin(r, u, p)
         \/ \E r \in Requests : PartEnd(r) \/ PartFails(r)
@@ -139,11 +149,15 @@ EndedIsClosed == [][\A u \in Uploads : ust[u] = "finished" => parts'[u] = parts[
 EndedStays == [][\A u \in Uploads : ust[u] = "finished" => ust'[u] = "finished"]_vars
 
 \* Aborting an upload that ended succeeds; aborting an id that never was
-\* does not, and every other request on anything but an open upload is
+\* does not, a read is answered for an open upload and may be for a
+\* completed one, and every other request on anything but an open upload is
 \* NoSuchUpload.
 Answers ==
     [][/\ answer'[1] = "abort" => (answer'[3] = "ok" <=> ust[answer'[2]] # "unknown")
        /\ answer'[1] \in {"part", "complete"} /\ answer'[3] = "ok" => ust[answer'[2]] = "open"
+       /\ answer'[1] = "read" /\ answer'[3] = "ok" =>
+            ust[answer'[2]] = "open" \/ ended[answer'[2]] = "completed"
+       /\ answer'[1] = "read" /\ ust[answer'[2]] = "open" => answer'[3] = "ok"
       ]_answer
 
 =============================================================================

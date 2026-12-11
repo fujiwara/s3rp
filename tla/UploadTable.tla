@@ -7,7 +7,9 @@ UploadSteps == {
     [from |-> "open", event |-> "used", to |-> "open"],
     [from |-> "open", event |-> "completed", to |-> "finished"],
     [from |-> "open", event |-> "aborted", to |-> "finished"],
-    [from |-> "finished", event |-> "aborted", to |-> "finished"]
+    [from |-> "open", event |-> "read", to |-> "open"],
+    [from |-> "finished", event |-> "aborted", to |-> "finished"],
+    [from |-> "finished", event |-> "read", to |-> "finished"]
 }
 
 =============================================================================

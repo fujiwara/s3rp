@@ -33,8 +33,9 @@ const (
 	// process that died is removed by the next Open
 	tempPrefix = "tmp-"
 	// formatVersion is the version of meta.json this package writes, and
-	// the only one it reads
-	formatVersion = 1
+	// the only one it reads. Version 2 added the upload an object was
+	// assembled from, and its parts' numbers and ETags.
+	formatVersion = 2
 	// flushDelay is how long a change waits for others to be written with
 	flushDelay = 100 * time.Millisecond
 )
@@ -309,7 +310,9 @@ type tagRecord struct {
 }
 
 type objectPartRecord struct {
+	Number    int32             `json:"number,omitzero"`
 	Size      int64             `json:"size"`
+	ETag      string            `json:"etag,omitempty"`
 	Checksums map[string]string `json:"checksums,omitempty"`
 }
 
@@ -333,6 +336,7 @@ type objectRecord struct {
 	Checksums          map[string]string  `json:"checksums,omitempty"`
 	ChecksumType       string             `json:"checksumType,omitempty"`
 	Parts              []objectPartRecord `json:"parts,omitempty"`
+	Upload             string             `json:"upload,omitempty"`
 	LockMode           string             `json:"lockMode,omitempty"`
 	RetainUntil        *time.Time         `json:"retainUntil,omitempty"`
 	LegalHold          string             `json:"legalHold,omitempty"`
@@ -390,12 +394,13 @@ func (b *Backend) snapshot() (*snapshot, map[string]bool) {
 			LockMode:           string(o.lockMode),
 			RetainUntil:        o.retainUntil,
 			LegalHold:          string(o.legalHold),
+			Upload:             o.upload,
 		}
 		for _, t := range o.tags {
 			r.Tags = append(r.Tags, tagRecord{Key: aws.ToString(t.Key), Value: aws.ToString(t.Value)})
 		}
 		for _, p := range o.parts {
-			r.Parts = append(r.Parts, objectPartRecord{Size: p.size, Checksums: p.checksums})
+			r.Parts = append(r.Parts, objectPartRecord{Number: p.number, Size: p.size, ETag: p.etag, Checksums: p.checksums})
 		}
 		return r
 	}
@@ -498,12 +503,13 @@ func (b *Backend) restore(snap *snapshot, referenced map[string]bool) error {
 			lockMode:     types.ObjectLockMode(r.LockMode),
 			retainUntil:  r.RetainUntil,
 			legalHold:    types.ObjectLockLegalHoldStatus(r.LegalHold),
+			upload:       r.Upload,
 		}
 		for _, t := range r.Tags {
 			o.tags = append(o.tags, types.Tag{Key: aws.String(t.Key), Value: aws.String(t.Value)})
 		}
 		for _, p := range r.Parts {
-			o.parts = append(o.parts, objectPart{size: p.Size, checksums: checksum.Values(p.Checksums)})
+			o.parts = append(o.parts, objectPart{number: p.Number, size: p.Size, etag: p.ETag, checksums: checksum.Values(p.Checksums)})
 		}
 		return o, nil
 	}
