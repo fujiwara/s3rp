@@ -673,6 +673,7 @@ func (b *Backend) GetPart(ctx context.Context, in *s3.GetPartInput, _ ...func(*s
 		body, sums = o.body.slice(offset, p.size), p.checksums
 		out.ETag = aws.String(p.etag)
 		out.MultipartUploadStatus = types.MultipartUploadStatusCompleted
+		out.VersionId = bkt.versionIDOut(o)
 		out.StorageClass = types.StorageClass(o.listedStorageClass())
 		out.ServerSideEncryption, out.SSEKMSKeyId = o.sse, o.kmsKeyIDOut()
 	}

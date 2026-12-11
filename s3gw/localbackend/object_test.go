@@ -826,8 +826,8 @@ func testGetPartCompleted(t *testing.T, be *localbackend.Backend) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if body != "the tail" || out.MultipartUploadStatus != types.MultipartUploadStatusCompleted {
-		t.Errorf("part 2: body %q, status %q", body, out.MultipartUploadStatus)
+	if body != "the tail" || out.MultipartUploadStatus != types.MultipartUploadStatusCompleted || out.VersionId != nil {
+		t.Errorf("part 2: body %q, status %q, version %v", body, out.MultipartUploadStatus, out.VersionId)
 	}
 	if aws.ToString(out.ETag) != aws.ToString(up.ETag) || aws.ToString(out.ChecksumCRC32) != aws.ToString(up.ChecksumCRC32) || out.StorageClass != types.StorageClassStandardIa {
 		t.Errorf("part 2: ETag %q, CRC32 %q, class %q", aws.ToString(out.ETag), aws.ToString(out.ChecksumCRC32), out.StorageClass)
@@ -873,6 +873,22 @@ func testGetPartCompleted(t *testing.T, be *localbackend.Backend) {
 	}
 	_, _, err = get("gone", id, 1, nil)
 	wantError(t, err, http.StatusNotFound, "NoSuchUpload")
+
+	// in a versioned bucket the part names the version it is of
+	if _, err := be.PutBucketVersioning(ctx, &s3.PutBucketVersioningInput{
+		Bucket:                  aws.String(backendName("docs")),
+		VersioningConfiguration: &types.VersioningConfiguration{Status: types.BucketVersioningStatusEnabled},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	id, _, complete = upload("versioned")
+	done, err := f.client.CompleteMultipartUpload(ctx, complete)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if out, _, err = get("versioned", id, 1, nil); err != nil || aws.ToString(out.VersionId) == "" || aws.ToString(out.VersionId) != aws.ToString(done.VersionId) {
+		t.Errorf("part of a version: %v, version %q, completed as %q", err, aws.ToString(out.VersionId), aws.ToString(done.VersionId))
+	}
 
 	id, _, complete = upload("aborted")
 	if _, err := f.client.AbortMultipartUpload(ctx, &s3.AbortMultipartUploadInput{Bucket: complete.Bucket, Key: complete.Key, UploadId: id}); err != nil {
