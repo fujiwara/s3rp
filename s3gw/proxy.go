@@ -74,7 +74,11 @@ func (g *Gateway) getObject(c *opCtx) error {
 	out, err := rt.client.GetObject(r.Context(), in)
 	if err != nil {
 		relayErrorHeaders(w.Header(), err)
-		return s3err.FromSDKError(err, r.URL.Path)
+		s3e := s3err.FromSDKError(err, r.URL.Path)
+		if s3e.Code == "InvalidRange" && in.Range != nil {
+			g.describeInvalidRange(c, s3e, in)
+		}
+		return s3e
 	}
 	defer out.Body.Close()
 	c.setResponse(OpResponse{
@@ -131,6 +135,23 @@ func (g *Gateway) getObject(c *opCtx) error {
 		return bodyCopyError(r, err, err == src.err)
 	}
 	return nil
+}
+
+// describeInvalidRange adds to an InvalidRange what S3 says with it: the
+// range asked for and the object's size. The AWS CRT's transfer client
+// tells an empty object from a failure by that size alone, so without it
+// aws-cli cannot download an object of no bytes. The backend's own error
+// body is not the SDK's to hand over, so the size is asked for; an answer
+// that does not come leaves the error as it was.
+func (g *Gateway) describeInvalidRange(c *opCtx, s3e *s3err.Error, in *s3.GetObjectInput) {
+	head, err := c.rt.client.HeadObject(c.r.Context(), &s3.HeadObjectInput{
+		Bucket: in.Bucket, Key: in.Key, VersionId: in.VersionId,
+	})
+	if err != nil || head.ContentLength == nil {
+		return
+	}
+	s3e.WithDetail("RangeRequested", aws.ToString(in.Range)).
+		WithDetail("ActualObjectSize", strconv.FormatInt(*head.ContentLength, 10))
 }
 
 func (g *Gateway) headObject(c *opCtx) error {

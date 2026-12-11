@@ -73,6 +73,7 @@ retroactively").
 | [0059](0059-sign-the-path-as-s3-canonicalizes-it.md) | The canonical path is the path decoded and encoded again | 2026-12-10 | Accepted |
 | [0060](0060-apply-the-bucket-default-storage-class.md) | A bucket's default storage class is served from the store and applied to writes | 2026-12-10 | Accepted |
 | [0061](0061-pass-getpart-through-behind-a-guard.md) | GetPart is passed to the backend behind a guard | 2026-12-10 | Accepted |
+| [0062](0062-name-the-object-size-in-invalidrange.md) | InvalidRange names the object's size | 2026-12-11 | Accepted |
 
 ## Writing a record
 
