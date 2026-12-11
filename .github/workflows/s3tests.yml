@@ -19,7 +19,6 @@ on:
         options:
           - compose default
           - quay.io/ceph/ceph:v20
-          - quay.io/ceph/ceph:v19
 
 permissions:
   contents: read
@@ -63,7 +62,8 @@ jobs:
         env:
           # unset, run.sh uses the compose ceph
           S3RP_TEST_BACKEND_ENDPOINT: ${{ matrix.backend == 'localbackend' && format('directory:{0}/localbackend', runner.temp) || '' }}
-          # the image is Ceph's alone: run.sh deselects a test for a squid image
+          # the image is Ceph's alone, and the one the ceph service was started
+          # with: run.sh's own `compose up` would recreate it on another
           CEPH_IMAGE: ${{ matrix.backend == 'ceph' && inputs.image != 'compose default' && inputs.image || '' }}
           # mise-action v5 no longer exports its token; run.sh's mise install
           # needs one against GitHub API rate limits

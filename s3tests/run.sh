@@ -19,14 +19,6 @@ BACKEND_ENDPOINT=${S3RP_TEST_BACKEND_ENDPOINT:-http://127.0.0.1:7480}
 MARKERS=${MARKERS:-"not lifecycle_expiration and not lifecycle_transition \
 and not cloud_transition and not cloud_restore and not s3website and not sns \
 and not storage_class and not fails_on_rgw and not auth_aws2"}
-# Ceph 19.2.x aborts in RGWObjectCtx::set_atomic on UploadPartCopy with a
-# percent-encoded copy-source key, killing the RGW daemon for the rest of
-# the run (fixed in 20.x), so the test is deselected when the compose
-# backend runs a squid image.
-case "${CEPH_IMAGE:-}" in
-*:v19*) DESELECT=${DESELECT:-"--deselect s3tests/functional/test_s3.py::test_upload_part_copy_percent_encoded_key"} ;;
-*) DESELECT=${DESELECT:-} ;;
-esac
 PYTEST_ARGS=${PYTEST_ARGS:-}
 
 cd "$(dirname "$0")/.."   # repo root
@@ -92,7 +84,6 @@ OUT=$(pwd)/$RESULTS/pytest.out
     S3TEST_CONF="$CONF" "$VENV/bin/pytest" \
         s3tests/functional/test_s3.py s3tests/functional/test_headers.py \
         -m "$MARKERS" \
-        $DESELECT \
         -rA -q -p no:cacheprovider \
         --junitxml="$XML" \
         $PYTEST_ARGS \
