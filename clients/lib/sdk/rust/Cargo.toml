@@ -9,6 +9,6 @@ name = "client"
 path = "src/main.rs"
 
 [dependencies]
-aws-config = { version = "=1.13.3", features = ["behavior-version-latest"] }
-aws-sdk-s3 = "=1.161.0"
+aws-config = { version = "=1.14.0", features = ["behavior-version-latest"] }
+aws-sdk-s3 = "=1.164.0"
 tokio = { version = "=1.54.1", features = ["macros", "rt-multi-thread", "fs", "io-util"] }

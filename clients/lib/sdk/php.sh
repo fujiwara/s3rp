@@ -6,7 +6,7 @@
 #   php.sh install        installs the SDK composer.json pins
 #   php.sh <verb> ...     runs a verb of client.php
 set -euo pipefail
-IMAGE=composer:2.11.2
+IMAGE=composer:2.11.3
 dir=$(dirname "$0")/php
 work=$(dirname "$TOOLS")
 
