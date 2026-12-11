@@ -167,6 +167,20 @@ func TestReopen(t *testing.T) {
 	if got := read(t, be, "b", "later", nil); got != "part one" {
 		t.Errorf("upload completed after reopening = %q", got)
 	}
+	// and the object remembers the upload it was made by
+	if err := be.Close(); err != nil {
+		t.Fatal(err)
+	}
+	be = openDir(t, dir)
+	got, err := be.GetPart(ctx, &s3.GetPartInput{Bucket: aws.String("b"), Key: aws.String("later"), UploadId: open.UploadId, PartNumber: aws.Int32(1)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer got.Body.Close()
+	if body, _ := io.ReadAll(got.Body); string(body) != "part one" || aws.ToString(got.ETag) != aws.ToString(part.ETag) ||
+		got.MultipartUploadStatus != types.MultipartUploadStatusCompleted {
+		t.Errorf("part of a completed upload after reopening: %q, %+v", body, got)
+	}
 }
 
 func multipart(t *testing.T, be *localbackend.Backend, bucket, key string, bodies ...[]byte) *s3.CompleteMultipartUploadOutput {
@@ -329,7 +343,7 @@ func TestOpenClearsAndChecks(t *testing.T) {
 	})
 	t.Run("unknown format version", func(t *testing.T) {
 		other := t.TempDir()
-		if err := os.WriteFile(filepath.Join(other, "meta.json"), []byte(`{"version":99}`), 0o600); err != nil {
+		if err := os.WriteFile(filepath.Join(other, "meta.json"), []byte(`{"version":1}`), 0o600); err != nil {
 			t.Fatal(err)
 		}
 		if _, err := localbackend.Open(other); err == nil || !strings.Contains(err.Error(), "format version") {

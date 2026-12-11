@@ -81,11 +81,13 @@ const (
 	uploadCompleted
 	// uploadAborted: AbortMultipartUpload
 	uploadAborted
+	// uploadRead: GetPart, which reads an upload's parts after it ended too
+	uploadRead
 	numUploadEvents
 )
 
 func (e uploadEvent) String() string {
-	return [...]string{"created", "used", "completed", "aborted"}[e]
+	return [...]string{"created", "used", "completed", "aborted", "read"}[e]
 }
 
 // uploadTransitions is a multipart upload's life; a zero entry is a request
@@ -95,8 +97,8 @@ func (e uploadEvent) String() string {
 // that ended takes no part and makes no second object (TestUploadTable).
 var uploadTransitions = [numUploadStates][numUploadEvents]uploadState{
 	uploadUnknown:  {uploadCreated: uploadOpen},
-	uploadOpen:     {uploadUsed: uploadOpen, uploadCompleted: uploadFinished, uploadAborted: uploadFinished},
-	uploadFinished: {uploadAborted: uploadFinished},
+	uploadOpen:     {uploadUsed: uploadOpen, uploadCompleted: uploadFinished, uploadAborted: uploadFinished, uploadRead: uploadOpen},
+	uploadFinished: {uploadAborted: uploadFinished, uploadRead: uploadFinished},
 }
 
 // uploadState is the state of the upload a request names.
@@ -362,12 +364,13 @@ func (b *Backend) CompleteMultipartUpload(ctx context.Context, in *s3.CompleteMu
 	o := *u.proto
 	o.size = size
 	etag := md5.New()
-	for _, p := range parts {
+	for i, p := range parts {
 		o.body = append(o.body, p.body...)
 		sum, _ := hex.DecodeString(strings.Trim(p.etag, `"`))
 		etag.Write(sum)
-		o.parts = append(o.parts, objectPart{size: p.size, checksums: p.checksums})
+		o.parts = append(o.parts, objectPart{number: aws.ToInt32(completed[i].PartNumber), size: p.size, etag: p.etag, checksums: p.checksums})
 	}
+	o.upload = u.id
 	o.etag = `"` + hex.EncodeToString(etag.Sum(nil)) + "-" + strconv.Itoa(len(parts)) + `"`
 
 	// A composite checksum is made of the parts' own. One of the whole
@@ -604,34 +607,83 @@ func (b *Backend) ListMultipartUploads(ctx context.Context, in *s3.ListMultipart
 	return out, nil
 }
 
-// GetPart reads a part of an upload in progress. A completed upload is
-// answered NoSuchUpload, where S3 goes on serving the parts of the object
-// it made: the books keep no link from a finished upload to its object.
+// completedObject is the version a finished upload made, for as long as the
+// key has it, current or not: S3 forgets the upload when that version goes
+// — replaced, in a bucket that keeps one, or deleted — as it does one that
+// was aborted.
+func (bkt *bucket) completedObject(key, id string) *object {
+	for _, o := range bkt.objects[key] {
+		if o.upload == id {
+			return o
+		}
+	}
+	return nil
+}
+
+// GetPart reads a part of an upload: one it holds while in progress, and
+// one of the object it made once completed.
 func (b *Backend) GetPart(ctx context.Context, in *s3.GetPartInput, _ ...func(*s3.Options)) (*s3.GetPartOutput, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
-	n := aws.ToInt32(in.PartNumber)
-	if n < 1 || n > maxPartNumber {
-		return nil, invalidArgument("Part number must be an integer between 1 and 10000, inclusive").err()
+	if f := checkPartNumber(in.PartNumber); f != nil {
+		return nil, f.err()
 	}
+	n := *in.PartNumber
 	b.mu.RLock()
 	defer b.mu.RUnlock()
 	bkt, f := b.getBucket(in.Bucket)
 	if f != nil {
 		return nil, f.err()
 	}
-	u, f := bkt.findUpload(in.Key, in.UploadId, uploadUsed)
+	u, f := bkt.findUpload(in.Key, in.UploadId, uploadRead)
 	if f != nil {
 		return nil, f.err()
 	}
-	p, ok := u.parts[n]
-	if !ok {
-		return nil, fail(http.StatusNotFound, "NoSuchPart", "The specified part does not exist.").err()
+	noSuchPart := fail(http.StatusNotFound, "NoSuchPart", "The specified part does not exist.")
+	out := &s3.GetPartOutput{AcceptRanges: aws.String("bytes")}
+	var body content
+	var sums checksum.Values
+	if u != nil {
+		p, ok := u.parts[n]
+		if !ok {
+			return nil, noSuchPart.err()
+		}
+		body, sums = p.body, p.checksums
+		out.ETag = aws.String(p.etag)
+		out.MultipartUploadStatus = types.MultipartUploadStatusInProgress
+		out.StorageClass = types.StorageClass(u.proto.listedStorageClass())
+		out.ServerSideEncryption, out.SSEKMSKeyId = u.proto.sse, u.proto.kmsKeyIDOut()
+	} else {
+		o := bkt.completedObject(aws.ToString(in.Key), aws.ToString(in.UploadId))
+		if o == nil {
+			return nil, noSuchUpload().err()
+		}
+		var offset int64
+		for i, p := range o.parts {
+			if p.number != int32(i+1) {
+				return nil, fail(http.StatusMethodNotAllowed, "UnsupportedOperation",
+					"GetPart is not supported for this object because its multipart upload was completed with non-consecutive part numbers. Use GetObject instead.").err()
+			}
+			if p.number < n {
+				offset += p.size
+			}
+		}
+		if int(n) > len(o.parts) {
+			return nil, noSuchPart.err()
+		}
+		p := o.parts[n-1]
+		body, sums = o.body.slice(offset, p.size), p.checksums
+		out.ETag = aws.String(p.etag)
+		out.MultipartUploadStatus = types.MultipartUploadStatusCompleted
+		out.VersionId = bkt.versionIDOut(o)
+		out.StorageClass = types.StorageClass(o.listedStorageClass())
+		out.ServerSideEncryption, out.SSEKMSKeyId = o.sse, o.kmsKeyIDOut()
 	}
-	v := view{end: p.size, whole: true}
+	size := body.size()
+	v := view{end: size, whole: true}
 	if in.Range != nil {
-		start, end, ok, f := parseRange(*in.Range, p.size)
+		start, end, ok, f := parseRange(*in.Range, size)
 		if f != nil {
 			return nil, f.err()
 		}
@@ -639,21 +691,13 @@ func (b *Backend) GetPart(ctx context.Context, in *s3.GetPartInput, _ ...func(*s
 			v.start, v.end, v.partial, v.whole = start, end, true, false
 		}
 	}
-	out := &s3.GetPartOutput{
-		Body:                  p.body.slice(v.start, v.end-v.start).open(),
-		ContentLength:         aws.Int64(v.end - v.start),
-		ContentRange:          v.contentRange(p.size),
-		AcceptRanges:          aws.String("bytes"),
-		ETag:                  aws.String(p.etag),
-		MultipartUploadStatus: types.MultipartUploadStatusInProgress,
-		StorageClass:          types.StorageClass(u.proto.listedStorageClass()),
-		ServerSideEncryption:  u.proto.sse,
-		SSEKMSKeyId:           u.proto.kmsKeyIDOut(),
-	}
+	out.Body = body.slice(v.start, v.end-v.start).open()
+	out.ContentLength = aws.Int64(v.end - v.start)
+	out.ContentRange = v.contentRange(size)
 	// S3 sends a part's checksum whatever x-amz-checksum-mode says, and
 	// none for a range of it
 	if v.whole {
-		setChecksums(out, p.checksums)
+		setChecksums(out, sums)
 	}
 	return out, nil
 }

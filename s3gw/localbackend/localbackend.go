@@ -207,8 +207,10 @@ type object struct {
 	tags         []types.Tag
 	checksums    checksum.Values
 	checksumType types.ChecksumType
-	// parts is set for an object assembled by CompleteMultipartUpload
+	// parts is set for an object assembled by CompleteMultipartUpload, and
+	// upload is the id of the upload it was assembled from
 	parts       []objectPart
+	upload      string
 	lockMode    types.ObjectLockMode
 	retainUntil *time.Time
 	legalHold   types.ObjectLockLegalHoldStatus
@@ -224,7 +226,11 @@ type contentAttrs struct {
 }
 
 type objectPart struct {
+	// number is the part number the upload was completed with, which is
+	// the part's place in the object only when the numbers had no gap
+	number    int32
 	size      int64
+	etag      string
 	checksums checksum.Values
 }
 

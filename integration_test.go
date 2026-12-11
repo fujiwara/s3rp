@@ -382,6 +382,30 @@ func runIntegration(t *testing.T, backend integrationBackend) {
 		if string(body) != "an uploaded part" || out.MultipartUploadStatus != types.MultipartUploadStatusInProgress {
 			t.Errorf("body %q, status %q", body, out.MultipartUploadStatus)
 		}
+
+		// the part is still read by the upload's id once it made the object
+		if _, err := client.CompleteMultipartUpload(t.Context(), &s3.CompleteMultipartUploadInput{
+			Bucket: aws.String("it-bucket"), Key: key, UploadId: create.UploadId,
+			MultipartUpload: &types.CompletedMultipartUpload{Parts: []types.CompletedPart{{PartNumber: aws.Int32(1), ETag: out.ETag}}},
+		}); err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() {
+			client.DeleteObject(context.WithoutCancel(t.Context()), &s3.DeleteObjectInput{Bucket: aws.String("it-bucket"), Key: key})
+		})
+		done, err := client.GetPart(t.Context(), &s3.GetPartInput{
+			Bucket: aws.String("it-bucket"), Key: key, UploadId: create.UploadId, PartNumber: aws.Int32(1),
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer done.Body.Close()
+		if body, err = io.ReadAll(done.Body); err != nil {
+			t.Fatal(err)
+		}
+		if string(body) != "an uploaded part" || done.MultipartUploadStatus != types.MultipartUploadStatusCompleted {
+			t.Errorf("completed: body %q, status %q", body, done.MultipartUploadStatus)
+		}
 	})
 
 	t.Run("MultipartUpload", func(t *testing.T) {

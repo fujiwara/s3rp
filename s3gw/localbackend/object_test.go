@@ -765,9 +765,162 @@ func testGetPart(t *testing.T, be *localbackend.Backend) {
 	}); err != nil {
 		t.Fatal(err)
 	}
-	// S3 serves the object's parts from here on; this backend keeps no
-	// link from a finished upload to its object
+	// the object's only part is not its part 1
 	_, _, err = get(2, nil)
+	wantError(t, err, http.StatusMethodNotAllowed, "UnsupportedOperation")
+}
+
+func TestGetPartCompleted(t *testing.T) { eachBackend(t, testGetPartCompleted) }
+
+func testGetPartCompleted(t *testing.T, be *localbackend.Backend) {
+	f := newFixture(t, be)
+	f.createBucket("docs", false)
+	ctx := t.Context()
+	first := strings.Repeat("a", 5*1024*1024)
+	// upload starts an upload of key in two parts and returns its id, the
+	// second part's answer and the request that completes it
+	upload := func(key string) (*string, *s3.UploadPartOutput, *s3.CompleteMultipartUploadInput) {
+		t.Helper()
+		create, err := f.client.CreateMultipartUpload(ctx, &s3.CreateMultipartUploadInput{
+			Bucket: aws.String("docs"), Key: aws.String(key), ChecksumAlgorithm: types.ChecksumAlgorithmCrc32,
+			StorageClass: types.StorageClassStandardIa,
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		var ups []*s3.UploadPartOutput
+		var parts []types.CompletedPart
+		for i, body := range []string{first, "the tail"} {
+			up, err := f.client.UploadPart(ctx, &s3.UploadPartInput{
+				Bucket: aws.String("docs"), Key: aws.String(key), UploadId: create.UploadId,
+				PartNumber: aws.Int32(int32(i + 1)), Body: strings.NewReader(body), ChecksumAlgorithm: types.ChecksumAlgorithmCrc32,
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			ups = append(ups, up)
+			parts = append(parts, types.CompletedPart{PartNumber: aws.Int32(int32(i + 1)), ETag: up.ETag, ChecksumCRC32: up.ChecksumCRC32})
+		}
+		return create.UploadId, ups[1], &s3.CompleteMultipartUploadInput{
+			Bucket: aws.String("docs"), Key: aws.String(key), UploadId: create.UploadId,
+			MultipartUpload: &types.CompletedMultipartUpload{Parts: parts},
+		}
+	}
+	get := func(key string, id *string, n int32, rng *string) (*s3.GetPartOutput, string, error) {
+		out, err := f.client.GetPart(ctx, &s3.GetPartInput{
+			Bucket: aws.String("docs"), Key: aws.String(key), UploadId: id, PartNumber: aws.Int32(n), Range: rng,
+		})
+		if err != nil {
+			return nil, "", err
+		}
+		defer out.Body.Close()
+		body, err := io.ReadAll(out.Body)
+		return out, string(body), err
+	}
+
+	id, up, complete := upload("big")
+	if _, err := f.client.CompleteMultipartUpload(ctx, complete); err != nil {
+		t.Fatal(err)
+	}
+	out, body, err := get("big", id, 2, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if body != "the tail" || out.MultipartUploadStatus != types.MultipartUploadStatusCompleted || out.VersionId != nil {
+		t.Errorf("part 2: body %q, status %q, version %v", body, out.MultipartUploadStatus, out.VersionId)
+	}
+	if aws.ToString(out.ETag) != aws.ToString(up.ETag) || aws.ToString(out.ChecksumCRC32) != aws.ToString(up.ChecksumCRC32) || out.StorageClass != types.StorageClassStandardIa {
+		t.Errorf("part 2: ETag %q, CRC32 %q, class %q", aws.ToString(out.ETag), aws.ToString(out.ChecksumCRC32), out.StorageClass)
+	}
+	out, body, err = get("big", id, 2, aws.String("bytes=4-7"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if body != "tail" || aws.ToString(out.ContentRange) != "bytes 4-7/8" || out.ChecksumCRC32 != nil {
+		t.Errorf("a range of part 2: body %q, Content-Range %q, CRC32 %v", body, aws.ToString(out.ContentRange), out.ChecksumCRC32)
+	}
+	if _, body, err = get("big", id, 1, nil); err != nil || body != first {
+		t.Errorf("part 1: %d bytes, %v", len(body), err)
+	}
+	_, _, err = get("big", id, 3, nil)
+	wantError(t, err, http.StatusNotFound, "NoSuchPart")
+	_, _, err = get("other", id, 1, nil)
+	wantError(t, err, http.StatusNotFound, "NoSuchUpload")
+
+	// changing the object in place keeps it the upload's
+	if _, err := f.client.PutObjectTagging(ctx, &s3.PutObjectTaggingInput{
+		Bucket: aws.String("docs"), Key: aws.String("big"),
+		Tagging: &types.Tagging{TagSet: []types.Tag{{Key: aws.String("k"), Value: aws.String("v")}}},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err = get("big", id, 2, nil); err != nil {
+		t.Errorf("after tagging the object: %v", err)
+	}
+	// S3 forgets the upload with the object it made
+	if _, err := f.client.PutObject(ctx, &s3.PutObjectInput{Bucket: aws.String("docs"), Key: aws.String("big"), Body: strings.NewReader("new")}); err != nil {
+		t.Fatal(err)
+	}
+	_, _, err = get("big", id, 2, nil)
+	wantError(t, err, http.StatusNotFound, "NoSuchUpload")
+
+	id, _, complete = upload("gone")
+	if _, err := f.client.CompleteMultipartUpload(ctx, complete); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := f.client.DeleteObject(ctx, &s3.DeleteObjectInput{Bucket: aws.String("docs"), Key: aws.String("gone")}); err != nil {
+		t.Fatal(err)
+	}
+	_, _, err = get("gone", id, 1, nil)
+	wantError(t, err, http.StatusNotFound, "NoSuchUpload")
+
+	// in a versioned bucket the part names the version it is of
+	if _, err := be.PutBucketVersioning(ctx, &s3.PutBucketVersioningInput{
+		Bucket:                  aws.String(backendName("docs")),
+		VersioningConfiguration: &types.VersioningConfiguration{Status: types.BucketVersioningStatusEnabled},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	id, _, complete = upload("versioned")
+	done, err := f.client.CompleteMultipartUpload(ctx, complete)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// and is read under a newer version and under a delete marker, until
+	// the version itself is deleted
+	for _, cover := range []func() error{
+		func() error { return nil },
+		func() error {
+			_, err := f.client.PutObject(ctx, &s3.PutObjectInput{Bucket: aws.String("docs"), Key: aws.String("versioned"), Body: strings.NewReader("new")})
+			return err
+		},
+		func() error {
+			_, err := f.client.DeleteObject(ctx, &s3.DeleteObjectInput{Bucket: aws.String("docs"), Key: aws.String("versioned")})
+			return err
+		},
+	} {
+		if err := cover(); err != nil {
+			t.Fatal(err)
+		}
+		out, _, err := get("versioned", id, 1, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if aws.ToString(out.VersionId) == "" || aws.ToString(out.VersionId) != aws.ToString(done.VersionId) {
+			t.Errorf("part of a version: version %q, completed as %q", aws.ToString(out.VersionId), aws.ToString(done.VersionId))
+		}
+	}
+	if _, err := f.client.DeleteObject(ctx, &s3.DeleteObjectInput{Bucket: aws.String("docs"), Key: aws.String("versioned"), VersionId: done.VersionId}); err != nil {
+		t.Fatal(err)
+	}
+	_, _, err = get("versioned", id, 1, nil)
+	wantError(t, err, http.StatusNotFound, "NoSuchUpload")
+
+	id, _, complete = upload("aborted")
+	if _, err := f.client.AbortMultipartUpload(ctx, &s3.AbortMultipartUploadInput{Bucket: complete.Bucket, Key: complete.Key, UploadId: id}); err != nil {
+		t.Fatal(err)
+	}
+	_, _, err = get("aborted", id, 1, nil)
 	wantError(t, err, http.StatusNotFound, "NoSuchUpload")
 }
 
