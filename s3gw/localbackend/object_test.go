@@ -886,9 +886,35 @@ func testGetPartCompleted(t *testing.T, be *localbackend.Backend) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if out, _, err = get("versioned", id, 1, nil); err != nil || aws.ToString(out.VersionId) == "" || aws.ToString(out.VersionId) != aws.ToString(done.VersionId) {
-		t.Errorf("part of a version: %v, version %q, completed as %q", err, aws.ToString(out.VersionId), aws.ToString(done.VersionId))
+	// and is read under a newer version and under a delete marker, until
+	// the version itself is deleted
+	for _, cover := range []func() error{
+		func() error { return nil },
+		func() error {
+			_, err := f.client.PutObject(ctx, &s3.PutObjectInput{Bucket: aws.String("docs"), Key: aws.String("versioned"), Body: strings.NewReader("new")})
+			return err
+		},
+		func() error {
+			_, err := f.client.DeleteObject(ctx, &s3.DeleteObjectInput{Bucket: aws.String("docs"), Key: aws.String("versioned")})
+			return err
+		},
+	} {
+		if err := cover(); err != nil {
+			t.Fatal(err)
+		}
+		out, _, err := get("versioned", id, 1, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if aws.ToString(out.VersionId) == "" || aws.ToString(out.VersionId) != aws.ToString(done.VersionId) {
+			t.Errorf("part of a version: version %q, completed as %q", aws.ToString(out.VersionId), aws.ToString(done.VersionId))
+		}
 	}
+	if _, err := f.client.DeleteObject(ctx, &s3.DeleteObjectInput{Bucket: aws.String("docs"), Key: aws.String("versioned"), VersionId: done.VersionId}); err != nil {
+		t.Fatal(err)
+	}
+	_, _, err = get("versioned", id, 1, nil)
+	wantError(t, err, http.StatusNotFound, "NoSuchUpload")
 
 	id, _, complete = upload("aborted")
 	if _, err := f.client.AbortMultipartUpload(ctx, &s3.AbortMultipartUploadInput{Bucket: complete.Bucket, Key: complete.Key, UploadId: id}); err != nil {

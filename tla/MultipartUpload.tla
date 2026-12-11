@@ -104,7 +104,7 @@ Abort(u) ==
     /\ UNCHANGED <<parts, reading, objects>>
 
 \* GetPart reads and changes nothing. An upload that ended is read through
-\* the object it made, which an aborted one never did and which may since
+\* the version it made, which an aborted one never did and which may since
 \* have been replaced or deleted — not modeled, so a completed upload is
 \* answered either way.
 Read(u) ==

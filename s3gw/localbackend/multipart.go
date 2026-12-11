@@ -607,12 +607,15 @@ func (b *Backend) ListMultipartUploads(ctx context.Context, in *s3.ListMultipart
 	return out, nil
 }
 
-// completedObject is the object a finished upload made, while it is the
-// key's current version: S3 forgets the upload once the object is replaced
-// or deleted, as it does one that was aborted.
+// completedObject is the version a finished upload made, for as long as the
+// key has it, current or not: S3 forgets the upload when that version goes
+// — replaced, in a bucket that keeps one, or deleted — as it does one that
+// was aborted.
 func (bkt *bucket) completedObject(key, id string) *object {
-	if o := bkt.current(key); o != nil && !o.deleteMarker && o.upload == id {
-		return o
+	for _, o := range bkt.objects[key] {
+		if o.upload == id {
+			return o
+		}
 	}
 	return nil
 }
