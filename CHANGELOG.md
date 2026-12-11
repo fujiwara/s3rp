@@ -1,5 +1,20 @@
 # Changelog
 
+## [v0.1.2](https://github.com/fujiwara/s3rp/compare/v0.1.1...v0.1.2) - 2026-12-11
+
+- Describe the binary as an example, not the repository as a PoC by @fujiwara in https://github.com/fujiwara/s3rp/pull/292
+- Sign the path as S3 canonicalizes it by @fujiwara in https://github.com/fujiwara/s3rp/pull/299
+- Bump the aws-sdk-go-v2 group across 1 directory with 6 updates by @dependabot[bot] in https://github.com/fujiwara/s3rp/pull/297
+- Serve a bucket's default storage class and apply it to writes by @fujiwara in https://github.com/fujiwara/s3rp/pull/300
+- Pass GetPart to the backend behind a guard by @fujiwara in https://github.com/fujiwara/s3rp/pull/301
+- Pin the SDK input fields of supported operations by @fujiwara in https://github.com/fujiwara/s3rp/pull/302
+- Serve GetPart for completed uploads in localbackend by @fujiwara in https://github.com/fujiwara/s3rp/pull/303
+- Name the object's size in GetObject's InvalidRange by @fujiwara in https://github.com/fujiwara/s3rp/pull/304
+- Add client scenarios for empty objects, big copies, deletes and ranges by @fujiwara in https://github.com/fujiwara/s3rp/pull/305
+- Bump rustfs/rustfs from 1.0.6 to 1.0.7 by @dependabot[bot] in https://github.com/fujiwara/s3rp/pull/296
+- Bump jdx/mise-action from 5.2.9 to 5.5.0 by @dependabot[bot] in https://github.com/fujiwara/s3rp/pull/295
+- Bump the client run's pins by @github-actions[bot] in https://github.com/fujiwara/s3rp/pull/294
+
 ## [v0.1.1](https://github.com/fujiwara/s3rp/compare/v0.1.0...v0.1.1) - 2026-11-27
 
 - List each User-Agent on its own line in the clients report by @fujiwara in https://github.com/fujiwara/s3rp/pull/284
