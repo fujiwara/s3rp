@@ -10,6 +10,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/aws"
 	v4 "github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
+	"github.com/aws/aws-sdk-go-v2/service/s3/types"
 )
 
 // The unsigned-x-amz-* gate, exercised through the full gateway stack
@@ -48,6 +49,41 @@ func TestUnsignedAmzHeaderRefusedEndToEnd(t *testing.T) {
 			t.Fatalf("expect 403 AccessDenied, got %d: %s", resp.StatusCode, body)
 		}
 		if stub.putIn != nil {
+			t.Error("the backend must never see a request refused by the gate")
+		}
+	})
+	// A presigned upload turned into a copy: the holder of the URL names a
+	// source the grantor's key can read and downloads it from the upload's
+	// key afterwards.
+	t.Run("presigned PUT with copy source", func(t *testing.T) {
+		stub := &stubBackend{
+			putOut:  &s3.PutObjectOutput{ETag: aws.String(`"etag"`)},
+			copyOut: &s3.CopyObjectOutput{CopyObjectResult: &types.CopyObjectResult{ETag: aws.String(`"etag"`)}},
+		}
+		client, _ := newTestProxy(t, stub)
+		presigner := s3.NewPresignClient(client)
+		presigned, err := presigner.PresignPutObject(t.Context(), &s3.PutObjectInput{
+			Bucket: aws.String("testbucket"),
+			Key:    aws.String("upload.txt"),
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		req, err := http.NewRequest(http.MethodPut, presigned.URL, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.Header.Set("x-amz-copy-source", "/testbucket/secret.txt")
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer resp.Body.Close()
+		body, _ := io.ReadAll(resp.Body)
+		if resp.StatusCode != http.StatusForbidden || !strings.Contains(string(body), "AccessDenied") {
+			t.Fatalf("expect 403 AccessDenied, got %d: %s", resp.StatusCode, body)
+		}
+		if stub.copyIn != nil || stub.putIn != nil {
 			t.Error("the backend must never see a request refused by the gate")
 		}
 	})
