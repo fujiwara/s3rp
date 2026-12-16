@@ -1,0 +1,70 @@
+# Weekly list of the security advisories other S3-compatible implementations
+# published (AGENTS.md, "Advisories of other implementations"): a flaw found
+# in one implementation of the S3 API is a question to ask of this one.
+# Each advisory becomes an issue, once: the job itself stays green.
+name: s3-advisories
+on:
+  schedule:
+    - cron: '41 18 * * 0' # Monday 03:41 JST
+  workflow_dispatch:
+    inputs:
+      days:
+        description: How far back to look, in days (at most 120)
+        default: '30'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check advisories
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # yq and jq, pinned in mise.toml
+      - name: Set up mise
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+
+      - name: Collect the advisories
+        # explicit bash so pipefail is on, or tee's status masks a failure
+        shell: bash
+        run: |
+          .github/scripts/s3-advisories.sh | tee "$RUNNER_TEMP/findings.json"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAYS: ${{ inputs.days || '30' }}
+
+      # An issue's title carries the advisory's ids, so an advisory still in
+      # the window next week finds its own issue, open or closed, and a CVE
+      # found in the NVD finds the issue of the advisory that named it.
+      - name: Open an issue per new advisory
+        shell: bash
+        run: |
+          {
+            echo "### Advisories of other implementations"
+            echo
+            jq -r 'if length == 0 then "Nothing new." else .[] | "- \(.title)" end' "$RUNNER_TEMP/findings.json"
+          } >> "$GITHUB_STEP_SUMMARY"
+          jq -c '.[]' "$RUNNER_TEMP/findings.json" | while read -r finding; do
+            title=$(jq -r .title <<<"$finding")
+            reported=
+            for id in $(jq -r '.ids[]' <<<"$finding"); do
+              existing=$(gh issue list --state all --search "in:title \"$id\"" --json title --jq '.[].title')
+              if grep -qF "$id" <<<"$existing"; then
+                reported=$id
+                break
+              fi
+            done
+            if [ -n "$reported" ]; then
+              echo "already reported ($reported): $title"
+              continue
+            fi
+            gh issue create --title "$title" --body "$(jq -r .body <<<"$finding")"
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}
