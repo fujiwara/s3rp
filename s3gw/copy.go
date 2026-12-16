@@ -24,7 +24,11 @@ import (
 // different backends is not supported. The copy source names another object
 // to read, so it is only ever taken from a signed header.
 func (g *Gateway) resolveCopySource(c *opCtx, rt *route) (string, *CopySource, string, *s3err.Error) {
-	raw, versionID, _ := strings.Cut(c.signed(hdrCopySource), "?")
+	raw, query, hasQuery := strings.Cut(c.signed(hdrCopySource), "?")
+	versionID, s3e := copySourceVersionID(query, hasQuery)
+	if s3e != nil {
+		return "", nil, "", s3e
+	}
 	// unescaped before it is split, as S3 does: the AWS SDK for .NET
 	// escapes the slash between bucket and key as well. S3 reads a raw "+"
 	// here as a space, as it does in the path.
@@ -45,11 +49,7 @@ func (g *Gateway) resolveCopySource(c *opCtx, rt *route) (string, *CopySource, s
 		return "", nil, "", s3err.New(http.StatusNotFound, "NoSuchKey", "The specified key does not exist.").
 			WithCause(keyTooLong(srcKey))
 	}
-	query, err := url.ParseQuery(versionID)
-	if err != nil {
-		return "", nil, "", s3err.New(http.StatusBadRequest, "InvalidArgument", "Invalid copy source").WithCause(err)
-	}
-	action := versioned(rt.copyAction, rt.copyVersionAction, query.Get(qpVersionID) != "")
+	action := versioned(rt.copyAction, rt.copyVersionAction, versionID != "")
 	// the source is resolved within the requesting key's tenant — deliberately
 	// not through resolveBucket — so copying from another tenant's bucket is
 	// impossible by construction even where a policy grants cross-tenant reads
@@ -73,9 +73,30 @@ func (g *Gateway) resolveCopySource(c *opCtx, rt *route) (string, *CopySource, s
 	}
 	copySource := escapePath("/" + sb.Bucket + "/" + srcKey)[1:]
 	if versionID != "" {
-		copySource += "?" + versionID
+		copySource += "?" + qpVersionID + "=" + url.QueryEscape(versionID)
 	}
-	return copySource, &CopySource{Bucket: src.Name, Key: srcKey, VersionID: query.Get(qpVersionID)}, action, nil
+	return copySource, &CopySource{Bucket: src.Name, Key: srcKey, VersionID: versionID}, action, nil
+}
+
+// copySourceVersionID reads the query of a copy source, which is
+// "versionId=" and a version id or nothing at all. The backend is sent the
+// query rebuilt from the id read here, never the client's: what was
+// authorized is then what the backend is asked for, whatever it would have
+// made of another parameter or of "versionid".
+func copySourceVersionID(query string, hasQuery bool) (string, *s3err.Error) {
+	if !hasQuery {
+		return "", nil
+	}
+	invalid := s3err.New(http.StatusBadRequest, "InvalidArgument", "Invalid copy source URI.")
+	raw, ok := strings.CutPrefix(query, qpVersionID+"=")
+	if !ok || raw == "" {
+		return "", invalid
+	}
+	versionID, err := url.QueryUnescape(raw)
+	if err != nil {
+		return "", invalid.WithCause(err)
+	}
+	return versionID, nil
 }
 
 func (g *Gateway) copyObject(c *opCtx) error {
