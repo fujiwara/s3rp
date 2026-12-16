@@ -1,0 +1,40 @@
+# Where the s3-advisories workflow looks for security advisories of other
+# S3-compatible implementations (.github/scripts/s3-advisories.sh).
+#
+# `match` is a case-insensitive regular expression (jq's) for a project that
+# is more than an S3 server or a keyword that finds other products, over a
+# repository advisory's summary or a CVE's description: without it every
+# advisory of the entry is reported. A description names S3 in passing too
+# often to be matched where there is a summary.
+
+# Projects that publish GitHub repository security advisories.
+repos:
+  - repo: minio/minio
+  - repo: rustfs/rustfs
+  - repo: versity/versitygw
+  - repo: gaul/s3proxy
+  - repo: Nugine/s3s
+  - repo: supabase/storage
+  - repo: treeverse/lakeFS
+  - repo: cubefs/cubefs
+    match: '\bs3\b|bucket|signature|presign'
+  - repo: seaweedfs/seaweedfs
+    match: '\bs3\b|bucket|signature|presign'
+  - repo: ceph/ceph
+    match: '\brgw\b|radosgw|\bs3\b|swift|bucket'
+  - repo: rclone/rclone
+    match: 'serve s3'
+  - repo: lxc/incus
+    match: '\bs3\b|bucket'
+
+# Projects that only get a CVE: a keyword search of the NVD (the words of a
+# keyword must all appear in the description).
+keywords:
+  - keyword: openstack swift
+  - keyword: noobaa
+  - keyword: apache ozone
+  - keyword: juicefs
+  - keyword: ceph
+    match: '\brgw\b|radosgw|rados gateway|object gateway'
+  - keyword: minio
+    match: '\bminio (through|up to|before|release)'
