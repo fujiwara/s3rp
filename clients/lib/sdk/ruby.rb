@@ -4,9 +4,9 @@ require "erb"
 
 gemfile do
   source "https://rubygems.org"
-  gem "aws-sdk-s3", "1.247.0"
+  gem "aws-sdk-s3", "1.248.1"
   # the SDK needs an XML parser and bundles none
-  gem "rexml", "3.4.4"
+  gem "rexml", "3.4.7"
 end
 
 env = ENV
