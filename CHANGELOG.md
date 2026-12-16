@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.1.3](https://github.com/fujiwara/s3rp/compare/v0.1.2...v0.1.3) - 2026-12-16
+
+- Test that an unsigned copy source on a presigned PUT is refused by @fujiwara in https://github.com/fujiwara/s3rp/pull/313
+- Open an issue for each advisory of another S3 implementation by @fujiwara in https://github.com/fujiwara/s3rp/pull/315
+- Bump versity/versitygw from v1.11.0 to v1.12.0 by @dependabot[bot] in https://github.com/fujiwara/s3rp/pull/309
+- Read a copy source's query as a version id or nothing by @fujiwara in https://github.com/fujiwara/s3rp/pull/333
+
 ## [v0.1.2](https://github.com/fujiwara/s3rp/compare/v0.1.1...v0.1.2) - 2026-12-11
 
 - Describe the binary as an example, not the repository as a PoC by @fujiwara in https://github.com/fujiwara/s3rp/pull/292
