@@ -20,7 +20,7 @@ Which request headers the gateway honors, which it refuses by name, and what hap
 | `x-amz-tagging-directive`, `x-amz-metadata-directive` | CopyObject | `COPY` or `REPLACE`; anything else is `InvalidArgument` |
 | `x-amz-object-annotation-directive` | CopyObject | `EXCLUDE` only, which is what a copy does without it: there are no object annotations. `COPY` is `501` |
 | `x-amz-optional-object-attributes` | ListObjects, ListObjectsV2, ListObjectVersions | `RestoreStatus` only: forwarded, and the restore status the backend reports is on each entry. Another value is `501` |
-| `x-amz-copy-source` | PutObject → CopyObject, UploadPart → UploadPartCopy | source resolved within the requester's tenant; same backend only |
+| `x-amz-copy-source` | PutObject → CopyObject, UploadPart → UploadPartCopy | source resolved within the requester's tenant; same backend only; the only query is `versionId=ID` |
 | `x-amz-copy-source-if-match`, `-if-none-match`, `-if-modified-since`, `-if-unmodified-since` | CopyObject | |
 | `x-amz-copy-source-range` | UploadPartCopy | |
 | `x-amz-server-side-encryption`, `x-amz-server-side-encryption-aws-kms-key-id` | PutObject, CopyObject, CreateMultipartUpload, POST upload | `AES256` or `aws:kms`; the key id is forwarded as an opaque name, unless a service installs a `KMSKeyMapper` ([Server-side encryption](s3-api.md#server-side-encryption)) |

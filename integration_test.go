@@ -692,6 +692,17 @@ func runIntegration(t *testing.T, backend integrationBackend) {
 		if oldVersionID == "" {
 			t.Fatal("old version id not found")
 		}
+		// an escaped "?" in a copy source is part of the key: a backend that
+		// read a version id out of it would copy a version the gateway
+		// authorized nothing about
+		if _, err := client.CopyObject(t.Context(), &s3.CopyObjectInput{
+			Bucket:     aws.String("it-bucket"),
+			Key:        aws.String("ver/escaped-query-dst.txt"),
+			CopySource: aws.String("it-bucket/ver/key.txt%3FversionId=" + oldVersionID),
+		}); err == nil {
+			client.DeleteObject(t.Context(), &s3.DeleteObjectInput{Bucket: aws.String("it-bucket"), Key: aws.String("ver/escaped-query-dst.txt")})
+			t.Error("a copy source with an escaped versionId query copied an object; no object has that key")
+		}
 		got, err := client.GetObject(t.Context(), &s3.GetObjectInput{
 			Bucket:    aws.String("it-bucket"),
 			Key:       aws.String("ver/key.txt"),
