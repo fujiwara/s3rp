@@ -1,6 +1,6 @@
 # /// script
 # requires-python = "==3.15.*"
-# dependencies = ["opendal==0.47.12"]
+# dependencies = ["opendal==0.48.0"]
 # ///
 """The verbs of defs/opendal.yml, on Apache OpenDAL (signer: reqsign)."""
 import os
