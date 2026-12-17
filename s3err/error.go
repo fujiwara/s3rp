@@ -216,8 +216,10 @@ func FromSDKError(err error, resource string) *Error {
 	if respErr, ok := errors.AsType[*awshttp.ResponseError](err); ok {
 		// a transport failure (dial error, connection reset) still carries
 		// a ResponseError, with a zero status; adopting it would make the
-		// response unwritable (WriteHeader panics below 100)
-		if status := respErr.HTTPStatusCode(); status >= 100 {
+		// response unwritable (WriteHeader panics below 100). A 2xx here
+		// is a response the SDK could not read to its end: adopting it
+		// would send this error with the status of a success
+		if status := respErr.HTTPStatusCode(); status >= 300 {
 			s3err.status = status
 			hasStatus = true
 		}
