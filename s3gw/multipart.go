@@ -121,7 +121,7 @@ func (g *Gateway) uploadPart(c *opCtx) error {
 	if alg := trailerChecksumAlgorithm(rt, r.Header); alg != "" {
 		in.ChecksumAlgorithm = alg
 	}
-	out, err := rt.client.UploadPart(r.Context(), in)
+	out, err := rt.client.UploadPart(r.Context(), in, sendOnce)
 	if err != nil {
 		return s3err.FromSDKError(err, r.URL.Path)
 	}

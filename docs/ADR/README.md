@@ -77,6 +77,7 @@ retroactively").
 | [0063](0063-ask-other-implementations-advisories-of-the-gateway.md) | Advisories of other S3-compatible implementations become issues to answer | 2026-12-16 | Accepted |
 | [0064](0064-rebuild-the-copy-source-query.md) | A copy source's query is a version id or nothing, and is rebuilt for the backend | 2026-12-16 | Accepted |
 | [0065](0065-fail-backend-requests-with-s3fault.md) | The backend's failures are injected under the backend client, with s3fault | 2026-12-17 | Accepted |
+| [0066](0066-send-a-streamed-write-once.md) | A write that streams the client's body is sent to the backend once | 2026-12-17 | Accepted |
 
 ## Writing a record
 

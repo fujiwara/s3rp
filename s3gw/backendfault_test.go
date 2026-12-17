@@ -6,6 +6,8 @@ import (
 	"errors"
 	"io"
 	"net/http"
+	"net/http/httptest"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -24,6 +26,7 @@ import (
 // The requests the faults let through reach a real S3 server over HTTP: a
 // second gateway on a localbackend, whose state the tests read directly.
 type faultedGateway struct {
+	gw      *s3gw.Gateway
 	client  *s3.Client // sends each request once: a retry would hide what one request was answered
 	faults  *s3fault.Transport
 	breaker *s3gw.ConsecutiveFailures
@@ -34,7 +37,7 @@ type faultedGateway struct {
 }
 
 const (
-	faultBucket     = "fbucket"
+	faultBucket     = "testbucket"             // the bucket postForm signs for
 	faultBackend    = "backend-" + faultBucket // what buildStore names the backend bucket
 	faultBreakerMax = 5
 )
@@ -74,6 +77,7 @@ func newFaultedGateway(t *testing.T) *faultedGateway {
 		defer f.mu.Unlock()
 		f.observed = append(f.observed, info)
 	})
+	f.gw = gw
 	base := newS3Client(t, newTestServer(t, gw), testAccessKeyID, testSecretAccessKey)
 	f.client = s3.New(base.Options(), func(o *s3.Options) { o.RetryMaxAttempts = 1 })
 	return f
@@ -184,15 +188,30 @@ func (f *faultedGateway) expectAnswer(t *testing.T, err error, status int, code 
 	}
 }
 
+// expectOneAttempt checks that the backend was asked once and that the
+// observer's cause is the failure of that attempt.
+func (f *faultedGateway) expectOneAttempt(t *testing.T, op string, cause error) {
+	t.Helper()
+	if n := f.faults.Count(op); n != 1 {
+		t.Errorf("%d attempts of %s, want 1: %v", n, op, f.faults.Requests())
+	}
+	if info := f.last(t); cause != nil && !errors.Is(info.Err, cause) {
+		t.Errorf("expect the cause to be %v, got %v", cause, info.Err)
+	}
+}
+
 // A streamed write is sent once: the gateway cannot send the client's body
 // again. What it answers when that one attempt fails, and what the backend
 // is left with.
 func TestBackendFaultOnStreamedWrite(t *testing.T) {
-	const size = 1024 * 1024
+	// small enough for the test server to read what a refused upload
+	// left unsent, or it holds each connection for half a second
+	const size = 64 * 1024
 	t.Run("the reply is lost", func(t *testing.T) {
 		f := newFaultedGateway(t)
 		f.faults.FailNext(s3fault.PutObject, 1, s3fault.LostReply)
 		f.expectAnswer(t, f.put(t, "k", size), http.StatusBadGateway, "InternalError")
+		f.expectOneAttempt(t, s3fault.PutObject, s3fault.ErrInjected)
 		// the client cannot tell, but the write happened
 		if got := f.stored(t, "k"); got != size {
 			t.Errorf("stored %d bytes, want %d", got, size)
@@ -202,6 +221,7 @@ func TestBackendFaultOnStreamedWrite(t *testing.T) {
 		f := newFaultedGateway(t)
 		f.faults.FailNext(s3fault.PutObject, 1, s3fault.TruncateRequestBody(size/4))
 		f.expectAnswer(t, f.put(t, "k", size), http.StatusBadGateway, "InternalError")
+		f.expectOneAttempt(t, s3fault.PutObject, s3fault.ErrInjected)
 		if got := f.stored(t, "k"); got != -1 {
 			t.Errorf("a cut upload stored %d bytes", got)
 		}
@@ -220,11 +240,13 @@ func TestBackendFaultOnStreamedWrite(t *testing.T) {
 	t.Run("the body of a part is cut", func(t *testing.T) {
 		f := newFaultedGateway(t)
 		in := f.upload(t, "mp")
+		f.faults.ResetCounts()
 		f.faults.FailNext(s3fault.UploadPart, 1, s3fault.TruncateRequestBody(size/4))
 		_, err := f.client.UploadPart(t.Context(), &s3.UploadPartInput{
 			Bucket: in.Bucket, Key: in.Key, UploadId: in.UploadId, PartNumber: aws.Int32(2), Body: faultBody(size),
 		})
 		f.expectAnswer(t, err, http.StatusBadGateway, "InternalError")
+		f.expectOneAttempt(t, s3fault.UploadPart, s3fault.ErrInjected)
 		parts, err := f.client.ListParts(t.Context(), &s3.ListPartsInput{Bucket: in.Bucket, Key: in.Key, UploadId: in.UploadId})
 		if err != nil {
 			t.Fatal(err)
@@ -232,6 +254,51 @@ func TestBackendFaultOnStreamedWrite(t *testing.T) {
 		if len(parts.Parts) != 1 {
 			t.Errorf("%d parts after a cut one, want the 1 uploaded before", len(parts.Parts))
 		}
+	})
+
+	// The backend's own answer is the client's: a retry could only fail
+	// on the body, and would put that failure in the answer's place.
+	t.Run("PutObject is throttled", func(t *testing.T) {
+		f := newFaultedGateway(t)
+		f.faults.FailNext(s3fault.PutObject, 1, s3fault.SlowDown)
+		f.expectAnswer(t, f.put(t, "k", size), http.StatusServiceUnavailable, "SlowDown")
+		f.expectOneAttempt(t, s3fault.PutObject, nil)
+		if got := f.stored(t, "k"); got != -1 {
+			t.Errorf("a refused upload stored %d bytes", got)
+		}
+	})
+	t.Run("PutObject meets an internal error", func(t *testing.T) {
+		f := newFaultedGateway(t)
+		f.faults.FailNext(s3fault.PutObject, 1, s3fault.InternalError)
+		f.expectAnswer(t, f.put(t, "k", size), http.StatusInternalServerError, "InternalError")
+		f.expectOneAttempt(t, s3fault.PutObject, nil)
+	})
+	t.Run("UploadPart is throttled", func(t *testing.T) {
+		f := newFaultedGateway(t)
+		in := f.upload(t, "mp")
+		f.faults.ResetCounts()
+		f.faults.FailNext(s3fault.UploadPart, 1, s3fault.SlowDown)
+		_, err := f.client.UploadPart(t.Context(), &s3.UploadPartInput{
+			Bucket: in.Bucket, Key: in.Key, UploadId: in.UploadId, PartNumber: aws.Int32(2), Body: faultBody(size),
+		})
+		f.expectAnswer(t, err, http.StatusServiceUnavailable, "SlowDown")
+		f.expectOneAttempt(t, s3fault.UploadPart, nil)
+	})
+	t.Run("a POST upload is throttled", func(t *testing.T) {
+		f := newFaultedGateway(t)
+		f.faults.FailNext(s3fault.PutObject, 1, s3fault.SlowDown)
+		form := &postForm{
+			conditions: []string{`["starts-with", "$key", ""]`},
+			fields:     [][2]string{{"key", "posted"}},
+			filename:   "a.txt",
+			content:    "hello",
+		}
+		rec := httptest.NewRecorder()
+		f.gw.Handler().ServeHTTP(rec, form.request(t))
+		if rec.Code != http.StatusServiceUnavailable || !strings.Contains(rec.Body.String(), "<Code>SlowDown</Code>") {
+			t.Fatalf("expect 503 SlowDown, got %d %s; the backend saw %v", rec.Code, rec.Body.String(), f.faults.Requests())
+		}
+		f.expectOneAttempt(t, s3fault.PutObject, nil)
 	})
 }
 
