@@ -1,6 +1,7 @@
 package s3err_test
 
 import (
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -77,6 +78,42 @@ var fromSDKErrorTestCases = []struct {
 		},
 		wantCode:   "InternalError",
 		wantStatus: http.StatusBadGateway,
+	},
+	{
+		// the backend answered 200 and its body broke off: the status of
+		// that response is not the status of this error
+		name: "unreadable response with a success status",
+		err: &smithy.OperationError{
+			ServiceID:     "S3",
+			OperationName: "ListObjectsV2",
+			Err: &awshttp.ResponseError{
+				ResponseError: &smithyhttp.ResponseError{
+					Response: &smithyhttp.Response{
+						Response: &http.Response{StatusCode: http.StatusOK},
+					},
+					Err: io.ErrUnexpectedEOF,
+				},
+			},
+		},
+		wantCode:   "InternalError",
+		wantStatus: http.StatusBadGateway,
+	},
+	{
+		name: "NotModified keeps its status",
+		err: &smithy.OperationError{
+			ServiceID:     "S3",
+			OperationName: "GetObject",
+			Err: &awshttp.ResponseError{
+				ResponseError: &smithyhttp.ResponseError{
+					Response: &smithyhttp.Response{
+						Response: &http.Response{StatusCode: http.StatusNotModified},
+					},
+					Err: &smithy.GenericAPIError{Code: "NotModified", Message: "Not Modified"},
+				},
+			},
+		},
+		wantCode:   "NotModified",
+		wantStatus: http.StatusNotModified,
 	},
 }
 
