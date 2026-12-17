@@ -90,6 +90,18 @@ type StreamChecksummer interface {
 	ChecksumsStream() bool
 }
 
+// sendOnce is the option of a backend call whose body is the client's own
+// stream: PutObject, UploadPart and the POST upload. That body cannot be
+// sent a second time, so a retry fails before it reaches the backend, with
+// the SDK's "failed to rewind" in place of what the first attempt was
+// answered — a backend's 503 SlowDown became a 502, after a backoff. With
+// one attempt the answer is the backend's and the cause is the failure. It
+// outranks a Retryer from SetClientOptions, which the SDK wraps for the
+// call.
+func sendOnce(o *s3.Options) {
+	o.RetryMaxAttempts = 1
+}
+
 func newBackendClient(ctx context.Context, b *store.Backend, clientOptions func(*store.Backend) []func(*s3.Options), breaker func(*store.Backend) Breaker) (BackendClient, error) {
 	optFns := []func(*awsconfig.LoadOptions) error{
 		awsconfig.WithRegion(b.Region),

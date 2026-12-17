@@ -292,7 +292,7 @@ func (g *Gateway) putObject(c *opCtx) error {
 		in.ChecksumAlgorithm = alg
 	}
 
-	out, err := rt.client.PutObject(r.Context(), in)
+	out, err := rt.client.PutObject(r.Context(), in, sendOnce)
 	if err != nil {
 		return s3err.FromSDKError(err, r.URL.Path)
 	}

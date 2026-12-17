@@ -864,6 +864,8 @@ The gateway's outbound side: `SetClientOptions` for tuning the clients it builds
   	}}
   })
   ```
+
+  The `Retryer` does not apply to the writes that stream the client's body — PutObject, UploadPart and the POST upload. The gateway does not keep that body, so it sends those once and relays what the backend answered: a throttled backend's `503 SlowDown` reaches the client as that, and the client's own retry, which has the body, is the retry.
 - **Refusing what a backend cannot do is a client option too.** Backends differ in what they honor, and some ignore a request field silently — Ceph RGW (tentacle) accepts `x-amz-checksum-algorithm` on CopyObject and keeps the source's checksum. The gateway forwards what it supports and cannot know each backend's gaps, but you do, and `SetClientOptions` receives the backend definition: an `Initialize` middleware that inspects the operation's input and returns an `*s3err.Error` refuses it before the network. That error reaches the client as it stands (code, message, status) and the observer as the request's outcome; `Initialize` runs once per operation, ahead of the SDK's retry loop, so the refusal is not retried. `s3gw/clientoptions_test.go` (`TestClientOptionsRefusal`) guards this pattern.
 
   ```go
