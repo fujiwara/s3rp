@@ -88,7 +88,6 @@ s3-tests workflow's input:
 
 ```sh
 CEPH_IMAGE=quay.io/ceph/ceph:v20 ./s3tests/run.sh   # tentacle
-CEPH_IMAGE=quay.io/ceph/ceph:v19 ./s3tests/run.sh   # squid
 ```
 
 ## Testing against the bench MicroCeph
@@ -99,7 +98,7 @@ The local bench environment is a persistent
 can be pointed at it too:
 
 ```sh
-sudo ./s3tests/setup-microceph.sh    # MICROCEPH_CHANNEL=squid/stable for 19.x
+sudo ./s3tests/setup-microceph.sh    # MICROCEPH_CHANNEL selects the release
 S3RP_TEST_BACKEND_ENDPOINT=http://127.0.0.1:7490 ./s3tests/run.sh
 ```
 
