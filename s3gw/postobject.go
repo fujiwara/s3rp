@@ -333,7 +333,7 @@ func (g *Gateway) postPutObject(c *opCtx, fields map[string]string, file *multip
 		in.Metadata = md
 	}
 
-	out, err := rt.client.PutObject(r.Context(), in)
+	out, err := rt.client.PutObject(r.Context(), in, sendOnce)
 	if err != nil {
 		return s3err.FromSDKError(err, r.URL.Path)
 	}
