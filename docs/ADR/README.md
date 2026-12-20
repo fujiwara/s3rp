@@ -76,6 +76,7 @@ retroactively").
 | [0062](0062-name-the-object-size-in-invalidrange.md) | InvalidRange names the object's size | 2026-12-11 | Accepted |
 | [0063](0063-ask-other-implementations-advisories-of-the-gateway.md) | Advisories of other S3-compatible implementations become issues to answer | 2026-12-16 | Accepted |
 | [0064](0064-rebuild-the-copy-source-query.md) | A copy source's query is a version id or nothing, and is rebuilt for the backend | 2026-12-16 | Accepted |
+| [0065](0065-fail-backend-requests-with-s3fault.md) | The backend's failures are injected under the backend client, with s3fault | 2026-12-17 | Accepted |
 
 ## Writing a record
 
