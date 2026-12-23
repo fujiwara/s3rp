@@ -119,10 +119,10 @@ curl -fsS -o /dev/null "https://hub.docker.com/v2/repositories/library/composer/
     { echo "no composer:$composer image yet"; composer=$image; }
 replace lib/sdk/php.sh '^IMAGE=' "$image" "$composer"
 replace lib/sdk/php/composer.json 'aws/aws-sdk-php' "$(jq -r '.require["aws/aws-sdk-php"]' lib/sdk/php/composer.json)" \
-    "$(curl -fsS https://repo.packagist.org/p2/aws/aws-sdk-php.json | jq -r '.packages["aws/aws-sdk-php"][0].version')"
+    "$(curl -fsS https://repo.packagist.org/p2/aws/aws-sdk-php.json | jq -r '[.packages["aws/aws-sdk-php"][].version | select(test("^[0-9.]+$"))][0]')"
 docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e COMPOSER_HOME=/tmp/composer -v "$PWD/lib/sdk/php:/app" \
     "composer:$(sed -n 's/^IMAGE=composer://p' lib/sdk/php.sh)" \
-    composer update --working-dir /app --no-install --no-interaction --no-progress --quiet
+    composer update --working-dir /app --no-install --no-interaction --no-progress
 
 echo "==> Rust"
 for crate in $(yq -p toml -o json '.dependencies | keys' lib/sdk/rust/Cargo.toml | jq -r '.[]'); do
