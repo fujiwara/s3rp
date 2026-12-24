@@ -1,5 +1,23 @@
 # Changelog
 
+## [v0.1.3](https://github.com/fujiwara/s3rp/compare/v0.1.2...v0.1.3) - 2026-12-24
+
+- Test that an unsigned copy source on a presigned PUT is refused by @fujiwara in https://github.com/fujiwara/s3rp/pull/313
+- Open an issue for each advisory of another S3 implementation by @fujiwara in https://github.com/fujiwara/s3rp/pull/315
+- Bump versity/versitygw from v1.11.0 to v1.12.0 by @dependabot[bot] in https://github.com/fujiwara/s3rp/pull/309
+- Read a copy source's query as a version id or nothing by @fujiwara in https://github.com/fujiwara/s3rp/pull/333
+- Answer 502 when a backend's 2xx response cannot be read by @fujiwara in https://github.com/fujiwara/s3rp/pull/335
+- Test the gateway against backend failures injected by s3fault by @fujiwara in https://github.com/fujiwara/s3rp/pull/336
+- Send a write that streams the client's body to the backend once by @fujiwara in https://github.com/fujiwara/s3rp/pull/337
+- Bump the PHP SDK to its latest stable release only by @fujiwara in https://github.com/fujiwara/s3rp/pull/340
+- Name each pin in the output of clients/bump.sh by @fujiwara in https://github.com/fujiwara/s3rp/pull/342
+- Bump aws-sdk-go-v2 and smithy-go to the latest releases by @fujiwara in https://github.com/fujiwara/s3rp/pull/343
+- Bump the client run's pins by @github-actions[bot] in https://github.com/fujiwara/s3rp/pull/334
+- Bump golang.org/x/sys from 0.50.0 to 0.51.0 by @dependabot[bot] in https://github.com/fujiwara/s3rp/pull/312
+- Bump jdx/mise-action from 5.5.0 to 5.6.1 by @dependabot[bot] in https://github.com/fujiwara/s3rp/pull/338
+- Bump otel/weaver from v0.28.0 to v0.29.0 in /s3gw/semconv by @dependabot[bot] in https://github.com/fujiwara/s3rp/pull/308
+- Bump the opentelemetry group across 1 directory with 9 updates by @dependabot[bot] in https://github.com/fujiwara/s3rp/pull/339
+
 ## [v0.1.2](https://github.com/fujiwara/s3rp/compare/v0.1.1...v0.1.2) - 2026-12-11
 
 - Describe the binary as an example, not the repository as a PoC by @fujiwara in https://github.com/fujiwara/s3rp/pull/292
