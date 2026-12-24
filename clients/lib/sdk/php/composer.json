@@ -1,5 +1,5 @@
 {
     "require": {
-        "aws/aws-sdk-php": "3.413.0"
+        "aws/aws-sdk-php": "3.415.6"
     }
 }
