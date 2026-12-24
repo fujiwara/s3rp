@@ -13,12 +13,13 @@ mise --cd .. install --quiet
 mise install --quiet
 eval "$(mise env --shell bash)"
 
-# replace OLD with NEW on the lines of FILE matching the regexp LINE
-replace() { # FILE LINE OLD NEW
+# replace OLD with NEW on the lines of FILE matching the regexp LINE, and
+# report it under NAME (the file's own name without one)
+replace() { # FILE LINE OLD NEW [NAME]
     [ "$3" = "$4" ] && return
     LINE=$2 OLD=$3 NEW=$4 perl -pi -e 's/\Q$ENV{OLD}\E/$ENV{NEW}/ if /$ENV{LINE}/' "$1"
     grep -E -- "$2" "$1" | grep -qF -- "$4" || { echo "$1: could not replace $3 with $4" >&2; exit 1; }
-    echo "  $(basename "$1"): $3 -> $4"
+    echo "  ${5:-$(basename "$1")}: $3 -> $4"
 }
 
 # the later of two versions
@@ -44,17 +45,17 @@ for tool in $(yq -p toml -o json '.tools | keys' mise.toml | jq -r '.[]'); do
     esac
     [ -n "$latest" ] || { echo "no release found for $tool" >&2; exit 1; }
     # never back to a release older than the pin
-    replace mise.toml "^\"?$(sed 's/[.+]/\\&/g' <<<"$tool")\"? = " "$current" "$(newer "$current" "$latest")"
+    replace mise.toml "^\"?$(sed 's/[.+]/\\&/g' <<<"$tool")\"? = " "$current" "$(newer "$current" "$latest")" "$tool"
 done
 mise install --quiet
 eval "$(mise env --shell bash)"
 
 java_line=$(yq -p toml -o json '.tools.java' mise.toml | jq -r . | sed -E 's/^temurin-([0-9]+).*/\1/')
-replace lib/sdk/java/Client.java '^//JAVA ' "$(sed -n 's|^//JAVA ||p' lib/sdk/java/Client.java)" "$java_line"
+replace lib/sdk/java/Client.java '^//JAVA ' "$(sed -n 's|^//JAVA ||p' lib/sdk/java/Client.java)" "$java_line" "Client.java //JAVA"
 
 python_line=$(mise ls-remote python 2>/dev/null | grep -E '^3\.[0-9]+\.[0-9]+$' | tail -n 1 | cut -d. -f1,2)
 for f in lib/sdk/python.py lib/obstore_client.py lib/opendal_client.py; do
-    replace "$f" '^# requires-python' "$(sed -n 's/^# requires-python = "==\(.*\)\.\*"/\1/p' "$f")" "$python_line"
+    replace "$f" '^# requires-python' "$(sed -n 's/^# requires-python = "==\(.*\)\.\*"/\1/p' "$f")" "$python_line" "$(basename "$f") requires-python"
 done
 
 echo "==> Python"
@@ -94,17 +95,17 @@ maven() { curl -fsS "https://repo1.maven.org/maven2/$1/maven-metadata.xml" | yq 
 sdk_java=$(maven software/amazon/awssdk/s3)
 for artifact in s3 s3-transfer-manager; do
     replace lib/sdk/java/Client.java "^//DEPS software.amazon.awssdk:$artifact:" \
-        "$(sed -n "s|^//DEPS software.amazon.awssdk:$artifact:||p" lib/sdk/java/Client.java)" "$sdk_java"
+        "$(sed -n "s|^//DEPS software.amazon.awssdk:$artifact:||p" lib/sdk/java/Client.java)" "$sdk_java" "software.amazon.awssdk:$artifact"
 done
 
 echo "==> .NET"
 nuget=$(curl -fsS https://api.nuget.org/v3-flatcontainer/awssdk.s3/index.json | jq -r '[.versions[] | select(test("-") | not)] | last')
-replace lib/sdk/dotnet/client.cs '^#:package AWSSDK.S3@' "$(sed -n 's/^#:package AWSSDK.S3@//p' lib/sdk/dotnet/client.cs)" "$nuget"
+replace lib/sdk/dotnet/client.cs '^#:package AWSSDK.S3@' "$(sed -n 's/^#:package AWSSDK.S3@//p' lib/sdk/dotnet/client.cs)" "$nuget" AWSSDK.S3
 
 echo "==> Ruby"
 bump_gem() { # GEM VERSION
     current=$(sed -n "s/^  gem \"$1\", \"\(.*\)\"/\1/p" lib/sdk/ruby.rb)
-    replace lib/sdk/ruby.rb "^  gem \"$1\"" "$current" "$(newer "$current" "$2")"
+    replace lib/sdk/ruby.rb "^  gem \"$1\"" "$current" "$(newer "$current" "$2")" "$1"
 }
 bump_gem aws-sdk-s3 "$(curl -fsS https://rubygems.org/api/v1/versions/aws-sdk-s3/latest.json | jq -r .version)"
 bump_gem rexml "$(curl -fsS https://rubygems.org/api/v1/versions/rexml.json |
@@ -117,9 +118,9 @@ image=$(sed -n 's/^IMAGE=composer://p' lib/sdk/php.sh)
 composer=$(newer "$image" "$(mise latest github:composer/composer 2>/dev/null)")
 curl -fsS -o /dev/null "https://hub.docker.com/v2/repositories/library/composer/tags/$composer" ||
     { echo "no composer:$composer image yet"; composer=$image; }
-replace lib/sdk/php.sh '^IMAGE=' "$image" "$composer"
+replace lib/sdk/php.sh '^IMAGE=' "$image" "$composer" composer
 replace lib/sdk/php/composer.json 'aws/aws-sdk-php' "$(jq -r '.require["aws/aws-sdk-php"]' lib/sdk/php/composer.json)" \
-    "$(curl -fsS https://repo.packagist.org/p2/aws/aws-sdk-php.json | jq -r '[.packages["aws/aws-sdk-php"][].version | select(test("^[0-9.]+$"))][0]')"
+    "$(curl -fsS https://repo.packagist.org/p2/aws/aws-sdk-php.json | jq -r '[.packages["aws/aws-sdk-php"][].version | select(test("^[0-9.]+$"))][0]')" aws/aws-sdk-php
 docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e COMPOSER_HOME=/tmp/composer -v "$PWD/lib/sdk/php:/app" \
     "composer:$(sed -n 's/^IMAGE=composer://p' lib/sdk/php.sh)" \
     composer update --working-dir /app --no-install --no-interaction --no-progress
@@ -132,7 +133,7 @@ for crate in $(yq -p toml -o json '.dependencies | keys' lib/sdk/rust/Cargo.toml
     *) latest=$(curl -fsS -A s3rp-clients-bump "https://crates.io/api/v1/crates/$crate/versions" |
         jq -r '.versions[] | select(.yanked | not) | select(.num | test("^[0-9.]+$")) | "\(.created_at) \(.num)"' | settled) ;;
     esac
-    replace lib/sdk/rust/Cargo.toml "^$crate = " "$current" "=$(newer "${current#=}" "$latest")"
+    replace lib/sdk/rust/Cargo.toml "^$crate = " "$current" "=$(newer "${current#=}" "$latest")" "$crate"
 done
 cargo update --quiet --manifest-path lib/sdk/rust/Cargo.toml
 
@@ -148,7 +149,7 @@ new_version=$(sed -E 's/^duck_([0-9]+\.[0-9]+\.[0-9]+)\..*/\1/' <<<"$new_file")
 released=$(date -u -d "$(curl -fsSI "https://s3.amazonaws.com/repo.deb.cyberduck.io/pool/stable/d/du/$new_file" |
     tr -d '\r' | sed -n 's/^[Ll]ast-[Mm]odified: //p')" +%Y-%m-%dT%H:%M:%S)
 if [ "$old_file" != "$new_file" ] && [[ $released < $cutoff ]]; then
-    replace defs/duck.yml '^ +[0-9a-f]{64} ' "$(grep -oE '^ +[0-9a-f]{64} ' defs/duck.yml | tr -d ' ')" "$(sed -n 's/^SHA256: //p' <<<"$stanza")"
+    replace defs/duck.yml '^ +[0-9a-f]{64} ' "$(grep -oE '^ +[0-9a-f]{64} ' defs/duck.yml | tr -d ' ')" "$(sed -n 's/^SHA256: //p' <<<"$stanza")" "duck sha256"
     replace defs/duck.yml 'duck_' "$old_file" "$new_file"
     replace defs/duck.yml 'duck_' "duck_$old_version.deb" "duck_$new_version.deb"
 fi
@@ -161,7 +162,7 @@ released=$(jq -r '.release.date | sub(" "; "T")' <<<"$best")
 if [ "$old_version" != "$new_version" ] && [[ $released < $cutoff ]]; then
     # SourceForge publishes no SHA-256: this pins what it serves today
     sum=$(curl -fsSL "https://sourceforge.net/projects/winscp/files/WinSCP/$new_version/WinSCP-$new_version-Portable.zip/download" | sha256sum | cut -d' ' -f1)
-    replace defs/winscp.yml '^ +[0-9a-f]{64} ' "$(grep -oE '^ +[0-9a-f]{64} ' defs/winscp.yml | tr -d ' ')" "$sum"
+    replace defs/winscp.yml '^ +[0-9a-f]{64} ' "$(grep -oE '^ +[0-9a-f]{64} ' defs/winscp.yml | tr -d ' ')" "$sum" "winscp sha256"
     replace defs/winscp.yml 'WinSCP' "$old_version" "$new_version"
     replace defs/winscp.yml 'WinSCP' "$old_version" "$new_version"
 fi
