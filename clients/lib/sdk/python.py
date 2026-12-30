@@ -1,6 +1,6 @@
 # /// script
 # requires-python = "==3.15.*"
-# dependencies = ["boto3==1.45.8"]
+# dependencies = ["boto3==1.45.10"]
 # ///
 """The verbs of defs/sdk-python.yml, on boto3."""
 import os
