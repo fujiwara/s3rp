@@ -6,8 +6,8 @@ import (
 	"github.com/fujiwara/s3rp/internal/tlatable"
 )
 
-// The transition tables are written out as TLA+ modules, which the
-// specifications in tla/ read: what is model-checked there is these tables,
+// The transition tables are written out as modules the specifications read
+// — TLA+ in tla/, Quint in quint/: what is model-checked there is these tables,
 // not a description of them.
 
 func TestBreakerTable(t *testing.T) {
@@ -21,7 +21,7 @@ func TestBreakerTable(t *testing.T) {
 			})
 		}
 	}
-	tlatable.Check(t, "Breaker", "./s3gw -run TestBreakerTable", steps)
+	tlatable.CheckQuint(t, "Breaker", "./s3gw -run TestBreakerTable", steps)
 }
 
 func TestPayloadTable(t *testing.T) {

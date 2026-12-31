@@ -31,6 +31,28 @@ func TestModule(t *testing.T) {
 	}
 }
 
+func TestQuintModule(t *testing.T) {
+	got, err := tlatable.QuintModule("Door", "./door -run TestDoorTable", []tlatable.Step{
+		{tlatable.F("from", "open"), tlatable.F("event", "push"), tlatable.F("to", "shut"), tlatable.F("locks", false), tlatable.F("n", 1)},
+		{tlatable.F("from", "shut"), tlatable.F("event", "turn"), tlatable.F("to", "shut"), tlatable.F("locks", true), tlatable.F("n", 2)},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := `// Code generated from the Go transition table. DO NOT EDIT.
+// Regenerate: S3RP_TLA_UPDATE=1 go test ./door -run TestDoorTable
+module DoorTable {
+  pure val DoorSteps = Set(
+    { from: "open", event: "push", to: "shut", locks: false, n: 1 },
+    { from: "shut", event: "turn", to: "shut", locks: true, n: 2 },
+  )
+}
+`
+	if string(got) != want {
+		t.Errorf("expect:\n%s\ngot:\n%s", want, got)
+	}
+}
+
 func TestModuleRejects(t *testing.T) {
 	for name, steps := range map[string][]tlatable.Step{
 		"no steps":              nil,
@@ -43,6 +65,9 @@ func TestModuleRejects(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			if out, err := tlatable.Module("X", "./x", steps); err == nil {
 				t.Errorf("expect an error, got:\n%s", out)
+			}
+			if out, err := tlatable.QuintModule("X", "./x", steps); err == nil {
+				t.Errorf("expect an error from QuintModule, got:\n%s", out)
 			}
 		})
 	}

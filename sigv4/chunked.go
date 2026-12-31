@@ -113,7 +113,7 @@ func (e chunkEvent) String() string {
 
 // chunkTransitions is the decoder's phases and what moves it between them;
 // a zero entry is an event that cannot happen in that phase. It is held to
-// tla/ChunkedReader.tla, which is checked for what the decoder promises: a
+// quint/ChunkedReader.qnt, which is checked for what the decoder promises: a
 // consumer holding the declared length holds only verified chunks, the
 // terminal one included (TestChunkTable).
 var chunkTransitions = [numChunkPhases][numChunkEvents]chunkPhase{

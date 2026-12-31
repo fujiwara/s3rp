@@ -1,15 +1,15 @@
 # The state machines, model-checked.
 #
-# The specifications in tla/ read the transition tables of the Go code,
-# written out as TLA+ modules: the tests hold those modules to the tables,
-# and TLC then checks every property against them.
+# The specifications in tla/ (TLA+) and quint/ (Quint) read the transition
+# tables of the Go code, written out as modules: the tests hold those modules
+# to the tables, and TLC and goint then check every property against them.
 name: tla
 on:
   push:
     branches: [main]
-    paths: ['tla/**', 's3gw/**', 'sigv4/**', 'internal/tlatable/**', '.github/workflows/tla.yml']
+    paths: ['tla/**', 'quint/**', 's3gw/**', 'sigv4/**', 'internal/tlatable/**', '.github/workflows/tla.yml']
   pull_request:
-    paths: ['tla/**', 's3gw/**', 'sigv4/**', 'internal/tlatable/**', '.github/workflows/tla.yml']
+    paths: ['tla/**', 'quint/**', 's3gw/**', 'sigv4/**', 'internal/tlatable/**', '.github/workflows/tla.yml']
 
 permissions:
   contents: read
@@ -39,3 +39,13 @@ jobs:
       - name: Model-check
         working-directory: tla
         run: ./check.sh
+
+      # goint, pinned in quint/mise.toml
+      - name: Set up mise for the Quint specifications
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        with:
+          working_directory: quint
+
+      - name: Model-check the Quint specifications
+        working-directory: quint
+        run: goint check

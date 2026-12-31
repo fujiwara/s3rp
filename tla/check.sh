@@ -2,7 +2,7 @@
 # Model-checks every specification in this directory with TLC.
 #
 #   tla/check.sh            every configuration
-#   tla/check.sh Breaker    those of one module
+#   tla/check.sh Flusher    those of one module
 #
 # <Module>.cfg must hold. <Module>.fails.cfg is a configuration of something
 # known to be wrong, which TLC must find violated: it shows the property

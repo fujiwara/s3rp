@@ -201,7 +201,7 @@ type breakerStep struct {
 }
 
 // breakerTransitions is the breaker: every state, every event. It is held
-// to tla/Breaker.tla, which is checked for what the breaker promises —
+// to quint/Breaker.qnt, which is checked for what the breaker promises —
 // nothing admitted inside a cooldown but the one probe, and no state it
 // cannot leave (TestBreakerTable).
 var breakerTransitions = [numBreakerStates][numBreakerEvents]breakerStep{

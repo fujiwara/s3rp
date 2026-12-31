@@ -1,0 +1,6 @@
+# goint, the model checker of the specifications here, built from a commit
+# of its main branch: the mutants in the specifications are comments, which
+# no release reads yet. Move to the release (0.4.0) when it is out.
+# Dependabot does not read this file: bump the version by hand.
+[tools]
+"go:github.com/ymmt2005/goint/cmd/goint" = "69d57d40f83e6a5c445c074494e6fe89592940db"

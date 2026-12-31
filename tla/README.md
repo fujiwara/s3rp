@@ -4,8 +4,10 @@ The parts of s3rp that are state machines, written in [TLA+](https://lamport.azu
 
 ```console
 $ tla/check.sh            # every configuration
-$ tla/check.sh Breaker    # those of one module
+$ tla/check.sh Flusher    # those of one module
 ```
+
+Three more — the circuit breaker, the aws-chunked decoder and the browser upload under its policy's minimum — are written in Quint and checked by goint, as a trial: [`quint/`](../quint).
 
 `check.sh` fetches the pinned TLC release once and holds it to its checksum; it needs Java 11 or later (`mise.toml`). The `tla` workflow runs it on every change to this directory or to the code the specifications are of.
 
@@ -13,11 +15,8 @@ $ tla/check.sh Breaker    # those of one module
 
 | Specification | Of | Guarantees (each a checked property) |
 |---|---|---|
-| [`Breaker.tla`](Breaker.tla) | The circuit breaker, `s3gw/breaker.go` | N failures in a row open it (`OpensAfterN`); while not closed it admits one probe per cooldown and nothing else (`OneProbePerCooldown`); it cannot wedge — a probe always comes, whatever became of the last (`ProbeComes`); a failed probe opens it again (`FailedProbeReopens`); a backend that stays up is let back in (`Recovers`) |
-| [`ChunkedReader.tla`](ChunkedReader.tla) | The aws-chunked decoder, `sigv4/chunked.go`, against a stream an attacker writes | A consumer holding the declared length holds only verified chunks, verified to the terminal chunk and the trailers (`FullIsVerified`, `DoneIsAuthentic`); nothing of a chunk whose signature does not verify outlives the refusal (`NothingForged`); a truncated stream is never a complete shorter one; a refusal is final |
 | [`PayloadVerifier.tla`](PayloadVerifier.tla) | The check of a body against the signed `x-amz-content-sha256`, `s3gw/proxy.go` | The bytes that complete a body are handed out only when all of it is what was signed (`FullIsSigned`); a body cut short or altered never ends cleanly (`EndIsVerified`); a refusal is final |
 | [`RequestLifecycle.tla`](RequestLifecycle.tla) | One request through `s3gw/handler.go`: the order of its checks, the record for the observer, and how it ends | The record names an identity only when the signature proved it and an `Op` only when the policies passed; hooks see only what the policies passed and a backend only what the hooks admitted; at most one error document, never appended to a response that began; the observer is called once for everything but a hook's silent abort; a panic never leaves a response that reads as complete |
-| [`PostUpload.tla`](PostUpload.tla) | A browser upload under its policy's minimum length, `s3gw/postobject.go` | An object the policy did not permit is never at the key, and a refused upload changes nothing |
 | [`SignerCache.tla`](SignerCache.tla) | One slot of the signing key cache, `sigv4/signer.go`, under concurrent requests | A request is handed the key of the credential it asked for or none — not that of another access key sharing the slot, nor of a secret since rotated |
 | [`ClientCache.tla`](ClientCache.tla) | The backend client cache, `s3gw/gateway.go`, under concurrent misses and eviction | A request goes on with the client that is in the cache, and a cached client is never replaced by one built beside it: one connection pool and one breaker per backend |
 | [`BlobStore.tla`](BlobStore.tla) | The directory of a `localbackend` made by `Open` — blob files, `meta.json`, the books in memory — with writes, deletes, downloads and flushes in every order, failed writes of `meta.json`, and the process stopping at every step | Whenever the process stops, every blob `meta.json` names is there (`DiskSound`); the state in memory refers only to blobs that are there; no file is removed under a response reading it; a blob taken for garbage is never referred to again |
@@ -29,21 +28,21 @@ The constants each model is checked with are in its `.cfg`. They are small — t
 
 ## How the models are held to the code
 
-A model that is only a description can drift from what it describes. The state machines are therefore **transition tables in the Go code** — `breakerTransitions`, `chunkTransitions`, `payloadTransitions`, `reportTransitions`, `blobTransitions`, `uploadTransitions`, `versioningTransitions` — and the code does what its table says and nothing else. A test in each package writes the table out as a TLA+ module (`BreakerTable.tla`, ...), and the specification `EXTENDS` it: what TLC checks is the table the code runs on.
+A model that is only a description can drift from what it describes. The state machines are therefore **transition tables in the Go code** — `breakerTransitions`, `chunkTransitions`, `payloadTransitions`, `reportTransitions`, `blobTransitions`, `uploadTransitions`, `versioningTransitions` — and the code does what its table says and nothing else. A test in each package writes the table out as a TLA+ module (`PayloadTable.tla`, ...; a Quint module in `quint/` for the breaker and the decoder), and the specification `EXTENDS` it: what TLC checks is the table the code runs on.
 
 ```console
 $ S3RP_TLA_UPDATE=1 go test ./s3gw ./sigv4 ./s3gw/localbackend -run 'Table$'
 $ tla/check.sh
 ```
 
-Without `S3RP_TLA_UPDATE` the same tests fail when a `*Table.tla` in the tree is not what the Go table renders to, so a table cannot change without the module changing, and the workflow then checks the properties against it.
+Without `S3RP_TLA_UPDATE` the same tests fail when a table module in the tree is not what the Go table renders to, so a table cannot change without the module changing, and the workflow then checks the properties against it.
 
-What a table does not hold is written by hand in the specification, next to the name of the Go function it transcribes: which event a call is (how `Allow` reads the clock, how `Read` classifies what arrived), the counters, and the steps of concurrent requests. `RequestLifecycle.tla` has the order of the checks from `handleRequest` and `dispatch`, which is Go's control flow and has no table. `SignerCache.tla`, `ClientCache.tla`, `Flusher.tla` and `PostUpload.tla` have no table at all. That part is held to the code by reading, as a comment is — the tests of the same behavior (`TestOperationsEnforceIsolation` for the order of the checks, the fuzz targets for the decoder) are what check it mechanically.
+What a table does not hold is written by hand in the specification, next to the name of the Go function it transcribes: which event a call is (how `Allow` reads the clock, how `Read` classifies what arrived), the counters, and the steps of concurrent requests. `RequestLifecycle.tla` has the order of the checks from `handleRequest` and `dispatch`, which is Go's control flow and has no table. `SignerCache.tla`, `ClientCache.tla` and `Flusher.tla` have no table at all, nor has `PostUpload.qnt`. That part is held to the code by reading, as a comment is — the tests of the same behavior (`TestOperationsEnforceIsolation` for the order of the checks, the fuzz targets for the decoder) are what check it mechanically.
 
-`<Module>.fails.cfg` is a configuration of something known to be wrong, which TLC must find violated; `check.sh` fails when it does not. Each is a defect these models found, kept as the evidence that the property beside it can be broken:
+`<Module>.fails.cfg` is a configuration of something known to be wrong, which TLC must find violated; `check.sh` fails when it does not. No model here has one now: the two defects these models found are kept in `quint/`, as variants that must break the property beside them:
 
-- `ChunkedReader.fails.cfg` — the decoder handing out the bytes that arrived together with a read error. They can be a chunk's last: a consumer that has the declared length by them (`io.ReadFull`) never looks at the error and holds a chunk nobody verified. A failed `Read` now hands out nothing (`TestChunkedReaderReadErrorDeliversNothing`).
-- `PostUpload.fails.cfg` — an undersized upload stored and then deleted. The object was there in between, stayed when the delete failed, and the delete took whatever another request had written to the key by then. The body now fails where it ends, so the backend's write fails with it.
+- `ChunkedReaderDeliveringWithError` — the decoder handing out the bytes that arrived together with a read error. They can be a chunk's last: a consumer that has the declared length by them (`io.ReadFull`) never looks at the error and holds a chunk nobody verified. A failed `Read` now hands out nothing (`TestChunkedReaderReadErrorDeliversNothing`).
+- `PostUploadCompensating` — an undersized upload stored and then deleted. The object was there in between, stayed when the delete failed, and the delete took whatever another request had written to the key by then. The body now fails where it ends, so the backend's write fails with it.
 
 ## What is not modeled
 
@@ -59,4 +58,4 @@ Two things the models show and the code leaves as they are:
 
 ## Changing a state machine
 
-Change the Go table, regenerate its module, and run `tla/check.sh`. A property that fails prints the shortest behavior that breaks it. When the change is to what a specification writes by hand — a new step of a write, another check in the request path — change the specification in the same commit. A new guarantee is a new property; do not weaken one to make a change pass.
+Change the Go table, regenerate its module, and run `tla/check.sh` (`goint check` in `quint/` for a model there). A property that fails prints the shortest behavior that breaks it. When the change is to what a specification writes by hand — a new step of a write, another check in the request path — change the specification in the same commit. A new guarantee is a new property; do not weaken one to make a change pass.

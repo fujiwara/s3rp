@@ -6,8 +6,8 @@ import (
 	"github.com/fujiwara/s3rp/internal/tlatable"
 )
 
-// TestChunkTable writes the decoder's transition table out as the TLA+
-// module tla/ChunkedReader.tla reads: what is model-checked there is this
+// TestChunkTable writes the decoder's transition table out as the Quint
+// module quint/ChunkedReader.qnt reads: what is model-checked there is this
 // table, not a description of it.
 func TestChunkTable(t *testing.T) {
 	var steps []tlatable.Step
@@ -20,5 +20,5 @@ func TestChunkTable(t *testing.T) {
 			}
 		}
 	}
-	tlatable.Check(t, "Chunk", "./sigv4 -run TestChunkTable", steps)
+	tlatable.CheckQuint(t, "Chunk", "./sigv4 -run TestChunkTable", steps)
 }

@@ -1,0 +1,15 @@
+# What goint checks. A model must hold. A variant is a design known to be
+# wrong, which must break what it names. The mutants, one deliberate mistake
+# each, are comments in the specifications.
+models:
+  - module: Breaker
+    temporal: [SuccessCloses, OnlySuccessCloses, StaleFailureIsNoNews, FailedProbeReopens, Recovers]
+
+  - module: ChunkedReader
+  - module: ChunkedReaderDeliveringWithError
+    breaks: FullIsVerified
+
+  - module: PostUpload
+    temporal: RefusedChangesNothing
+  - module: PostUploadCompensating
+    breaks: [NothingSmallStored, RefusedChangesNothing]
