@@ -13,3 +13,6 @@ models:
     temporal: RefusedChangesNothing
   - module: PostUploadCompensating
     breaks: [NothingSmallStored, RefusedChangesNothing]
+  - module: SignerCache
+  - module: ClientCache
+    temporal: [OneClientPerBackend, CachedIsNotReplaced]

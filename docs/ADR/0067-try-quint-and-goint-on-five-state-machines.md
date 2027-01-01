@@ -1,4 +1,4 @@
-# 0067. Try Quint and goint on three of the state machines
+# 0067. Try Quint and goint on five of the state machines
 
 - Status: Accepted
 - Date: 2026-12-31
@@ -26,15 +26,17 @@ notes list "long use beside TLC" as open. A model checker that answers
 
 ## Decision
 
-Three machines move to Quint in `quint/`, checked by goint in the `tla`
-workflow, and the other eight stay in TLA+ with TLC:
+Five machines move to Quint in `quint/`, checked by goint in the `tla`
+workflow, and the other six stay in TLA+ with TLC:
 
 - the circuit breaker — the one with fairness and liveness;
 - the aws-chunked decoder and the POST upload — the two with a
-  `.fails.cfg`, which become variant modules.
+  `.fails.cfg`, which become variant modules;
+- the signing key cache and the backend client cache — the two of
+  concurrent requests that have no table.
 
 Their transition tables are written out as Quint modules by the same tests
-(`tlatable.CheckQuint`). Every property of the three has something that
+(`tlatable.CheckQuint`). Every property of the five has something that
 breaks it: a variant module in `quint/goint.yaml`, or a mutant, which is a
 comment above the line of the specification it changes.
 
@@ -50,6 +52,15 @@ writes by hand after the code — which event a call is, the clock, the
 failure count — was held to it by nothing. Seven mistakes put into
 `breaker.go` one at a time, four of them outside the table, each failed the
 test.
+
+The two caches have no table, so their models were held to the code by
+reading alone. They are run the same way, and their steps are those of
+concurrent requests: a request of the model is a goroutine in the real
+function (`signerCache.get`, `Gateway.backendClient`), held in the one
+call it makes outside the locks — the derivation, the building of a client
+— until the run lets it go on. The steps between a request's look at the
+cache and its write to it therefore happen in the code in each order the
+runs have. Seven mistakes put into the two functions each failed the tests.
 
 This is a trial. No other specification moves, and none is written in
 Quint, until a later record decides it: either the rest follow, or these
@@ -72,7 +83,7 @@ three go back.
 
 - The workflow installs two checkers for now, and a reader of the models
   reads two languages.
-- A new property of the three comes with something that breaks it. Writing
+- A new property of the five comes with something that breaks it. Writing
   the mutants showed `PostUploadCompensating` breaking
   `RefusedChangesNothing` as well as `NothingSmallStored` — the second half
   of that defect, which the `.fails.cfg` did not check.
@@ -82,4 +93,6 @@ three go back.
 - What decides the trial: goint's releases settling, its answers staying
   those of TLC where both can be asked, and whether its runs of a
   specification can drive the Go code of a machine that has no table — they
-  do drive the breaker's, which has one.
+  do, the breaker's and the two caches'. A machine whose concurrent steps
+  have no call to hold a goroutine in (the flusher, the blob store) is not
+  shown to be driven this way.

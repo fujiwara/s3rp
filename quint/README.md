@@ -1,6 +1,6 @@
 # State machines in Quint
 
-Three of the state machines that [`tla/`](../tla) describes are written here in [Quint](https://quint.sh) and checked by [goint](https://github.com/ymmt2005/goint), a model checker for Quint in one program, as a trial of both ([ADR 0067](../docs/ADR/0067-try-quint-and-goint-on-three-state-machines.md)). What a model is, how it is held to the Go code and when it changes are as [tla/README.md](../tla/README.md) says; this page has what differs.
+Five of the state machines that [`tla/`](../tla) describes are written here in [Quint](https://quint.sh) and checked by [goint](https://github.com/ymmt2005/goint), a model checker for Quint in one program, as a trial of both ([ADR 0067](../docs/ADR/0067-try-quint-and-goint-on-five-state-machines.md)). What a model is, how it is held to the Go code and when it changes are as [tla/README.md](../tla/README.md) says; this page has what differs.
 
 ```console
 $ mise exec -- goint check    # in this directory
@@ -15,6 +15,8 @@ goint is pinned in `mise.toml`. The `tla` workflow runs it beside TLC.
 | [`Breaker.qnt`](Breaker.qnt) | The circuit breaker, `s3gw/breaker.go` | N failures in a row open it (`OpensAfterN`); while not closed it admits one probe per cooldown and nothing else (`OneProbePerCooldown`); it cannot wedge — a probe always comes, whatever became of the last (`ProbeComes`); a failed probe opens it again (`FailedProbeReopens`); a backend that stays up is let back in (`Recovers`) |
 | [`ChunkedReader.qnt`](ChunkedReader.qnt) | The aws-chunked decoder, `sigv4/chunked.go`, against a stream an attacker writes | A consumer holding the declared length holds only verified chunks, verified to the terminal chunk and the trailers (`FullIsVerified`, `DoneIsAuthentic`); nothing of a chunk whose signature does not verify outlives the refusal (`NothingForged`); a truncated stream is never a complete shorter one; a refusal is final |
 | [`PostUpload.qnt`](PostUpload.qnt) | A browser upload under its policy's minimum length, `s3gw/postobject.go` | An object the policy did not permit is never at the key, and a refused upload changes nothing |
+| [`SignerCache.qnt`](SignerCache.qnt) | One slot of the signing key cache, `sigv4/signer.go`, under concurrent requests | A request is handed the key of the credential it asked for or none — not that of another access key sharing the slot, nor of a secret since rotated |
+| [`ClientCache.qnt`](ClientCache.qnt) | The backend client cache, `s3gw/gateway.go`, under concurrent misses and eviction | A request goes on with the client that is in the cache, and a cached client is never replaced by one built beside it: one connection pool and one breaker per backend |
 
 `BreakerTable.qnt` and `ChunkTable.qnt` are the Go transition tables, written out by the tests that hold them to the code:
 
@@ -33,11 +35,17 @@ A property added to a model needs one of the two in the same commit, and a mutan
 
 ## The code is run through the model
 
-The table is the only part of a machine that the Go code and its model share; the rest of the model — which event a call is, the clock, the counters — is written by hand after the code. For the breaker a test closes that gap: `TestBreakerFollowsSpec` (`s3gw/breaker_spec_internal_test.go`) takes the runs goint chooses from `Breaker.qnt` (its package `mbt`: every pair of facts about a state with every action, and a step that notices each mutant), makes each step happen in a `ConsecutiveFailures`, and requires `Allow`'s answer and the breaker's state, failure count and cooldown to be the model's after every step. It reads the specification in an ordinary `go test`, so there is no file to regenerate.
+The table is the only part of a machine that the Go code and its model share; the rest of the model — which event a call is, the clock, the counters, the steps of concurrent requests — is written by hand after the code, and two of the models have no table. Tests close that gap for three of them. Each takes the runs goint chooses from the specification (its package `mbt`: every pair of facts about a state with every action, and a step that notices each mutant), makes each step happen in the code, and requires the code to be as the model after every step. They read the specification in an ordinary `go test`, so there is no file to regenerate.
 
-- The runs start from `historyInit`, since a test needs one state to start from and `init` chooses the backend's health, and `//goint:answer` above an action says what the code must return.
+| Test | Runs | Compares |
+|---|---|---|
+| `TestBreakerFollowsSpec`, `s3gw` | a `ConsecutiveFailures` with a clock of its own | `Allow`'s answer, the state, the failure count, the cooldown |
+| `TestSignerCacheFollowsSpec`, `sigv4` | `signerCache.get`, one goroutine for each request of the model | the slot's occupant and key, the key each finished request was handed |
+| `TestClientCacheFollowsSpec`, `s3gw` | `Gateway.backendClient`, one goroutine for each request of the model | the cached client, the client each finished request goes on with |
+
+- The runs start from `historyInit` where `init` chooses something, since a test needs one state to start from, and `//goint:answer` above an action says what the code must return.
 - A variable of the model is a field of the test's state struct; the test fails until the two agree.
-- The runs are one call after another: they say nothing of concurrent callers.
+- The breaker's runs are one call after another and say nothing of concurrent callers. The caches' runs are of concurrent requests: each goroutine is held in the one call its function makes outside the locks — the derivation, the building of a client — and the test lets it go on when the model's step comes, so the code takes the model's steps in the model's order. What a request holds between those steps (a derived key, a built client) is its own, so the test shows it only when the request ends.
 - The package is a test-only import, and its version in `go.mod` is kept that of `mise.toml`.
 
 ## What to know about the tools
