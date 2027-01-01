@@ -34,5 +34,5 @@ A property added to a model needs one of the two in the same commit, and a mutan
 ## What to know about the tools
 
 - goint is young, and its results here were compared with TLC's when the specifications were moved: the same number of states for each model. The files are plain Quint, so `quint verify --backend=tlc` checks them as well, should goint be in doubt.
-- Mutants as comments are not in a goint release yet, so the pin is a commit of its main branch.
+- Mutants as comments need goint 0.4.0 or later.
 - A name of a Quint built-in (`size`, `to`) cannot be a name in a specification.

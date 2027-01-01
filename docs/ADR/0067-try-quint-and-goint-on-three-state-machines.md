@@ -67,9 +67,8 @@ three go back.
   the mutants showed `PostUploadCompensating` breaking
   `RefusedChangesNothing` as well as `NothingSmallStored` — the second half
   of that defect, which the `.fails.cfg` did not check.
-- goint is pinned in `quint/mise.toml` and bumped by hand. The pin is a
-  commit of its main branch, built with Go, because mutants as comments are
-  in no release yet; it moves to the release when there is one.
+- goint is pinned in `quint/mise.toml` and bumped by hand, at 0.4.0, the
+  first release with mutants as comments.
 - What decides the trial: goint's releases settling, its answers staying
   those of TLC where both can be asked, and whether its runs of a
   specification can drive the Go code of a machine that has no table.
