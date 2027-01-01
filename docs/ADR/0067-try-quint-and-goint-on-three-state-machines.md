@@ -42,6 +42,15 @@ Each was moved only when goint found the number of states TLC had found for
 it, and each file typechecks with Quint itself, so `quint verify
 --backend=tlc` remains a way to check them without goint.
 
+The breaker's code is also run through its model: a test takes the runs
+goint chooses from `Breaker.qnt` (its package `mbt`) and requires a
+`ConsecutiveFailures` to answer and stand as the model does after every
+step. Only the table was shared by code and model before; what the model
+writes by hand after the code — which event a call is, the clock, the
+failure count — was held to it by nothing. Seven mistakes put into
+`breaker.go` one at a time, four of them outside the table, each failed the
+test.
+
 This is a trial. No other specification moves, and none is written in
 Quint, until a later record decides it: either the rest follow, or these
 three go back.
@@ -68,7 +77,9 @@ three go back.
   `RefusedChangesNothing` as well as `NothingSmallStored` — the second half
   of that defect, which the `.fails.cfg` did not check.
 - goint is pinned in `quint/mise.toml` and bumped by hand, at 0.4.0, the
-  first release with mutants as comments.
+  first release with mutants as comments. It is also a dependency of the
+  module, imported by a test only, and the two versions are kept the same.
 - What decides the trial: goint's releases settling, its answers staying
   those of TLC where both can be asked, and whether its runs of a
-  specification can drive the Go code of a machine that has no table.
+  specification can drive the Go code of a machine that has no table — they
+  do drive the breaker's, which has one.

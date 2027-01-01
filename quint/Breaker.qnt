@@ -115,6 +115,7 @@ module Breaker {
     val e = if (state != "closed" and age >= Cooldown) "allow-due" else "allow-early"
     val t = Step(state, e)
     val gated = t.admit and state != "closed"
+    //goint:answer t.admit
     all {
       t.admit implies inflight < MaxInflight,
       Take(e),
@@ -165,6 +166,14 @@ module Breaker {
   }
 
   action step = any { Allow, Report, Abandon, Tick, Flip }
+
+  // What a test of the code runs (TestBreakerFollowsSpec): the same steps,
+  // from the one start a test can set up.
+  action historyInit = all {
+    state' = "closed", failures' = 0, age' = Cooldown, inflight' = 0, healthy' = true,
+    sinceOpened' = Cooldown, sinceGated' = Cooldown, early' = false, streak' = 0, last' = "none",
+  }
+  action historyStep = step
 
   val vars = (state, failures, age, inflight, healthy, sinceOpened, sinceGated, early, streak, last)
 
