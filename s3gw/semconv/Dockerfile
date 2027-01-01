@@ -1,3 +1,3 @@
 # Not built: this line pins the weaver `make semconv` runs, in a file
 # dependabot updates.
-FROM otel/weaver:v0.28.0@sha256:5857bb81d8cc7ed608cdcae37c4b459eb020f21dd4acade35f7933cd6762fbcc
+FROM otel/weaver:v0.29.0@sha256:b54cbea7eab65797a68523244dfe91b075dcdca5da08138725c4380450b1f9ee
