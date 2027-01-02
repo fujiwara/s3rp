@@ -128,6 +128,9 @@ func (g *Gateway) putObjectLegalHold(c *opCtx) error {
 	if err := readXMLBody(c, &req); err != nil {
 		return err
 	}
+	if s3e := checkLegalHoldStatus(req.Status); s3e != nil {
+		return s3e
+	}
 	in := &s3.PutObjectLegalHoldInput{
 		Bucket:    aws.String(rt.cfg.Backend.Bucket),
 		Key:       aws.String(key),

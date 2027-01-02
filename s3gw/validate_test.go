@@ -60,12 +60,26 @@ func TestRequestValuesValidated(t *testing.T) {
 			return err
 		}
 	}
+	putLegalHold := func(status types.ObjectLockLegalHoldStatus) func(*testing.T, *s3.Client) error {
+		return func(t *testing.T, c *s3.Client) error {
+			_, err := c.PutObjectLegalHold(t.Context(), &s3.PutObjectLegalHoldInput{
+				Bucket: aws.String("testbucket"), Key: aws.String("k"),
+				LegalHold: &types.ObjectLockLegalHold{Status: status},
+			})
+			return err
+		}
+	}
+	const malformedXML = "The XML you provided was not well-formed or did not validate against our published schema"
 	cases := []struct {
 		name    string
 		call    func(*testing.T, *s3.Client) error
 		code    string // "" = accepted
 		message string
 	}{
+		{name: "legal hold on", call: putLegalHold(types.ObjectLockLegalHoldStatusOn)},
+		{name: "legal hold off", call: putLegalHold(types.ObjectLockLegalHoldStatusOff)},
+		{name: "legal hold without a status", call: putLegalHold(""), code: "MalformedXML", message: malformedXML},
+		{name: "legal hold with another status", call: putLegalHold("on"), code: "MalformedXML", message: malformedXML},
 		{name: "ten inline tags", call: put(func(in *s3.PutObjectInput) { in.Tagging = inlineTags(10) })},
 		{name: "eleven inline tags", call: put(func(in *s3.PutObjectInput) { in.Tagging = inlineTags(11) }),
 			code: "BadRequest", message: "Object tags cannot be greater than 10"},
@@ -165,7 +179,7 @@ func TestRequestValuesValidated(t *testing.T) {
 			stub := &stubBackend{putOut: &s3.PutObjectOutput{}, copyOut: &s3.CopyObjectOutput{CopyObjectResult: &types.CopyObjectResult{}}}
 			client, _ := newTestProxy(t, stub)
 			err := tc.call(t, client)
-			reached := stub.putIn != nil || stub.putTagIn != nil || stub.getAttrIn != nil || stub.copyIn != nil || stub.completeMPUIn != nil
+			reached := stub.putIn != nil || stub.putTagIn != nil || stub.getAttrIn != nil || stub.copyIn != nil || stub.completeMPUIn != nil || stub.putLegalHoldIn != nil
 			if tc.code == "" {
 				if err != nil {
 					t.Fatalf("expect success, got %v", err)
