@@ -9,8 +9,8 @@ minimum_release_age = "7d"
 [tools]
 "aqua:k1LoW/runn" = "1.12.0"
 # the Python clients (s3cmd, and obstore/opendal through lib/*.py)
-"aqua:astral-sh/uv" = "0.13.17"
-bun = "1.4.5"
+"aqua:astral-sh/uv" = "0.14.0"
+bun = "1.5.0"
 # the runtimes of the AWS SDKs (lib/sdk); each SDK's own version is pinned
 # beside its script
 node = "26.15.1"
@@ -22,7 +22,7 @@ rust = "1.100.1"
 # from the release itself: 2.0 renamed its assets, which the aqua registry
 # does not follow yet
 "github:duckdb/duckdb" = { version = "2.0.1", asset_pattern = "duckdb-cli-linux-amd64.tar.gz" }
-"aqua:aws/aws-cli" = "2.44.2"
+"aqua:aws/aws-cli" = "2.44.7"
 "aqua:kopia/kopia" = "0.23.1"
 "aqua:awslabs/mountpoint-s3" = "1.26.0"
 "aqua:minio/mc" = "RELEASE.2025-08-13T08-35-41Z"

@@ -3,9 +3,9 @@
 # Windows and macOS applications run.
 name: duck
 setup: |
-  fetch https://s3.amazonaws.com/repo.deb.cyberduck.io/pool/stable/d/du/duck_9.6.0.46406_amd64.deb \
-      b76f3fefdd0756b08e7e3015f46273a73f5cf78bc9f0d83c7d0d6e7e90ea6ca6 "$TOOLS/duck_9.6.0.deb"
-  [ -x "$TOOLS/duck/opt/duck/bin/duck" ] || dpkg-deb -x "$TOOLS/duck_9.6.0.deb" "$TOOLS/duck"
+  fetch https://s3.amazonaws.com/repo.deb.cyberduck.io/pool/stable/d/du/duck_9.7.0.46636_amd64.deb \
+      e1d7e4510bc5329410f1def22f3cdbc99b603b140709ccd2f6f4c4d8401f21a7 "$TOOLS/duck_9.7.0.deb"
+  [ -x "$TOOLS/duck/opt/duck/bin/duck" ] || dpkg-deb -x "$TOOLS/duck_9.7.0.deb" "$TOOLS/duck"
   # a connection profile is what points duck at an endpoint that is not AWS
   mkdir -p "$STATE_DIR/.duck/profiles"
   cat > "$STATE_DIR/.duck/profiles/s3rp.cyberduckprofile" <<PROFILE
