@@ -1,5 +1,18 @@
 # Changelog
 
+## [v0.1.4](https://github.com/fujiwara/s3rp/compare/v0.1.3...v0.1.4) - 2027-01-02
+
+- Move the state machine specifications to Quint and goint by @fujiwara in https://github.com/fujiwara/s3rp/pull/363
+- Bump Songmu/tagpr from 1.22.0 to 1.22.1 by @dependabot[bot] in https://github.com/fujiwara/s3rp/pull/348
+- Bump rustfs/rustfs from 1.0.7 to 1.1.0 by @dependabot[bot] in https://github.com/fujiwara/s3rp/pull/346
+- Bump otel/weaver from v0.29.0 to v0.30.0 in /s3gw/semconv by @dependabot[bot] in https://github.com/fujiwara/s3rp/pull/345
+- Bump the aws-sdk-go-v2 group with 6 updates by @dependabot[bot] in https://github.com/fujiwara/s3rp/pull/365
+- Bump github.com/fujiwara/s3fault from 0.0.2 to 0.0.3 by @dependabot[bot] in https://github.com/fujiwara/s3rp/pull/344
+- Bump jdx/mise-action from 5.6.1 to 5.8.0 by @dependabot[bot] in https://github.com/fujiwara/s3rp/pull/364
+- Pin the upstream semconv registry to 1.46.0 by @fujiwara in https://github.com/fujiwara/s3rp/pull/367
+- Bump the client run's pins by @github-actions[bot] in https://github.com/fujiwara/s3rp/pull/362
+- Refuse a legal hold without a status by @fujiwara in https://github.com/fujiwara/s3rp/pull/368
+
 ## [v0.1.3](https://github.com/fujiwara/s3rp/compare/v0.1.2...v0.1.3) - 2026-12-24
 
 - Test that an unsigned copy source on a presigned PUT is refused by @fujiwara in https://github.com/fujiwara/s3rp/pull/313
