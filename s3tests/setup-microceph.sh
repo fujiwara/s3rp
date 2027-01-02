@@ -9,7 +9,7 @@
 #
 # Needs root:  sudo ./s3tests/setup-microceph.sh
 #
-#   MICROCEPH_CHANNEL  snap channel (default tentacle/stable; e.g. squid/stable)
+#   MICROCEPH_CHANNEL  snap channel (default tentacle/stable)
 #   RGW_PORT           RGW listen port (default 7490 — 7480 is the compose ceph)
 #   MON_IP             fixed mon address on a dummy interface (default 10.89.89.1)
 #
