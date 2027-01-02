@@ -203,7 +203,7 @@ type reportStep struct {
 
 // reportTransitions is the end of every request: how the handler ended, and
 // whether the response had begun by then. It is held to
-// tla/RequestLifecycle.tla, which is checked for what the gateway promises
+// quint/RequestLifecycle.qnt, which is checked for what the gateway promises
 // about it (TestReportTable).
 //
 // A response already under way cannot be replaced by an error document:

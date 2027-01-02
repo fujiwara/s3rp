@@ -3,22 +3,22 @@ package sigv4
 import (
 	"testing"
 
-	"github.com/fujiwara/s3rp/internal/tlatable"
+	"github.com/fujiwara/s3rp/internal/quinttable"
 )
 
-// TestChunkTable writes the decoder's transition table out as the TLA+
-// module tla/ChunkedReader.tla reads: what is model-checked there is this
+// TestChunkTable writes the decoder's transition table out as the Quint
+// module quint/ChunkedReader.qnt reads: what is model-checked there is this
 // table, not a description of it.
 func TestChunkTable(t *testing.T) {
-	var steps []tlatable.Step
+	var steps []quinttable.Step
 	for p := chunkStart; p < numChunkPhases; p++ {
 		for e := range numChunkEvents {
 			if to := chunkTransitions[p][e]; to != 0 {
-				steps = append(steps, tlatable.Step{
-					tlatable.F("from", p.String()), tlatable.F("event", e.String()), tlatable.F("to", to.String()),
+				steps = append(steps, quinttable.Step{
+					quinttable.F("from", p.String()), quinttable.F("event", e.String()), quinttable.F("to", to.String()),
 				})
 			}
 		}
 	}
-	tlatable.Check(t, "Chunk", "./sigv4 -run TestChunkTable", steps)
+	quinttable.Check(t, "Chunk", "./sigv4 -run TestChunkTable", steps)
 }

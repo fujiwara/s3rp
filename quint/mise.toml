@@ -1,0 +1,4 @@
+# goint, the model checker of the specifications here.
+# Dependabot does not read this file: bump the version by hand.
+[tools]
+"github:ymmt2005/goint" = "0.4.0"
