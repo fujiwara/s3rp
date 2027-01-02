@@ -78,7 +78,7 @@ retroactively").
 | [0064](0064-rebuild-the-copy-source-query.md) | A copy source's query is a version id or nothing, and is rebuilt for the backend | 2026-12-16 | Accepted |
 | [0065](0065-fail-backend-requests-with-s3fault.md) | The backend's failures are injected under the backend client, with s3fault | 2026-12-17 | Accepted |
 | [0066](0066-send-a-streamed-write-once.md) | A write that streams the client's body is sent to the backend once | 2026-12-17 | Accepted |
-| [0067](0067-try-quint-and-goint-on-five-state-machines.md) | Try Quint and goint on five of the state machines | 2026-12-31 | Accepted |
+| [0067](0067-try-quint-and-goint-on-state-machines.md) | Try Quint and goint on state machines | 2026-12-31 | Accepted |
 
 ## Writing a record
 

@@ -83,7 +83,7 @@ func (e blobEvent) String() string {
 
 // blobTransitions is a blob file's life; a zero entry is an event that does
 // not happen in that state, and no event leads back to blobNew. It is held
-// to tla/BlobStore.tla, which is checked for what the directory promises
+// to quint/BlobStore.qnt, which is checked for what the directory promises
 // whenever the process stops: every blob meta.json names is there
 // (TestBlobTable).
 var blobTransitions = [numBlobStates][numBlobEvents]blobState{

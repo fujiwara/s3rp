@@ -7,7 +7,7 @@ $ tla/check.sh            # every configuration
 $ tla/check.sh Flusher    # those of one module
 ```
 
-Five more — the circuit breaker, the aws-chunked decoder, the browser upload under its policy's minimum, the signing key cache and the backend client cache — are written in Quint and checked by goint, as a trial: [`quint/`](../quint).
+Seven more — the circuit breaker, the aws-chunked decoder, the browser upload under its policy's minimum, the signing key cache, the backend client cache, and the directory and the versions of a `localbackend` — are written in Quint and checked by goint, as a trial: [`quint/`](../quint).
 
 `check.sh` fetches the pinned TLC release once and holds it to its checksum; it needs Java 11 or later (`mise.toml`). The `tla` workflow runs it on every change to this directory or to the code the specifications are of.
 
@@ -17,16 +17,14 @@ Five more — the circuit breaker, the aws-chunked decoder, the browser upload u
 |---|---|---|
 | [`PayloadVerifier.tla`](PayloadVerifier.tla) | The check of a body against the signed `x-amz-content-sha256`, `s3gw/proxy.go` | The bytes that complete a body are handed out only when all of it is what was signed (`FullIsSigned`); a body cut short or altered never ends cleanly (`EndIsVerified`); a refusal is final |
 | [`RequestLifecycle.tla`](RequestLifecycle.tla) | One request through `s3gw/handler.go`: the order of its checks, the record for the observer, and how it ends | The record names an identity only when the signature proved it and an `Op` only when the policies passed; hooks see only what the policies passed and a backend only what the hooks admitted; at most one error document, never appended to a response that began; the observer is called once for everything but a hook's silent abort; a panic never leaves a response that reads as complete |
-| [`BlobStore.tla`](BlobStore.tla) | The directory of a `localbackend` made by `Open` — blob files, `meta.json`, the books in memory — with writes, deletes, downloads and flushes in every order, failed writes of `meta.json`, and the process stopping at every step | Whenever the process stops, every blob `meta.json` names is there (`DiskSound`); the state in memory refers only to blobs that are there; no file is removed under a response reading it; a blob taken for garbage is never referred to again |
 | [`Flusher.tla`](Flusher.tla) | How a change reaches the directory: `mutate` and the flusher goroutine, `s3gw/localbackend/persist.go` | No change is left unwritten for want of a wake-up (`Written`) |
 | [`MultipartUpload.tla`](MultipartUpload.tla) | Multipart uploads in `localbackend`, with parts arriving while the upload is completed or aborted | An upload that ended takes no part and makes no second object; an aborted one makes none; aborting an ended upload succeeds, an id that never was does not |
-| [`VersionStore.tla`](VersionStore.tla) | One key of a `localbackend` bucket through every change of versioning and Object Lock | No request removes a version under a legal hold or a compliance retention in force, shortens such a retention or changes its mode (`ProtectedIsKept`); governance gives way only to the bypass; a bucket with Object Lock never leaves versioning; a key holds one `null` version at most |
 
 The constants each model is checked with are in its `.cfg`. They are small — two or three of everything — because the state machines are: a property that fails does so with a couple of requests and a couple of steps, and TLC tries all of them.
 
 ## How the models are held to the code
 
-A model that is only a description can drift from what it describes. The state machines are therefore **transition tables in the Go code** — `breakerTransitions`, `chunkTransitions`, `payloadTransitions`, `reportTransitions`, `blobTransitions`, `uploadTransitions`, `versioningTransitions` — and the code does what its table says and nothing else. A test in each package writes the table out as a TLA+ module (`PayloadTable.tla`, ...; a Quint module in `quint/` for the breaker and the decoder), and the specification `EXTENDS` it: what TLC checks is the table the code runs on.
+A model that is only a description can drift from what it describes. The state machines are therefore **transition tables in the Go code** — `breakerTransitions`, `chunkTransitions`, `payloadTransitions`, `reportTransitions`, `blobTransitions`, `uploadTransitions`, `versioningTransitions` — and the code does what its table says and nothing else. A test in each package writes the table out as a TLA+ module (`PayloadTable.tla`, ...; a Quint module in `quint/` for the breaker, the decoder, the blobs and the versioning), and the specification `EXTENDS` it: what TLC checks is the table the code runs on.
 
 ```console
 $ S3RP_TLA_UPDATE=1 go test ./s3gw ./sigv4 ./s3gw/localbackend -run 'Table$'

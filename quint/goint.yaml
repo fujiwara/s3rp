@@ -16,3 +16,6 @@ models:
   - module: SignerCache
   - module: ClientCache
     temporal: [OneClientPerBackend, CachedIsNotReplaced]
+  - module: VersionStore
+    temporal: [ProtectedIsKept, GovernanceNeedsBypass, EnabledKeepsAll]
+  - module: BlobStore

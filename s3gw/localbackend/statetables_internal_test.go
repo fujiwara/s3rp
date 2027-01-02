@@ -21,7 +21,7 @@ func TestBlobTable(t *testing.T) {
 			}
 		}
 	}
-	tlatable.Check(t, "Blob", "./s3gw/localbackend -run TestBlobTable", steps)
+	tlatable.CheckQuint(t, "Blob", "./s3gw/localbackend -run TestBlobTable", steps)
 }
 
 func TestUploadTable(t *testing.T) {
@@ -49,5 +49,5 @@ func TestVersioningTable(t *testing.T) {
 			}
 		}
 	}
-	tlatable.Check(t, "Versioning", "./s3gw/localbackend -run TestVersioningTable", steps)
+	tlatable.CheckQuint(t, "Versioning", "./s3gw/localbackend -run TestVersioningTable", steps)
 }

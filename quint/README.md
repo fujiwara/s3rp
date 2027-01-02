@@ -1,6 +1,6 @@
 # State machines in Quint
 
-Five of the state machines that [`tla/`](../tla) describes are written here in [Quint](https://quint.sh) and checked by [goint](https://github.com/ymmt2005/goint), a model checker for Quint in one program, as a trial of both ([ADR 0067](../docs/ADR/0067-try-quint-and-goint-on-five-state-machines.md)). What a model is, how it is held to the Go code and when it changes are as [tla/README.md](../tla/README.md) says; this page has what differs.
+Seven of the state machines that [`tla/`](../tla) describes are written here in [Quint](https://quint.sh) and checked by [goint](https://github.com/ymmt2005/goint), a model checker for Quint in one program, as a trial of both ([ADR 0067](../docs/ADR/0067-try-quint-and-goint-on-state-machines.md)). What a model is, how it is held to the Go code and when it changes are as [tla/README.md](../tla/README.md) says; this page has what differs.
 
 ```console
 $ mise exec -- goint check    # in this directory
@@ -17,11 +17,13 @@ goint is pinned in `mise.toml`. The `tla` workflow runs it beside TLC.
 | [`PostUpload.qnt`](PostUpload.qnt) | A browser upload under its policy's minimum length, `s3gw/postobject.go` | An object the policy did not permit is never at the key, and a refused upload changes nothing |
 | [`SignerCache.qnt`](SignerCache.qnt) | One slot of the signing key cache, `sigv4/signer.go`, under concurrent requests | A request is handed the key of the credential it asked for or none — not that of another access key sharing the slot, nor of a secret since rotated |
 | [`ClientCache.qnt`](ClientCache.qnt) | The backend client cache, `s3gw/gateway.go`, under concurrent misses and eviction | A request goes on with the client that is in the cache, and a cached client is never replaced by one built beside it: one connection pool and one breaker per backend |
+| [`BlobStore.qnt`](BlobStore.qnt) | The directory of a `localbackend` made by `Open` — blob files, `meta.json`, the books in memory — with writes, deletes, downloads and flushes in every order, failed writes of `meta.json`, and the process stopping at every step | Whenever the process stops, every blob `meta.json` names is there (`DiskSound`); the state in memory refers only to blobs that are there; no file is removed under a response reading it; a blob taken for garbage is never referred to again |
+| [`VersionStore.qnt`](VersionStore.qnt) | One key of a `localbackend` bucket through every change of versioning and Object Lock | No request removes a version under a legal hold or a compliance retention in force, shortens such a retention or changes its mode (`ProtectedIsKept`); governance gives way only to the bypass; a bucket with Object Lock never leaves versioning; a key holds one `null` version at most |
 
-`BreakerTable.qnt` and `ChunkTable.qnt` are the Go transition tables, written out by the tests that hold them to the code:
+`BreakerTable.qnt`, `ChunkTable.qnt`, `BlobTable.qnt` and `VersioningTable.qnt` are the Go transition tables, written out by the tests that hold them to the code:
 
 ```console
-$ S3RP_TLA_UPDATE=1 go test ./s3gw ./sigv4 -run 'Table$'
+$ S3RP_TLA_UPDATE=1 go test ./s3gw ./sigv4 ./s3gw/localbackend -run 'Table$'
 ```
 
 ## Every property is shown to fail
@@ -50,6 +52,7 @@ The table is the only part of a machine that the Go code and its model share; th
 
 ## What to know about the tools
 
-- goint is young, and its results here were compared with TLC's when the specifications were moved: the same number of states for each model. The files are plain Quint, so `quint verify --backend=tlc` checks them as well, should goint be in doubt.
+- goint is young, and its results here were compared with TLC's when the specifications were moved: the same number of states for each model, the two large ones included (`BlobStore` 209,792, `VersionStore` 174,951). `goint check` of all of them, mutants included, takes about fifteen seconds on four cores. The files are plain Quint, so `quint verify --backend=tlc` checks them as well, should goint be in doubt.
 - Mutants as comments need goint 0.4.0 or later.
 - A name of a Quint built-in (`size`, `to`) cannot be a name in a specification.
+- In a property of a step, goint reads no field of a value after the step (`next(versions)[j].id`): `VersionStore.qnt` looks for a version after the step whole, as each version it may be.

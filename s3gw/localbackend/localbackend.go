@@ -155,7 +155,7 @@ func (e versioningEvent) String() string {
 // entry is a request refused with InvalidBucketState. Nothing leads back to
 // versioningOff, and nothing out of versioningLocked: a version under
 // Object Lock is kept by every write being a new version. It is held to
-// tla/VersionStore.tla, which is checked for that (TestVersioningTable).
+// quint/VersionStore.qnt, which is checked for that (TestVersioningTable).
 var versioningTransitions = [numVersioningStates][numVersioningEvents]versioningState{
 	versioningOff:       {versioningEnable: versioningEnabled, versioningSuspend: versioningSuspended},
 	versioningEnabled:   {versioningEnable: versioningEnabled, versioningSuspend: versioningSuspended, versioningLock: versioningLocked},

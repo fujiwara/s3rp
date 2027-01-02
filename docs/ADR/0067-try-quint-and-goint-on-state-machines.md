@@ -1,4 +1,4 @@
-# 0067. Try Quint and goint on five of the state machines
+# 0067. Try Quint and goint on state machines
 
 - Status: Accepted
 - Date: 2026-12-31
@@ -26,23 +26,27 @@ notes list "long use beside TLC" as open. A model checker that answers
 
 ## Decision
 
-Five machines move to Quint in `quint/`, checked by goint in the `tla`
-workflow, and the other six stay in TLA+ with TLC:
+Seven machines move to Quint in `quint/`, checked by goint in the `tla`
+workflow, and the other four stay in TLA+ with TLC:
 
 - the circuit breaker — the one with fairness and liveness;
 - the aws-chunked decoder and the POST upload — the two with a
   `.fails.cfg`, which become variant modules;
 - the signing key cache and the backend client cache — the two of
-  concurrent requests that have no table.
+  concurrent requests that have no table;
+- the directory of a `localbackend` and the versions of a key — the two
+  large models, of some two hundred thousand states each.
 
 Their transition tables are written out as Quint modules by the same tests
-(`tlatable.CheckQuint`). Every property of the five has something that
+(`tlatable.CheckQuint`). Every property of the seven has something that
 breaks it: a variant module in `quint/goint.yaml`, or a mutant, which is a
 comment above the line of the specification it changes.
 
 Each was moved only when goint found the number of states TLC had found for
-it, and each file typechecks with Quint itself, so `quint verify
---backend=tlc` remains a way to check them without goint.
+it — 209,792 and 174,951 for the two large ones — and the files are plain
+Quint, so `quint verify --backend=tlc` remains a way to check them without
+goint. All of them, mutants included, take goint about fifteen seconds on
+four cores.
 
 The breaker's code is also run through its model: a test takes the runs
 goint chooses from `Breaker.qnt` (its package `mbt`) and requires a
@@ -64,12 +68,12 @@ runs have. Seven mistakes put into the two functions each failed the tests.
 
 This is a trial. No other specification moves, and none is written in
 Quint, until a later record decides it: either the rest follow, or these
-three go back.
+seven go back.
 
 ## Alternatives considered
 
-- **Move all eleven.** The two largest models were not tried, and a tool
-  this new would then be the only check of every state machine.
+- **Move all eleven.** A tool this new would then be the only check of
+  every state machine before the trial is decided.
 - **Keep both for the same machine.** Two specifications of one machine in
   two languages, each to be changed with the code: the drift this
   arrangement exists to prevent.
@@ -83,15 +87,20 @@ three go back.
 
 - The workflow installs two checkers for now, and a reader of the models
   reads two languages.
-- A new property of the five comes with something that breaks it. Writing
+- A new property of the seven comes with something that breaks it. Writing
   the mutants showed `PostUploadCompensating` breaking
   `RefusedChangesNothing` as well as `NothingSmallStored` — the second half
   of that defect, which the `.fails.cfg` did not check.
 - goint is pinned in `quint/mise.toml` and bumped by hand, at 0.4.0, the
   first release with mutants as comments. It is also a dependency of the
   module, imported by a test only, and the two versions are kept the same.
-- What decides the trial: goint's releases settling, its answers staying
-  those of TLC where both can be asked, and whether its runs of a
+- goint changes quickly. That is not held against it: the specifications
+  follow it as it changes.
+- In a property of a step goint reads no field of a value after the step,
+  so `VersionStore.qnt` states "the version is still there" by looking for
+  each version it may have become, which reads worse than the TLA+ did.
+- What decides the trial: its answers staying those of TLC where both can
+  be asked — they were, for all seven — and whether its runs of a
   specification can drive the Go code of a machine that has no table — they
   do, the breaker's and the two caches'. A machine whose concurrent steps
   have no call to hold a goroutine in (the flusher, the blob store) is not

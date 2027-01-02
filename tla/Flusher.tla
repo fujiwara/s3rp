@@ -7,7 +7,7 @@
 \*
 \* What is checked is that no change is left unwritten for want of a
 \* wake-up. A flush that cannot write leaves the state dirty until the next
-\* change, Sync or Close (BlobStore.tla has that, and what it means for the
+\* change, Sync or Close (quint/BlobStore.qnt has that, and what it means for the
 \* directory); here every flush writes.
 EXTENDS Naturals
 
