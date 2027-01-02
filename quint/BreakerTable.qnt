@@ -1,5 +1,5 @@
 // Code generated from the Go transition table. DO NOT EDIT.
-// Regenerate: S3RP_TLA_UPDATE=1 go test ./s3gw -run TestBreakerTable
+// Regenerate: S3RP_QUINT_UPDATE=1 go test ./s3gw -run TestBreakerTable
 module BreakerTable {
   pure val BreakerSteps = Set(
     { from: "closed", event: "allow-early", to: "closed", admit: true, count: false, stamp: false },

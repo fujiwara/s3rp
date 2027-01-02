@@ -1,0 +1,41 @@
+# The state machines, model-checked.
+#
+# The specifications in quint/ read the transition tables of the Go code,
+# written out as modules: the tests hold those modules to the tables, and
+# goint then checks every property against them.
+name: quint
+on:
+  push:
+    branches: [main]
+    paths: ['quint/**', 's3gw/**', 'sigv4/**', 'internal/quinttable/**', '.github/workflows/quint.yml']
+  pull_request:
+    paths: ['quint/**', 's3gw/**', 'sigv4/**', 'internal/quinttable/**', '.github/workflows/quint.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check the specifications
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27'
+
+      # goint, pinned in quint/mise.toml
+      - name: Set up mise
+        uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
+        with:
+          working_directory: quint
+
+      - name: Hold the table modules to the Go tables
+        run: go test ./s3gw ./sigv4 ./s3gw/localbackend -run 'Table$' -v
+
+      - name: Model-check
+        working-directory: quint
+        run: goint check

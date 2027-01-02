@@ -93,7 +93,7 @@ func (e uploadEvent) String() string {
 // uploadTransitions is a multipart upload's life; a zero entry is a request
 // answered NoSuchUpload. Aborting an upload that has ended succeeds, as on
 // S3, where aborting an id that never existed does not. It is held to
-// tla/MultipartUpload.tla, which is checked for what an upload promises: one
+// quint/MultipartUpload.qnt, which is checked for what an upload promises: one
 // that ended takes no part and makes no second object (TestUploadTable).
 var uploadTransitions = [numUploadStates][numUploadEvents]uploadState{
 	uploadUnknown:  {uploadCreated: uploadOpen},

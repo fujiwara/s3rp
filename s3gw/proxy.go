@@ -954,7 +954,7 @@ func (e payloadEvent) String() string {
 }
 
 // payloadTransitions is the verifier; a zero entry is an event that cannot
-// happen in that phase. It is held to tla/PayloadVerifier.tla, which is
+// happen in that phase. It is held to quint/PayloadVerifier.qnt, which is
 // checked for what the verifier promises: the bytes that complete a body
 // are handed out only when the whole of it is what was signed, and a
 // refusal stays one (TestPayloadTable).

@@ -1,10 +1,9 @@
-// Package tlatable writes a Go transition table as a module of the language
-// its specification is in — TLA+ in tla/, Quint in quint/ — so that the
-// specification that is model-checked reads the very table the Go code runs
-// on. A test in the table's package renders it and compares the result with
-// the module in the tree (Check, CheckQuint), as the other generated files
-// are held.
-package tlatable
+// Package quinttable writes a Go transition table as a Quint module in
+// quint/, so that the specification that is model-checked reads the very
+// table the Go code runs on. A test in the table's package renders it and
+// compares the result with the module in the tree (Check), as the other
+// generated files are held.
+package quinttable
 
 import (
 	"bytes"
@@ -47,8 +46,8 @@ func validate(name string, steps []Step) error {
 	return nil
 }
 
-// literal writes a field's value, with a bool as t or f.
-func literal(b *bytes.Buffer, name string, i int, f Field, t, fl string) error {
+// literal writes a field's value.
+func literal(b *bytes.Buffer, name string, i int, f Field) error {
 	switch v := f.Value.(type) {
 	case string:
 		if strings.ContainsAny(v, "\"\\\n") {
@@ -56,11 +55,7 @@ func literal(b *bytes.Buffer, name string, i int, f Field, t, fl string) error {
 		}
 		fmt.Fprintf(b, "%q", v)
 	case bool:
-		if v {
-			b.WriteString(t)
-		} else {
-			b.WriteString(fl)
-		}
+		fmt.Fprint(b, v)
 	case int:
 		fmt.Fprint(b, v)
 	default:
@@ -69,52 +64,16 @@ func literal(b *bytes.Buffer, name string, i int, f Field, t, fl string) error {
 	return nil
 }
 
-// Module renders the steps as the TLA+ module <name>Table, which defines
+// Module renders the steps as the Quint module <name>Table, which defines
 // the set of records <name>Steps. test is the test that holds the module to
 // the Go table, named in the header for whoever finds it stale.
 func Module(name, test string, steps []Step) ([]byte, error) {
 	if err := validate(name, steps); err != nil {
 		return nil, err
 	}
-	module := name + "Table"
-	var b bytes.Buffer
-	dashes := strings.Repeat("-", max(4, (77-len(" MODULE ")-len(module))/2))
-	fmt.Fprintf(&b, "%s MODULE %s %s\n", dashes, module, dashes)
-	b.WriteString("\\* Code generated from the Go transition table. DO NOT EDIT.\n")
-	fmt.Fprintf(&b, "\\* Regenerate: S3RP_TLA_UPDATE=1 go test %s\n\n", test)
-	fmt.Fprintf(&b, "%sSteps == {\n", name)
-	for i, step := range steps {
-		b.WriteString("    [")
-		for j, f := range step {
-			if j > 0 {
-				b.WriteString(", ")
-			}
-			fmt.Fprintf(&b, "%s |-> ", f.Name)
-			if err := literal(&b, name, i, f, "TRUE", "FALSE"); err != nil {
-				return nil, err
-			}
-		}
-		b.WriteString("]")
-		if i < len(steps)-1 {
-			b.WriteString(",")
-		}
-		b.WriteString("\n")
-	}
-	b.WriteString("}\n\n")
-	b.WriteString(strings.Repeat("=", 77))
-	b.WriteString("\n")
-	return b.Bytes(), nil
-}
-
-// QuintModule renders the steps as the Quint module <name>Table, which
-// defines the set of records <name>Steps, as Module does in TLA+.
-func QuintModule(name, test string, steps []Step) ([]byte, error) {
-	if err := validate(name, steps); err != nil {
-		return nil, err
-	}
 	var b bytes.Buffer
 	b.WriteString("// Code generated from the Go transition table. DO NOT EDIT.\n")
-	fmt.Fprintf(&b, "// Regenerate: S3RP_TLA_UPDATE=1 go test %s\n", test)
+	fmt.Fprintf(&b, "// Regenerate: S3RP_QUINT_UPDATE=1 go test %s\n", test)
 	fmt.Fprintf(&b, "module %sTable {\n  pure val %sSteps = Set(\n", name, name)
 	for i, step := range steps {
 		b.WriteString("    { ")
@@ -123,7 +82,7 @@ func QuintModule(name, test string, steps []Step) ([]byte, error) {
 				b.WriteString(", ")
 			}
 			fmt.Fprintf(&b, "%s: ", f.Name)
-			if err := literal(&b, name, i, f, "true", "false"); err != nil {
+			if err := literal(&b, name, i, f); err != nil {
 				return nil, err
 			}
 		}
@@ -133,9 +92,9 @@ func QuintModule(name, test string, steps []Step) ([]byte, error) {
 	return b.Bytes(), nil
 }
 
-// Check holds tla/<name>Table.tla to the steps: it fails when the module in
-// the tree is not what the steps render to, and writes it instead when
-// S3RP_TLA_UPDATE is set. test is the go test invocation that runs it, as
+// Check holds quint/<name>Table.qnt to the steps: it fails when the module
+// in the tree is not what the steps render to, and writes it instead when
+// S3RP_QUINT_UPDATE is set. test is the go test invocation that runs it, as
 // one would type it after "go test".
 func Check(t *testing.T, name, test string, steps []Step) {
 	t.Helper()
@@ -143,30 +102,12 @@ func Check(t *testing.T, name, test string, steps []Step) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	hold(t, filepath.Join("tla", name+"Table.tla"), "tla/check.sh", test, want)
-}
-
-// CheckQuint holds quint/<name>Table.qnt to the steps, as Check does a TLA+
-// module.
-func CheckQuint(t *testing.T, name, test string, steps []Step) {
-	t.Helper()
-	want, err := QuintModule(name, test, steps)
-	if err != nil {
-		t.Fatal(err)
-	}
-	hold(t, filepath.Join("quint", name+"Table.qnt"), "goint check in quint/", test, want)
-}
-
-// hold compares the file at path, from the root of the repository, with
-// want, or writes it when S3RP_TLA_UPDATE is set.
-func hold(t *testing.T, path, checker, test string, want []byte) {
-	t.Helper()
 	root, err := repoRoot()
 	if err != nil {
 		t.Fatal(err)
 	}
-	path = filepath.Join(root, path)
-	if os.Getenv("S3RP_TLA_UPDATE") != "" {
+	path := filepath.Join(root, "quint", name+"Table.qnt")
+	if os.Getenv("S3RP_QUINT_UPDATE") != "" {
 		if err := os.WriteFile(path, want, 0o644); err != nil {
 			t.Fatal(err)
 		}
@@ -178,7 +119,7 @@ func hold(t *testing.T, path, checker, test string, want []byte) {
 	}
 	if !bytes.Equal(got, want) {
 		t.Errorf("%s is stale: the Go table changed, so the specification that reads it must be checked again.\n"+
-			"Run S3RP_TLA_UPDATE=1 go test %s, then %s.\nwant:\n%s\ngot:\n%s", path, test, checker, want, got)
+			"Run S3RP_QUINT_UPDATE=1 go test %s, then goint check in quint/.\nwant:\n%s\ngot:\n%s", path, test, want, got)
 	}
 }
 

@@ -1,5 +1,5 @@
 // Code generated from the Go transition table. DO NOT EDIT.
-// Regenerate: S3RP_TLA_UPDATE=1 go test ./sigv4 -run TestChunkTable
+// Regenerate: S3RP_QUINT_UPDATE=1 go test ./sigv4 -run TestChunkTable
 module ChunkTable {
   pure val ChunkSteps = Set(
     { from: "start", event: "opened", to: "data" },

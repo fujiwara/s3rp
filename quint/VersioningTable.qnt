@@ -1,5 +1,5 @@
 // Code generated from the Go transition table. DO NOT EDIT.
-// Regenerate: S3RP_TLA_UPDATE=1 go test ./s3gw/localbackend -run TestVersioningTable
+// Regenerate: S3RP_QUINT_UPDATE=1 go test ./s3gw/localbackend -run TestVersioningTable
 module VersioningTable {
   pure val VersioningSteps = Set(
     { from: "off", event: "enable", to: "enabled" },

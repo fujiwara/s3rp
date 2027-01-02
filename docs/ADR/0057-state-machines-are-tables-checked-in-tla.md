@@ -1,6 +1,6 @@
 # 0057. State machines are transition tables, model-checked in TLA+
 
-- Status: Accepted
+- Status: Superseded by [0067](0067-state-machine-specifications-in-quint-checked-by-goint.md), which keeps the tables and changes the language and the checker
 - Date: 2026-11-26
 - Pull request: [#288](https://github.com/fujiwara/s3rp/pull/288)
 

@@ -1,5 +1,5 @@
 // Code generated from the Go transition table. DO NOT EDIT.
-// Regenerate: S3RP_TLA_UPDATE=1 go test ./s3gw/localbackend -run TestBlobTable
+// Regenerate: S3RP_QUINT_UPDATE=1 go test ./s3gw/localbackend -run TestBlobTable
 module BlobTable {
   pure val BlobSteps = Set(
     { from: "new", event: "ingested", to: "pending" },

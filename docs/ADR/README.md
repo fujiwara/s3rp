@@ -68,7 +68,7 @@ retroactively").
 | [0054](0054-publish-a-schema-of-the-policy-document.md) | The policy document has a JSON Schema, held to Parse | 2026-11-23 | Accepted |
 | [0055](0055-read-json-with-encoding-json-v2.md) | JSON is read and written with encoding/json/v2 | 2026-11-23 | Accepted |
 | [0056](0056-refuse-keys-that-are-not-utf-8.md) | An object key is UTF-8 of at most 1,024 bytes | 2026-11-23 | Accepted |
-| [0057](0057-state-machines-are-tables-checked-in-tla.md) | State machines are transition tables, model-checked in TLA+ | 2026-11-26 | Accepted |
+| [0057](0057-state-machines-are-tables-checked-in-tla.md) | State machines are transition tables, model-checked in TLA+ | 2026-11-26 | Superseded |
 | [0058](0058-report-the-tags-a-request-writes.md) | The tags a request writes are reported to the hooks | 2026-11-27 | Accepted |
 | [0059](0059-sign-the-path-as-s3-canonicalizes-it.md) | The canonical path is the path decoded and encoded again | 2026-12-10 | Accepted |
 | [0060](0060-apply-the-bucket-default-storage-class.md) | A bucket's default storage class is served from the store and applied to writes | 2026-12-10 | Accepted |
@@ -78,7 +78,7 @@ retroactively").
 | [0064](0064-rebuild-the-copy-source-query.md) | A copy source's query is a version id or nothing, and is rebuilt for the backend | 2026-12-16 | Accepted |
 | [0065](0065-fail-backend-requests-with-s3fault.md) | The backend's failures are injected under the backend client, with s3fault | 2026-12-17 | Accepted |
 | [0066](0066-send-a-streamed-write-once.md) | A write that streams the client's body is sent to the backend once | 2026-12-17 | Accepted |
-| [0067](0067-try-quint-and-goint-on-state-machines.md) | Try Quint and goint on state machines | 2026-12-31 | Accepted |
+| [0067](0067-state-machine-specifications-in-quint-checked-by-goint.md) | State machine specifications are in Quint, checked by goint | 2027-01-02 | Accepted |
 
 ## Writing a record
 
