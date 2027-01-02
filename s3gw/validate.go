@@ -108,6 +108,18 @@ func checkDirective(kind, v string) *s3err.Error {
 // on every `aws s3 cp` between buckets. COPY promises the source's
 // annotations on the destination, so it is refused, as S3 refuses it on a
 // directory bucket.
+// checkLegalHoldStatus refuses a PutObjectLegalHold body that does not say
+// ON or OFF. What a backend makes of a hold without a status is its own: one
+// was found to release the hold.
+func checkLegalHoldStatus(v string) *s3err.Error {
+	switch types.ObjectLockLegalHoldStatus(v) {
+	case types.ObjectLockLegalHoldStatusOn, types.ObjectLockLegalHoldStatusOff:
+		return nil
+	}
+	return s3err.New(http.StatusBadRequest, "MalformedXML",
+		"The XML you provided was not well-formed or did not validate against our published schema")
+}
+
 func checkAnnotationDirective(v string) *s3err.Error {
 	switch v {
 	case "", "EXCLUDE":

@@ -12,6 +12,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -430,6 +431,61 @@ func TestPostObjectRefusals(t *testing.T) {
 			gw.Handler().ServeHTTP(w, tc.form.request(t))
 			if !strings.Contains(w.Body.String(), tc.code) {
 				t.Errorf("expect %s, got %d: %s", tc.code, w.Code, w.Body.String())
+			}
+			if stub.putIn != nil {
+				t.Error("a refused upload must not reach the backend")
+			}
+		})
+	}
+}
+
+// The form is read before its policy signature is verified, so what an
+// unauthenticated client can make the gateway hold is bounded: 64 fields of
+// 32 KiB each ahead of the file.
+func TestPostObjectFormBounds(t *testing.T) {
+	// postForm.request adds the five authentication fields
+	const authFields = 5
+	padded := func(fields int, valueLen int) *postForm {
+		f := &postForm{
+			conditions: []string{`{"key": "k"}`},
+			fields:     [][2]string{{"key", "k"}},
+			filename:   "x", content: "data",
+		}
+		for i := range fields - authFields - 1 {
+			f.fields = append(f.fields, [2]string{"x-ignore-" + strconv.Itoa(i), strings.Repeat("a", valueLen)})
+		}
+		return f
+	}
+	cases := []struct {
+		name    string
+		form    *postForm
+		message string // "" = accepted
+	}{
+		{name: "fields at the limit", form: padded(64, 1)},
+		{name: "one field over the limit", form: padded(65, 1), message: "too many form fields"},
+		{name: "field value at the limit", form: padded(authFields+2, 32*1024)},
+		{name: "field value over the limit", form: padded(authFields+2, 32*1024+1), message: "form field x-ignore-0 is too large"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			gw := newTestGateway(t)
+			stub := &stubPost{}
+			if err := gw.SetBackend("testbucket", stub); err != nil {
+				t.Fatal(err)
+			}
+			w := httptest.NewRecorder()
+			gw.Handler().ServeHTTP(w, tc.form.request(t))
+			if tc.message == "" {
+				if w.Code != http.StatusNoContent {
+					t.Fatalf("expect 204, got %d: %s", w.Code, w.Body.String())
+				}
+				if stub.putIn == nil {
+					t.Error("an accepted upload must reach the backend")
+				}
+				return
+			}
+			if w.Code != http.StatusBadRequest || !strings.Contains(w.Body.String(), tc.message) {
+				t.Errorf("expect 400 %q, got %d: %s", tc.message, w.Code, w.Body.String())
 			}
 			if stub.putIn != nil {
 				t.Error("a refused upload must not reach the backend")

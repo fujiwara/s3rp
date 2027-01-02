@@ -203,3 +203,58 @@ func readUpTo(r io.Reader, limit int) (int, error) {
 	}
 	return got, nil
 }
+
+// The trailer block is read to its end whatever it holds, so what a client
+// puts there must neither hide the declared checksum nor be kept: every
+// line is bounded like any framing line, and none but the checksum is read.
+func TestChunkedReaderTrailerBlock(t *testing.T) {
+	vr := awsDocsVerifiedRequest()
+	vr.PayloadHash = "STREAMING-UNSIGNED-PAYLOAD-TRAILER"
+	data := []byte("123456789")
+	const goodCRC32 = "y/Q5Jg=="
+	stream := func(trailers ...string) io.Reader {
+		buf := new(bytes.Buffer)
+		fmt.Fprintf(buf, "%x\r\n", len(data))
+		buf.Write(data)
+		buf.WriteString("\r\n0\r\n")
+		for _, line := range trailers {
+			buf.WriteString(line + "\r\n")
+		}
+		buf.WriteString("\r\n")
+		return buf
+	}
+	padding := make([]string, 100_000)
+	for i := range padding {
+		padding[i] = fmt.Sprintf("x-pad-%d:%d", i, i)
+	}
+
+	t.Run("checksum after many other trailers is verified", func(t *testing.T) {
+		r := sigv4.NewChunkedReader(stream(append(padding, "x-amz-checksum-crc32:"+goodCRC32)...), vr, "crc32", int64(len(data)))
+		if _, err := io.ReadAll(r); err != nil {
+			t.Fatal(err)
+		}
+	})
+	t.Run("wrong checksum after many other trailers is refused", func(t *testing.T) {
+		r := sigv4.NewChunkedReader(stream(append(padding, "x-amz-checksum-crc32:AAAAAA==")...), vr, "crc32", int64(len(data)))
+		if _, err := io.ReadAll(r); err == nil || !strings.Contains(err.Error(), "BadDigest") {
+			t.Errorf("expect BadDigest, got %v", err)
+		}
+	})
+	t.Run("many trailers without the checksum are refused", func(t *testing.T) {
+		r := sigv4.NewChunkedReader(stream(padding...), vr, "crc32", int64(len(data)))
+		if _, err := io.ReadAll(r); err == nil || !strings.Contains(err.Error(), "BadDigest") {
+			t.Errorf("expect BadDigest, got %v", err)
+		}
+	})
+	t.Run("oversized trailer line is refused", func(t *testing.T) {
+		long := "x-pad:" + strings.Repeat("a", 1024*1024)
+		r := sigv4.NewChunkedReader(stream(long, "x-amz-checksum-crc32:"+goodCRC32), vr, "crc32", int64(len(data)))
+		_, err := io.ReadAll(r)
+		if err == nil || !strings.Contains(err.Error(), "exceeds") {
+			t.Fatalf("expect the line to be refused, got %v", err)
+		}
+		if len(err.Error()) > 200 {
+			t.Errorf("error message is %d bytes; a client must not inflate it", len(err.Error()))
+		}
+	})
+}
